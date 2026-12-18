@@ -1,0 +1,252 @@
+import SwiftUI
+
+struct WardrobeRackView: View {
+    let garments: [Garment]
+    @Binding var selectedGarmentID: UUID?
+
+    /// 將衣物平均分配到最多三列；每列都可獨立向右滑動。
+    private var rows: [[Garment]] {
+        let rowCount = garments.isEmpty ? 1 : min(3, max(1, (garments.count + 3) / 4))
+        var buckets = Array(repeating: [Garment](), count: rowCount)
+        for (index, garment) in garments.enumerated() {
+            buckets[index % rowCount].append(garment)
+        }
+        return buckets.filter { !$0.isEmpty }
+    }
+
+    private var selectedGarment: Garment? {
+        guard let selectedGarmentID else { return nil }
+        return garments.first { $0.id == selectedGarmentID }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 28) {
+                ForEach(Array(rows.enumerated()), id: \.offset) { _, rowGarments in
+                    RackRow(garments: rowGarments, selectedGarmentID: $selectedGarmentID)
+                }
+            }
+
+            if let selected = selectedGarment {
+                SelectedGarmentSpotlight(garment: selected) {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+                        selectedGarmentID = nil
+                    }
+                }
+                .padding(.horizontal, 24)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            } else {
+                Text("點選衣物即可放大檢視")
+                    .font(AppFonts.caption)
+                    .foregroundStyle(AppColors.taupeText)
+                    .frame(maxWidth: .infinity)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+            }
+        }
+    }
+}
+
+private struct RackRow: View {
+    let garments: [Garment]
+    @Binding var selectedGarmentID: UUID?
+
+    private var hasSelectionInRow: Bool {
+        guard let selectedGarmentID else { return false }
+        return garments.contains { $0.id == selectedGarmentID }
+    }
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 14) {
+                        ForEach(garments) { garment in
+                            let isSelected = selectedGarmentID == garment.id
+                            let hasSelection = selectedGarmentID != nil
+
+                        GarmentItem(
+                                garment: garment,
+                                isSelected: isSelected,
+                                isDimmed: hasSelection && !isSelected
+                            ) {
+                                withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) {
+                                    selectedGarmentID = isSelected ? nil : garment.id
+                                }
+                            }
+                            .id(garment.id)
+                            .zIndex(isSelected ? 10 : 0)
+                        }
+                }
+                .padding(.vertical, 8)
+                .contentMargins(.horizontal, 24, for: .scrollContent)
+            }
+            .frame(minHeight: hasSelectionInRow ? 320 : 230, alignment: .top)
+            .onChange(of: selectedGarmentID) { _, newID in
+                guard let newID, garments.contains(where: { $0.id == newID }) else { return }
+                withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) {
+                    proxy.scrollTo(newID, anchor: .center)
+                }
+            }
+        }
+    }
+}
+
+private struct GarmentItem: View {
+    let garment: Garment
+    let isSelected: Bool
+    let isDimmed: Bool
+    let onTap: () -> Void
+
+    private var itemWidth: CGFloat { isSelected ? 224 : 132 }
+    private var garmentHeight: CGFloat { isSelected ? 270 : 190 }
+
+    var body: some View {
+        Button(action: onTap) {
+            VStack(spacing: 8) {
+                GarmentCutoutImage(data: garment.imageData, isEnlarged: isSelected)
+                    .frame(width: itemWidth - 12, height: garmentHeight)
+
+                VStack(spacing: 3) {
+                    Text(garment.name)
+                        .font(isSelected ? AppFonts.headline : AppFonts.caption)
+                        .foregroundStyle(AppColors.charcoal)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.center)
+
+                    if !isSelected {
+                        Text(MaterialType.displayName(for: garment.material))
+                            .font(.caption2)
+                            .foregroundStyle(AppColors.taupeText)
+                            .lineLimit(1)
+                    }
+                }
+                .frame(width: itemWidth - 8)
+            }
+            .frame(width: itemWidth)
+            .opacity(isDimmed ? 0.52 : 1)
+            .scaleEffect(isDimmed ? 0.92 : 1, anchor: .top)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(garment.name)，\(garment.category)")
+        .accessibilityHint(isSelected ? "已放大，點選可縮小" : "點選可放大檢視")
+    }
+}
+
+private struct GarmentCutoutImage: View {
+    let data: Data?
+    let isEnlarged: Bool
+
+    @State private var cutoutImage: UIImage?
+    @State private var didAttemptCutout = false
+
+    var body: some View {
+        Group {
+            if data != nil {
+                if let resolvedCutout {
+                    Image(uiImage: resolvedCutout)
+                        .resizable()
+                        .scaledToFit()
+                        .shadow(
+                            color: AppColors.charcoal.opacity(isEnlarged ? 0.22 : 0.14),
+                            radius: isEnlarged ? 14 : 6,
+                            x: 0,
+                            y: isEnlarged ? 10 : 5
+                        )
+                        .transition(.opacity)
+                } else {
+                    cutoutPlaceholder
+                }
+            } else {
+                cutoutPlaceholder
+            }
+        }
+        .task(id: data) {
+            guard let data else {
+                cutoutImage = nil
+                didAttemptCutout = true
+                return
+            }
+            if let cached = ImageService.cachedCutout(for: data) {
+                cutoutImage = cached
+                didAttemptCutout = true
+                return
+            }
+            didAttemptCutout = false
+            let result = await ImageService.cutoutImage(for: data)
+            withAnimation(.easeInOut(duration: 0.22)) {
+                cutoutImage = result
+                didAttemptCutout = true
+            }
+        }
+    }
+
+    private var resolvedCutout: UIImage? {
+        if let cutoutImage { return cutoutImage }
+        if let data { return ImageService.cachedCutout(for: data) }
+        return nil
+    }
+
+    private var cutoutPlaceholder: some View {
+        ZStack {
+            Color.clear
+            if !didAttemptCutout {
+                ProgressView()
+                    .tint(AppColors.charcoal)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct SelectedGarmentSpotlight: View {
+    let garment: Garment
+    let onCollapse: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("\(garment.category) · \(garment.season ?? "未指定季節")")
+                        .editorialLabel()
+                    Text(garment.name)
+                        .font(AppFonts.title)
+                }
+                Spacer()
+                Button("縮小", systemImage: "arrow.down.right.and.arrow.up.left") {
+                    onCollapse()
+                }
+                .labelStyle(.iconOnly)
+                .font(.subheadline)
+                .foregroundStyle(AppColors.taupeText)
+                .padding(8)
+                .accessibilityLabel("縮小衣物")
+            }
+
+            HStack(spacing: 10) {
+                MaterialTag(material: garment.material, confirmed: garment.materialConfirmed)
+                if let color = garment.color, !color.isEmpty {
+                    Text("顏色：\(color)")
+                        .font(AppFonts.caption)
+                        .foregroundStyle(AppColors.taupeText)
+                }
+            }
+
+            NavigationLink {
+                GarmentDetailView(garment: garment)
+            } label: {
+                Text("查看詳情與照護指南")
+                    .font(AppFonts.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(AppColors.charcoal)
+                    .foregroundStyle(AppColors.white)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(18)
+        .background(AppColors.white.opacity(0.72))
+        .overlay(Rectangle().stroke(AppColors.stone, lineWidth: 1))
+    }
+}

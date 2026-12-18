@@ -40,7 +40,7 @@ struct GarmentDetailView: View {
 
             VStack(spacing: 10) {
                 row("顏色", garment.color ?? "未填")
-                row("季節", garment.season ?? "未指定")
+                row("季節", displaySeason)
                 row("洗標", garment.hasCareLabel ? "有" : "無")
                 row("最近清洗", garment.latestWashRecord?.date.formatted(date: .abbreviated, time: .omitted) ?? "尚無紀錄")
             }
@@ -87,6 +87,15 @@ struct GarmentDetailView: View {
             Text(value)
         }
         .font(AppFonts.body)
+    }
+
+    private var displaySeason: String {
+        guard let season = garment.season,
+              season != "未指定",
+              season != "四季" else {
+            return Constants.seasons[0]
+        }
+        return season
     }
 
     private func delete() {

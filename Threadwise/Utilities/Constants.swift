@@ -7,8 +7,8 @@ enum Constants {
     static let maxImageDimension: CGFloat = 1600
     static let maxAITextLength = 600
 
-    static let categories = ["上衣", "褲子", "外套", "裙裝", "洋裝", "其他"]
-    static let seasons = ["未指定", "春", "夏", "秋", "冬", "四季"]
+    static let categories = ["上衣", "褲子", "外套", "裙子", "洋裝", "其他"]
+    static let seasons = ["其他", "春", "夏", "秋", "冬"]
     static let washingMethods = ["機洗（一般）", "機洗（柔洗）", "手洗", "乾洗", "局部清潔"]
     static let dryingMethods = ["懸掛陰乾", "平放晾乾", "日曬", "低溫烘乾", "一般烘乾", "通風晾曬"]
     static let otherCareMethods = ["熨燙／蒸氣整燙", "去漬", "使用柔軟精／漂白", "除毛球", "其他"]

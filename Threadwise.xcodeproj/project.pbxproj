@@ -44,6 +44,7 @@
 		4BB330F530D4D99D000F817D /* CareGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330AC30D4D99D000F817D /* CareGuide.swift */; };
 		4BB330F630D4D99D000F817D /* CareRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330AD30D4D99D000F817D /* CareRecord.swift */; };
 		4BB330F830D4E1EB000F817D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4BB330F730D4E1EB000F817D /* GoogleService-Info.plist */; };
+		4BB330FA30D50DDB000F817D /* WardrobeRackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330F930D50DDB000F817D /* WardrobeRackView.swift */; };
 		A10000000000000000000001 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000001 /* FirebaseCore */; };
 		A10000000000000000000002 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000002 /* FirebaseAuth */; };
 		A10000000000000000000003 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000003 /* FirebaseAILogic */; };
@@ -88,6 +89,7 @@
 		4BB330CE30D4D99D000F817D /* GarmentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentDetailView.swift; sourceTree = "<group>"; };
 		4BB330CF30D4D99D000F817D /* WardrobeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WardrobeView.swift; sourceTree = "<group>"; };
 		4BB330F730D4E1EB000F817D /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		4BB330F930D50DDB000F817D /* WardrobeRackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WardrobeRackView.swift; sourceTree = "<group>"; };
 		A20000000000000000000001 /* Threadwise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Threadwise.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -222,6 +224,7 @@
 				4BB330CD30D4D99D000F817D /* EditGarmentView.swift */,
 				4BB330CE30D4D99D000F817D /* GarmentDetailView.swift */,
 				4BB330CF30D4D99D000F817D /* WardrobeView.swift */,
+				4BB330F930D50DDB000F817D /* WardrobeRackView.swift */,
 			);
 			path = Wardrobe;
 			sourceTree = "<group>";
@@ -356,6 +359,7 @@
 				4BB330DC30D4D99D000F817D /* EditorialHeader.swift in Sources */,
 				4BB330DD30D4D99D000F817D /* AppColors.swift in Sources */,
 				4BB330DE30D4D99D000F817D /* ImageService.swift in Sources */,
+				4BB330FA30D50DDB000F817D /* WardrobeRackView.swift in Sources */,
 				4BB330DF30D4D99D000F817D /* GarmentCard.swift in Sources */,
 				4BB330E030D4D99D000F817D /* WardrobeViewModel.swift in Sources */,
 				4BB330E130D4D99D000F817D /* AppState.swift in Sources */,

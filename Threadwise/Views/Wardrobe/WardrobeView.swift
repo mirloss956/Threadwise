@@ -18,17 +18,50 @@ struct WardrobeView: View {
 
     var body: some View {
         NavigationStack {
+            let visible = model.filter(garments)
+
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    EditorialHeader(title: "我的衣櫃", kicker: "Wardrobe", subtitle: "\(garments.count) 件衣物")
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 20) {
-                            categoryButton("全部", value: nil)
-                            ForEach(Constants.categories, id: \.self) { categoryButton($0, value: $0) }
+                    VStack(alignment: .leading, spacing: 16) {
+                        EditorialHeader(title: "我的衣櫃", kicker: "Wardrobe", subtitle: "\(garments.count) 件衣物")
+
+                        Picker("篩選方式", selection: $model.filterMode) {
+                            ForEach(WardrobeFilterMode.allCases) { mode in
+                                Text(mode.rawValue).tag(mode)
+                            }
                         }
+                        .pickerStyle(.segmented)
+
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 20) {
+                                switch model.filterMode {
+                                case .category:
+                                    filterButton("全部", isSelected: model.category == nil) {
+                                        model.category = nil
+                                    }
+                                    ForEach(Constants.categories, id: \.self) { value in
+                                        filterButton(value, isSelected: model.category == value) {
+                                            model.category = value
+                                        }
+                                    }
+                                case .season:
+                                    filterButton("全部", isSelected: model.season == nil) {
+                                        model.season = nil
+                                    }
+                                    ForEach(WardrobeViewModel.seasonFilterOptions, id: \.self) { value in
+                                        filterButton(value, isSelected: model.season == value) {
+                                            model.season = value
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        SectionDivider()
                     }
-                    SectionDivider()
-                    let visible = model.filter(garments)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 24)
+
                     if garments.isEmpty {
                         EmptyStateView(
                             title: "衣櫃是空的",
@@ -36,43 +69,42 @@ struct WardrobeView: View {
                             actionTitle: "新增衣物",
                             action: { isAdding = true }
                         )
+                        .padding(.horizontal, 24)
                     } else if visible.isEmpty {
-                        EmptyStateView(title: "沒有符合的衣物", message: "換個關鍵字或分類試試。")
+                        EmptyStateView(title: "沒有符合的衣物", message: "換個篩選條件試試。")
+                            .padding(.horizontal, 24)
                     } else {
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 16, alignment: .top)], spacing: 24) {
-                            ForEach(visible) { garment in
-                                NavigationLink {
-                                    GarmentDetailView(garment: garment)
-                                } label: {
-                                    GarmentCard(garment: garment)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
+                        WardrobeRackView(
+                            garments: visible,
+                            selectedGarmentID: $model.selectedGarmentID
+                        )
+                        .padding(.bottom, 24)
                     }
                 }
-                .padding(24)
             }
             .editorialBackground()
-            .searchable(text: $model.searchText, prompt: "搜尋名稱、材質、顏色")
             .toolbar {
-                Button("新增衣物", systemImage: "plus") { isAdding = true }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("新增衣物", systemImage: "plus") { isAdding = true }
+                }
             }
             .sheet(isPresented: $isAdding) { AddGarmentView(uid: uid) }
+            .onChange(of: visible.map(\.id)) { _, visibleIDs in
+                if let selectedID = model.selectedGarmentID, !visibleIDs.contains(selectedID) {
+                    model.selectedGarmentID = nil
+                }
+            }
         }
     }
 
-    private func categoryButton(_ title: String, value: String?) -> some View {
-        let selected = model.category == value
-        return Button {
-            model.category = value
-        } label: {
+    private func filterButton(_ title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
             Text(title)
-                .font(.system(.subheadline, weight: selected ? .bold : .regular))
-                .underline(selected)
+                .font(.system(.subheadline, weight: isSelected ? .bold : .regular))
+                .underline(isSelected)
                 .padding(.vertical, 6)
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

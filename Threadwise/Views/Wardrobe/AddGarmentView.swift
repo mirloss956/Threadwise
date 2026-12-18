@@ -40,9 +40,11 @@ struct GarmentForm: View {
         guard let garment else { return }
         _imageData = State(initialValue: garment.imageData)
         _name = State(initialValue: garment.name)
-        _category = State(initialValue: garment.category)
+        let normalizedCategory = garment.category == "裙裝" ? "裙子" : garment.category
+        _category = State(initialValue: Constants.categories.contains(normalizedCategory) ? normalizedCategory : Constants.categories[0])
         _color = State(initialValue: garment.color ?? "")
-        _season = State(initialValue: garment.season ?? Constants.seasons[0])
+        let normalizedSeason = garment.season.flatMap { Constants.seasons.contains($0) ? $0 : nil } ?? Constants.seasons[0]
+        _season = State(initialValue: normalizedSeason)
         let type = MaterialType.classify(garment.material)
         _material = State(initialValue: type)
         _customMaterial = State(initialValue: type == .other ? (garment.material ?? "") : "")
