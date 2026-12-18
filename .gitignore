@@ -1,0 +1,8 @@
+.DS_Store
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.env
+# 含 Firebase 專案金鑰，不可上傳
+GoogleService-Info.plist
