@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import TipKit
 
 struct OutfitCalendarView: View {
     let uid: String
@@ -33,8 +34,9 @@ struct OutfitCalendarView: View {
                     EditorialHeader(
                         title: "穿搭月曆",
                         kicker: "今日穿搭",
-                        subtitle: "本月記錄 \(monthEntryCount) 天"
+                        subtitle: String(localized: "本月記錄 \(monthEntryCount) 天")
                     )
+                    TipView(OutfitCalendarTip())
                     monthBar
                     SectionDivider()
                     weekdayRow
@@ -157,8 +159,8 @@ struct OutfitCalendarView: View {
     }
 
     private func accessibility(_ day: Date, _ entry: OutfitEntry) -> String {
-        var text = "\(day.formatted(date: .long, time: .omitted))，有穿搭紀錄"
-        if let temp = entry.temperatureText { text += "，氣溫 \(temp)" }
+        var text = String(localized: "\(day.formatted(date: .long, time: .omitted))，有穿搭紀錄")
+        if let temp = entry.temperatureText { text += String(localized: "，氣溫 \(temp)") }
         return text
     }
 }

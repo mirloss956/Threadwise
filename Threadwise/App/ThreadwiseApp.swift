@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import TipKit
 
 @main
 struct ThreadwiseApp: App {
@@ -9,6 +10,8 @@ struct ThreadwiseApp: App {
         // Firebase 必須在任何 Auth / AI 呼叫之前完成設定
         AppContainer.configureFirebase()
         _appState = State(initialValue: AppState())
+        // TipKit 的提示狀態存在本機，與登入帳號無關
+        try? Tips.configure([.displayFrequency(.immediate)])
     }
 
     var body: some Scene {
@@ -29,7 +32,7 @@ private struct RootView: View {
         if !AppContainer.isFirebaseConfigured {
             EmptyStateView(
                 title: "尚未設定 Firebase",
-                message: "請將 GoogleService-Info.plist 放入 StylaDay 資料夾後重新執行。步驟請見 README。"
+                message: "請將 GoogleService-Info.plist 放入 Threadwise 資料夾後重新執行。步驟請見 README。"
             )
             .editorialBackground()
         } else {

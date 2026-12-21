@@ -28,7 +28,7 @@ struct ProfileView: View {
                         do {
                             try AuthService.shared.signOut()
                         } catch {
-                            errorMessage = "登出失敗，請重試。"
+                            errorMessage = String(localized: "登出失敗，請重試。")
                         }
                     }
                     .buttonStyle(SecondaryButtonStyle())
@@ -41,7 +41,7 @@ struct ProfileView: View {
 
     private func menuRow(_ title: String) -> some View {
         HStack {
-            Text(title).font(AppFonts.headline)
+            Text(title.localized).font(AppFonts.headline)
             Spacer()
             Image(systemName: "arrow.right")
         }

@@ -7,12 +7,12 @@ struct EditorialHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(kicker).editorialLabel()
-            Text(title)
+            Text(kicker.localized).editorialLabel()
+            Text(title.localized)
                 .font(AppFonts.display)
                 .fixedSize(horizontal: false, vertical: true)
             if let subtitle {
-                Text(subtitle)
+                Text(subtitle.localized)
                     .font(AppFonts.caption)
                     .foregroundStyle(AppColors.taupeText)
             }
@@ -31,7 +31,7 @@ struct ErrorText: View {
     let message: String
 
     var body: some View {
-        Label(message, systemImage: "exclamationmark.triangle")
+        Label(message.localized, systemImage: "exclamationmark.triangle")
             .font(AppFonts.caption)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -43,7 +43,7 @@ struct LoadingView: View {
     var body: some View {
         VStack(spacing: 12) {
             ProgressView()
-            Text(message).font(AppFonts.caption)
+            Text(message.localized).font(AppFonts.caption)
         }
         .frame(maxWidth: .infinity)
         .padding()

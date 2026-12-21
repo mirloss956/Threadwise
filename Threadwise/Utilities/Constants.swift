@@ -31,15 +31,15 @@ enum MaterialType: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .cotton: "棉 Cotton"
-        case .polyester: "聚酯纖維 Polyester"
-        case .wool: "羊毛 Wool"
-        case .linen: "亞麻 Linen"
-        case .silk: "絲 Silk"
-        case .nylon: "尼龍 Nylon"
-        case .blend: "混紡／成分不明 Blend"
-        case .unknown: "無法判斷 Unknown"
-        case .other: "其他 Other"
+        case .cotton: String(localized: "棉 Cotton")
+        case .polyester: String(localized: "聚酯纖維 Polyester")
+        case .wool: String(localized: "羊毛 Wool")
+        case .linen: String(localized: "亞麻 Linen")
+        case .silk: String(localized: "絲 Silk")
+        case .nylon: String(localized: "尼龍 Nylon")
+        case .blend: String(localized: "混紡／成分不明 Blend")
+        case .unknown: String(localized: "無法判斷 Unknown")
+        case .other: String(localized: "其他 Other")
         }
     }
 

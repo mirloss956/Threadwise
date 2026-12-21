@@ -9,7 +9,7 @@ struct PrimaryButton: View {
         Button(action: action) {
             HStack(spacing: 8) {
                 if isLoading { ProgressView().tint(AppColors.white) }
-                Text(title).tracking(1)
+                Text(title.localized).tracking(1)
             }
             .font(.system(.subheadline, weight: .semibold))
             .frame(maxWidth: .infinity)

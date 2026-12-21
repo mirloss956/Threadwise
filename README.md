@@ -60,3 +60,10 @@ Xcode 26.2 以上、iOS 17 以上
 - 選全身照後，Gemini 會辨識衣物並自動收進衣櫃（同類型且同顏色視為已存在，只建立關聯）。
 - 氣溫由 Open-Meteo 取得（免金鑰、需網路）；位置用定位，拒絕授權或模擬器無位置時改用台北，可手動修改。
 - 資料模型多了 `OutfitEntry`；若啟動閃退，刪除模擬器上的 App 重裝。
+
+## TipKit 與多國語言
+- **TipKit：** `Components/AppTips.swift` 定義 4 個提示（Scan、OOTD 月曆、衣櫃、衣物詳細頁），按 × 關閉後不再出現；想重看請刪除 App 重裝。
+- **多國語言：** `Resources/Localizable.xcstrings`（介面）與 `InfoPlist.xcstrings`（相機、定位權限說明），支援繁體中文與英文，跟隨系統語言。
+  - 模擬器切換：Settings → General → Language & Region；或 Xcode → Product → Scheme → Edit Scheme → Run → Options → App Language。
+  - 存進資料庫的固定值（類型、季節、洗滌方式）維持中文，只在顯示時翻譯，所以切換語言不會影響既有資料。
+  - 英文模式下，Gemini 會改用英文回覆；回覆內容本身不會事後翻譯。

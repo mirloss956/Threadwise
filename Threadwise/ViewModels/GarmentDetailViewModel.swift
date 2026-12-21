@@ -31,7 +31,7 @@ final class GarmentDetailViewModel {
             errorMessage = error.errorDescription
         } catch {
             context.rollback()
-            errorMessage = "儲存失敗，請重試。"
+            errorMessage = String(localized: "儲存失敗，請重試。")
         }
     }
 }

@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import TipKit
 
 struct WardrobeView: View {
     let uid: String
@@ -23,11 +24,12 @@ struct WardrobeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 16) {
-                        EditorialHeader(title: "我的衣櫃", kicker: "Wardrobe", subtitle: "\(garments.count) 件衣物")
+                        EditorialHeader(title: "我的衣櫃", kicker: "Wardrobe", subtitle: String(localized: "\(garments.count) 件衣物"))
+                        TipView(WardrobeRackTip())
 
                         Picker("篩選方式", selection: $model.filterMode) {
                             ForEach(WardrobeFilterMode.allCases) { mode in
-                                Text(mode.rawValue).tag(mode)
+                                Text(mode.rawValue.localized).tag(mode)
                             }
                         }
                         .pickerStyle(.segmented)
@@ -99,7 +101,7 @@ struct WardrobeView: View {
 
     private func filterButton(_ title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title)
+            Text(title.localized)
                 .font(.system(.subheadline, weight: isSelected ? .bold : .regular))
                 .underline(isSelected)
                 .padding(.vertical, 6)

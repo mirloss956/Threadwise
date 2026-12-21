@@ -77,7 +77,7 @@ final class ScanViewModel {
     func analyze() async {
         guard !isAnalyzing else { return }
         guard let imageData else {
-            errorMessage = "請先選擇照片。"
+            errorMessage = String(localized: "請先選擇照片。")
             return
         }
         isAnalyzing = true

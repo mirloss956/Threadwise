@@ -30,15 +30,15 @@ struct AuthService {
 
     static func message(for error: Error) -> String {
         switch (error as NSError).code {
-        case 17008: "Email 格式不正確。"
-        case 17004, 17009, 17011: "Email 或密碼錯誤。密碼需至少 6 個字元。"
-        case 17007: "這個 Email 已經註冊過。"
-        case 17026: "密碼強度不足，請至少使用 6 個字元。"
-        case 17020: "網路連線失敗，請檢查網路後重試。"
-        case 17010: "嘗試次數過多，請稍後再試。"
-        case 17005: "此帳號已停用。"
-        case 17006: "Firebase 尚未啟用 Email/Password 登入方式。"
-        default: "操作失敗，請稍後再試。"
+        case 17008: String(localized: "Email 格式不正確。")
+        case 17004, 17009, 17011: String(localized: "Email 或密碼錯誤。密碼需至少 6 個字元。")
+        case 17007: String(localized: "這個 Email 已經註冊過。")
+        case 17026: String(localized: "密碼強度不足，請至少使用 6 個字元。")
+        case 17020: String(localized: "網路連線失敗，請檢查網路後重試。")
+        case 17010: String(localized: "嘗試次數過多，請稍後再試。")
+        case 17005: String(localized: "此帳號已停用。")
+        case 17006: String(localized: "Firebase 尚未啟用 Email/Password 登入方式。")
+        default: String(localized: "操作失敗，請稍後再試。")
         }
     }
 }

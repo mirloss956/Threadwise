@@ -27,7 +27,7 @@ struct CareGuideView: View {
                     TextField("顏色", text: $color)
                         .textFieldStyle(.roundedBorder)
                     Picker("季節", selection: $season) {
-                        ForEach(Constants.seasons, id: \.self) { Text($0) }
+                        ForEach(Constants.seasons, id: \.self) { Text($0.localized) }
                     }
                     .pickerStyle(.segmented)
                     if let errorMessage { ErrorText(message: errorMessage) }
@@ -44,7 +44,7 @@ struct CareGuideView: View {
     private func save() {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else {
-            errorMessage = "請輸入衣物名稱。"
+            errorMessage = String(localized: "請輸入衣物名稱。")
             return
         }
         do {
@@ -52,7 +52,7 @@ struct CareGuideView: View {
             model.reset()
             onSaved()
         } catch {
-            errorMessage = "儲存失敗，輸入內容已保留，請重試。"
+            errorMessage = String(localized: "儲存失敗，輸入內容已保留，請重試。")
         }
     }
 }

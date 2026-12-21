@@ -5,7 +5,7 @@ struct MaterialTag: View {
     let confirmed: Bool
 
     var body: some View {
-        Text("\(MaterialType.displayName(for: material))・\(confirmed ? "已確認" : "未確認")")
+        Text("\(MaterialType.displayName(for: material))・\(confirmed ? String(localized: "已確認") : String(localized: "未確認"))")
             .font(AppFonts.label)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)

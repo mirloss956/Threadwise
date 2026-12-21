@@ -14,7 +14,7 @@ final class AuthViewModel {
 
     func signIn() async {
         guard !trimmedEmail.isEmpty, !password.isEmpty else {
-            errorMessage = "請輸入 Email 與密碼。"
+            errorMessage = String(localized: "請輸入 Email 與密碼。")
             return
         }
         await run { try await AuthService.shared.signIn(email: self.trimmedEmail, password: self.password) }
@@ -22,11 +22,11 @@ final class AuthViewModel {
 
     func register() async {
         guard !trimmedEmail.isEmpty, !password.isEmpty else {
-            errorMessage = "請輸入 Email 與密碼。"
+            errorMessage = String(localized: "請輸入 Email 與密碼。")
             return
         }
         guard password == confirmPassword else {
-            errorMessage = "兩次輸入的密碼不一致。"
+            errorMessage = String(localized: "兩次輸入的密碼不一致。")
             return
         }
         await run { try await AuthService.shared.register(email: self.trimmedEmail, password: self.password) }

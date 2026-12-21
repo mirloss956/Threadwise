@@ -55,6 +55,11 @@ final class CareRecord {
         return formatted.isEmpty ? method : formatted
     }
 
+    /// 顯示用：把固定的洗滌方式名稱翻成目前語言，使用者自填的文字原樣保留
+    var localizedMethod: String {
+        displayMethod.split(separator: "・").map { String($0).localized }.joined(separator: "・")
+    }
+
     static func formatSummary(
         washingMethod: String?,
         dryingMethod: String?,
