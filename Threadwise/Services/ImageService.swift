@@ -724,3 +724,26 @@ private extension CGImagePropertyOrientation {
         }
     }
 }
+
+extension ImageService {
+    /// 依 Gemini 的 [ymin, xmin, ymax, xmax]（0–1000）裁出單件衣物。
+    /// 座標不合理或裁出來太小時回傳 nil，由呼叫端改用整張照片
+    static func crop(_ data: Data, box: [Int]?) -> Data? {
+        guard let box, box.count == 4, let image = UIImage(data: data) else { return nil }
+        let values = box.map { CGFloat(min(max($0, 0), 1000)) / 1000 }
+        let (ymin, xmin, ymax, xmax) = (values[0], values[1], values[2], values[3])
+        guard ymax - ymin > 0.1, xmax - xmin > 0.1 else { return nil }
+        let size = image.size
+        let rect = CGRect(
+            x: xmin * size.width, y: ymin * size.height,
+            width: (xmax - xmin) * size.width, height: (ymax - ymin) * size.height
+        ).integral
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let cropped = UIGraphicsImageRenderer(size: rect.size, format: format).image { _ in
+            image.draw(at: CGPoint(x: -rect.origin.x, y: -rect.origin.y))
+        }
+        return cropped.jpegData(compressionQuality: 0.8)
+    }
+}

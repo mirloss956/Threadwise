@@ -25,6 +25,9 @@ final class Garment {
     var guides: [CareGuide] = []
     @Relationship(deleteRule: .cascade, inverse: \CareRecord.garment)
     var records: [CareRecord] = []
+    // 衣物被刪除時，只移除與穿搭紀錄的關聯，不刪除穿搭照片
+    @Relationship(deleteRule: .nullify, inverse: \OutfitEntry.garments)
+    var outfits: [OutfitEntry] = []
 
     init(
         ownerUID: String,

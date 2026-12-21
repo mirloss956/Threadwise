@@ -17,6 +17,8 @@ protocol FabricAIService {
         careLabelText: String?,
         notes: String?
     ) async throws -> CareGuideResult
+
+    func detectOutfitGarments(imageData: Data) async throws -> [DetectedGarment]
 }
 
 enum AIError: LocalizedError {
@@ -134,6 +136,46 @@ struct GeminiService: FabricAIService {
             result.warnings.insert("材質尚未經使用者確認，以下建議僅供保守參考。", at: 0)
         }
         return result
+    }
+
+    func detectOutfitGarments(imageData: Data) async throws -> [DetectedGarment] {
+        let schema = Schema.object(properties: [
+            "garments": .array(items: .object(
+                properties: [
+                    "name": .string(description: "簡短中文名稱，例如「白色寬版襯衫」"),
+                    "category": .enumeration(values: Constants.categories),
+                    "color": .string(description: "主要顏色，中文"),
+                    "predictedMaterial": .string(description: "Cotton, Polyester, Wool, Linen, Silk, Nylon, Blend 或 Unknown"),
+                    "box": .array(
+                        items: .integer(),
+                        description: "邊界框 [ymin, xmin, ymax, xmax]，座標為 0 到 1000 的相對值"
+                    ),
+                ],
+                optionalProperties: ["box"]
+            )),
+        ])
+        let prompt = """
+        這是一張穿搭全身照。請列出照片中此人穿著的每一件衣物（上衣、褲子、裙裝、洋裝、外套）。
+        不要列出鞋子、包包、飾品、帽子。看不清楚的衣物不要猜。每件只列一次，最多 8 件。
+        材質只能依外觀推測，不確定就填 Unknown。
+        """
+        struct Wrapper: Decodable { var garments: [DetectedGarment] }
+        let wrapper: Wrapper = try await request(schema: schema) { model in
+            try await model.generateContent(
+                InlineDataPart(data: imageData, mimeType: "image/jpeg"), prompt
+            )
+        }
+        // 模型輸出視為不可信輸入：限制數量與長度，過濾空名稱
+        let cleaned: [DetectedGarment] = wrapper.garments.prefix(8).compactMap { item in
+            var item = item
+            item.name = clip(item.name, 40)
+            guard !item.name.isEmpty else { return nil }
+            if !Constants.categories.contains(item.category) { item.category = "其他" }
+            item.color = clip(item.color, 20)
+            item.predictedMaterial = clip(item.predictedMaterial, 40)
+            return item
+        }
+        return Array(cleaned)
     }
 
     private func request<T: Decodable>(

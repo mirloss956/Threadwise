@@ -1,0 +1,68 @@
+import Foundation
+import SwiftData
+
+/// 某一天的穿搭紀錄（OOTD）。一天一筆。
+@Model
+final class OutfitEntry {
+    var id: UUID
+    var ownerUID: String
+    /// 當天 00:00（使用者時區），用來對應月曆格子
+    var date: Date
+    @Attribute(.externalStorage) var photoData: Data?
+    var note: String?
+    /// 氣溫（攝氏）。取不到時為 nil，使用者可手動輸入
+    var tempMax: Double?
+    var tempMin: Double?
+    var weatherCode: Int?
+    /// 氣溫是自動取得還是手動輸入
+    var weatherIsManual: Bool
+    /// notStarted / analyzing / done / failed
+    var analysisStatus: String
+    var createdAt: Date
+
+    /// 照片中辨識出並收錄進衣櫃的衣物
+    var garments: [Garment] = []
+
+    init(ownerUID: String, date: Date, photoData: Data?, note: String? = nil) {
+        self.id = UUID()
+        self.ownerUID = ownerUID
+        self.date = Calendar.current.startOfDay(for: date)
+        self.photoData = photoData
+        self.note = note
+        self.weatherIsManual = false
+        self.analysisStatus = AnalysisStatus.notStarted.rawValue
+        self.createdAt = .now
+    }
+
+    enum AnalysisStatus: String { case notStarted, analyzing, done, failed }
+
+    var status: AnalysisStatus {
+        get { AnalysisStatus(rawValue: analysisStatus) ?? .notStarted }
+        set { analysisStatus = newValue.rawValue }
+    }
+
+    var temperatureText: String? {
+        switch (tempMin, tempMax) {
+        case let (low?, high?): "\(Int(low.rounded()))°–\(Int(high.rounded()))°"
+        case let (nil, high?): "\(Int(high.rounded()))°"
+        case let (low?, nil): "\(Int(low.rounded()))°"
+        default: nil
+        }
+    }
+
+    /// 月曆格子用的短版：只顯示最高溫
+    var shortTemperatureText: String? {
+        guard let value = tempMax ?? tempMin else { return nil }
+        return "\(Int(value.rounded()))°"
+    }
+}
+
+/// Gemini 從全身照辨識出的單件衣物
+struct DetectedGarment: Decodable, Hashable {
+    var name: String
+    var category: String
+    var color: String
+    var predictedMaterial: String
+    /// [ymin, xmin, ymax, xmax]，0–1000 相對座標
+    var box: [Int]?
+}
