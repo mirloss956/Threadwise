@@ -18,7 +18,7 @@ struct ThreadwiseApp: App {
                 .tint(AppColors.charcoal)
                 .preferredColorScheme(.light)
         }
-        .modelContainer(for: [Garment.self, FabricAnalysis.self, CareGuide.self, CareRecord.self])
+        .modelContainer(for: [Garment.self, FabricAnalysis.self, CareGuide.self, CareRecord.self, OutfitEntry.self])
     }
 }
 
@@ -47,18 +47,18 @@ private struct RootView: View {
     }
 }
 
-enum AppTab: Hashable { case home, scan, wardrobe, profile }
+enum AppTab: Hashable { case ootd, scan, wardrobe, profile }
 
 struct MainTabView: View {
     let uid: String
     let email: String?
-    @State private var tab: AppTab = .home
+    @State private var tab: AppTab = .ootd
 
     var body: some View {
         TabView(selection: $tab) {
-            HomeView(uid: uid, tab: $tab)
-                .tabItem { Label("Home", systemImage: "house") }
-                .tag(AppTab.home)
+            OutfitCalendarView(uid: uid)
+                .tabItem { Label("今日穿搭", systemImage: "calendar") }
+                .tag(AppTab.ootd)
             ScanView(uid: uid, onSaved: { tab = .wardrobe })
                 .tabItem { Label("Scan", systemImage: "viewfinder") }
                 .tag(AppTab.scan)

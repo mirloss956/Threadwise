@@ -19,7 +19,6 @@ final class ScanViewModel {
     var path: [ScanStep] = []
 
     // 輸入
-    var photoItem: PhotosPickerItem?
     var imageData: Data?
     var category = Constants.categories[0]
     var hasCareLabel = false
@@ -69,16 +68,10 @@ final class ScanViewModel {
         return text.isEmpty ? nil : text
     }
 
-    func loadPhoto() async {
-        guard let photoItem else { return }
+    func setImage(_ data: Data) {
+        imageData = data
         errorMessage = nil
-        do {
-            imageData = try await ImageService.load(photoItem)
-            clearResults()
-        } catch {
-            imageData = nil
-            errorMessage = ImageError.unreadable.errorDescription
-        }
+        clearResults()
     }
 
     func analyze() async {
@@ -167,7 +160,6 @@ final class ScanViewModel {
 
     func reset() {
         path = []
-        photoItem = nil
         imageData = nil
         category = Constants.categories[0]
         hasCareLabel = false
