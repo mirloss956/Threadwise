@@ -3826,47 +3826,47 @@
         }
       }
     },
-    "tip.scan.title": {
+    "先拍一張布料近照": {
       "extractionState": "manual",
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "選一張清楚的布料近照"
+            "value": "先拍一張布料近照"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a clear close-up of the fabric"
+            "value": "Start with a close-up of the fabric"
           }
         }
       }
     },
-    "tip.scan.message": {
+    "把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。": {
       "extractionState": "manual",
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "紋理越清楚，AI 推測的材質越準；整件衣服的遠景照只會得到低信心的結果。"
+            "value": "把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The clearer the texture, the better the AI's guess. A full-garment shot only gets a low-confidence result."
+            "value": "Get close enough to show the weave. A shot of the whole garment makes the AI less sure."
           }
         }
       }
     },
-    "tip.ootd.title": {
+    "點一天，記錄你的穿搭": {
       "extractionState": "manual",
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "點日期，記錄當天穿搭"
+            "value": "點一天，記錄你的穿搭"
           }
         },
         "en": {
@@ -3877,87 +3877,87 @@
         }
       }
     },
-    "tip.ootd.message": {
+    "選一張全身照就好，AI 會幫你找出衣服，也會記下當天幾度。": {
       "extractionState": "manual",
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "選一張全身照，AI 會截出身上的衣服，並自動記下當天氣溫。"
+            "value": "選一張全身照就好，AI 會幫你找出衣服，也會記下當天幾度。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick a full-body photo. AI cuts out each garment and the day's temperature is saved automatically."
+            "value": "Just pick a full-body photo. AI finds the clothes and notes the day's temperature."
           }
         }
       }
     },
-    "tip.wardrobe.title": {
+    "點一下衣服看大圖": {
       "extractionState": "manual",
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "點衣物就能放大"
+            "value": "點一下衣服看大圖"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap a garment to enlarge it"
+            "value": "Tap a garment to see it bigger"
           }
         }
       }
     },
-    "tip.wardrobe.message": {
+    "再點「查看詳情與照護指南」，就知道這件衣服該怎麼洗。": {
       "extractionState": "manual",
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "放大後可以看材質與顏色，再進入詳情查看照護指南。"
+            "value": "再點「查看詳情與照護指南」，就知道這件衣服該怎麼洗。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "See its material and color, then open details for the care guide."
+            "value": "Then tap \"View details & care guide\" to see how to wash it."
           }
         }
       }
     },
-    "tip.guide.title": {
+    "想知道怎麼洗？": {
       "extractionState": "manual",
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "產生專屬的照護指南"
+            "value": "想知道怎麼洗？"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Generate a care guide"
+            "value": "Not sure how to wash it?"
           }
         }
       }
     },
-    "tip.guide.message": {
+    "按下面的按鈕，AI 會依材質和洗標，告訴你怎麼洗、晾、燙。": {
       "extractionState": "manual",
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "依這件衣物的材質與洗標，整理洗滌、晾乾與熨燙的建議。"
+            "value": "按下面的按鈕，AI 會依材質和洗標，告訴你怎麼洗、晾、燙。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Get washing, drying and ironing advice based on this garment's material and label."
+            "value": "Tap the button below. AI will suggest how to wash, dry and iron it, based on its material and label."
           }
         }
       }

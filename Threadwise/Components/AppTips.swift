@@ -5,25 +5,25 @@ import TipKit
 /// 想重看的話，刪除 App 重新安裝即可。
 
 struct ScanPhotoTip: Tip {
-    var title: Text { Text("tip.scan.title") }
-    var message: Text? { Text("tip.scan.message") }
+    var title: Text { Text("先拍一張布料近照") }
+    var message: Text? { Text("把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。") }
     var image: Image? { Image(systemName: "viewfinder") }
 }
 
 struct OutfitCalendarTip: Tip {
-    var title: Text { Text("tip.ootd.title") }
-    var message: Text? { Text("tip.ootd.message") }
+    var title: Text { Text("點一天，記錄你的穿搭") }
+    var message: Text? { Text("選一張全身照就好，AI 會幫你找出衣服，也會記下當天幾度。") }
     var image: Image? { Image(systemName: "calendar") }
 }
 
 struct WardrobeRackTip: Tip {
-    var title: Text { Text("tip.wardrobe.title") }
-    var message: Text? { Text("tip.wardrobe.message") }
+    var title: Text { Text("點一下衣服看大圖") }
+    var message: Text? { Text("再點「查看詳情與照護指南」，就知道這件衣服該怎麼洗。") }
     var image: Image? { Image(systemName: "hand.tap") }
 }
 
 struct GarmentGuideTip: Tip {
-    var title: Text { Text("tip.guide.title") }
-    var message: Text? { Text("tip.guide.message") }
+    var title: Text { Text("想知道怎麼洗？") }
+    var message: Text? { Text("按下面的按鈕，AI 會依材質和洗標，告訴你怎麼洗、晾、燙。") }
     var image: Image? { Image(systemName: "text.book.closed") }
 }
