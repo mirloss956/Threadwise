@@ -32,7 +32,7 @@ struct OutfitCalendarView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     EditorialHeader(
                         title: "穿搭月曆",
-                        kicker: "OOTD",
+                        kicker: "今日穿搭",
                         subtitle: "本月記錄 \(monthEntryCount) 天"
                     )
                     monthBar

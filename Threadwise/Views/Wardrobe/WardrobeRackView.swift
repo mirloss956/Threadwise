@@ -47,7 +47,7 @@ struct WardrobeRackView: View {
                         }
                     }
                     .padding(.horizontal, 24)
-                    .padding(.top, firstRowHeight + 28)
+                    .padding(.top, firstRowHeight + 48)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
@@ -271,7 +271,7 @@ private struct SelectedGarmentSpotlight: View {
             .buttonStyle(.plain)
         }
         .padding(18)
-        .background(AppColors.white.opacity(0.72))
+        .background(AppColors.white)
         .overlay(Rectangle().stroke(AppColors.stone, lineWidth: 1))
     }
 }

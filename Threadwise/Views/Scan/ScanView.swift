@@ -13,14 +13,16 @@ struct ScanView: View {
                     EditorialHeader(
                         title: "看懂你的布料",
                         kicker: "Scan",
-                        subtitle: "選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。"
+                        subtitle: "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。"
                     )
 
-                    PhotosPicker(selection: $model.photoItem, matching: .images) {
+                    PhotoSourcePicker(onImageData: { data in
+                        model.setImage(data)
+                    }) {
                         ZStack {
                             GarmentImage(data: model.imageData)
                                 .frame(height: 260)
-                            Text(model.imageData == nil ? "從相簿選擇照片" : "更換照片")
+                            Text(model.imageData == nil ? "拍照或從相簿選擇照片" : "更換照片")
                                 .font(AppFonts.headline)
                                 .padding(12)
                                 .background(AppColors.ivory)
@@ -64,9 +66,6 @@ struct ScanView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .editorialBackground()
-            .onChange(of: model.photoItem) {
-                Task { await model.loadPhoto() }
-            }
             .navigationDestination(for: ScanStep.self) { step in
                 switch step {
                 case .analysis:

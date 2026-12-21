@@ -19,7 +19,6 @@ struct GarmentForm: View {
     let uid: String
     let garment: Garment?
 
-    @State private var photoItem: PhotosPickerItem?
     @State private var imageData: Data?
     @State private var name = ""
     @State private var category = Constants.categories[0]
@@ -61,7 +60,14 @@ struct GarmentForm: View {
                     if imageData != nil {
                         GarmentImage(data: imageData).frame(height: 220)
                     }
-                    PhotosPicker(imageData == nil ? "從相簿選擇" : "更換照片", selection: $photoItem, matching: .images)
+                    PhotoSourcePicker(onImageData: { data in
+                        imageData = data
+                        errorMessage = nil
+                    }, onError: { message in
+                        errorMessage = message
+                    }) {
+                        Text(imageData == nil ? "拍照或從相簿選擇" : "更換照片")
+                    }
                 }
                 Section("基本資料") {
                     TextField("名稱（必填）", text: $name)
@@ -101,19 +107,6 @@ struct GarmentForm: View {
                     Button("儲存", action: save)
                 }
             }
-            .onChange(of: photoItem) {
-                Task { await loadPhoto() }
-            }
-        }
-    }
-
-    private func loadPhoto() async {
-        guard let photoItem else { return }
-        do {
-            imageData = try await ImageService.load(photoItem)
-            errorMessage = nil
-        } catch {
-            errorMessage = ImageError.unreadable.errorDescription
         }
     }
 

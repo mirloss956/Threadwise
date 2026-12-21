@@ -8,7 +8,6 @@ struct AddOutfitView: View {
 
     let uid: String
     @State private var date: Date
-    @State private var photoItem: PhotosPickerItem?
     @State private var photoData: Data?
     @State private var note = ""
     @State private var tempMax = ""
@@ -32,7 +31,14 @@ struct AddOutfitView: View {
                     if photoData != nil {
                         GarmentImage(data: photoData).aspectRatio(9 / 16, contentMode: .fit)
                     }
-                    PhotosPicker(photoData == nil ? "從相簿選擇" : "更換照片", selection: $photoItem, matching: .images)
+                    PhotoSourcePicker(isLoading: $isLoadingPhoto, onImageData: { data in
+                        photoData = data
+                        errorMessage = nil
+                    }, onError: { message in
+                        errorMessage = message
+                    }) {
+                        Text(photoData == nil ? "拍照或從相簿選擇" : "更換照片")
+                    }
                     if isLoadingPhoto { LoadingView(message: "讀取照片中") }
                     Text("儲存後 AI 會辨識並自動截出照片中的衣服，僅供預覽。")
                         .font(AppFonts.caption)
@@ -73,19 +79,6 @@ struct AddOutfitView: View {
             }
             .task { await autoFillWeather() }
             .onChange(of: date) { Task { await autoFillWeather() } }
-            .onChange(of: photoItem) { _, item in Task { await loadPhoto(item) } }
-        }
-    }
-
-    private func loadPhoto(_ item: PhotosPickerItem?) async {
-        guard let item else { return }
-        isLoadingPhoto = true
-        defer { isLoadingPhoto = false }
-        do {
-            photoData = try await ImageService.load(item)
-            errorMessage = nil
-        } catch {
-            errorMessage = error.localizedDescription
         }
     }
 
