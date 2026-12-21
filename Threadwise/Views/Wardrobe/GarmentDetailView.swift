@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import TipKit
 
 struct GarmentDetailView: View {
     @Environment(\.modelContext) private var context
@@ -63,7 +64,8 @@ struct GarmentDetailView: View {
             }
             if let message = model.errorMessage { ErrorText(message: message) }
             if model.isGenerating { LoadingView(message: "正在整理照護指南") }
-            Button(garment.latestGuide == nil ? "產生照護指南" : "重新產生指南") {
+            if garment.latestGuide == nil { TipView(GarmentGuideTip()) }
+            Button(LocalizedStringKey(garment.latestGuide == nil ? "產生照護指南" : "重新產生指南")) {
                 Task { await model.generateGuide(for: garment, context: context) }
             }
             .buttonStyle(SecondaryButtonStyle())
@@ -82,9 +84,9 @@ struct GarmentDetailView: View {
 
     private func row(_ title: String, _ value: String) -> some View {
         HStack {
-            Text(title).foregroundStyle(AppColors.taupeText)
+            Text(title.localized).foregroundStyle(AppColors.taupeText)
             Spacer()
-            Text(value)
+            Text(value.localized)
         }
         .font(AppFonts.body)
     }
@@ -107,7 +109,7 @@ struct GarmentDetailView: View {
         } catch {
             context.rollback()
             isDeleted = false
-            model.errorMessage = "刪除失敗，請重試。"
+            model.errorMessage = String(localized: "刪除失敗，請重試。")
         }
     }
 }
@@ -135,7 +137,7 @@ struct AddCareRecordView: View {
                     Picker("洗滌", selection: $washingMethod) {
                         Text("未選擇").tag(String?.none)
                         ForEach(Constants.washingMethods, id: \.self) { method in
-                            Text(method).tag(String?.some(method))
+                            Text(method.localized).tag(String?.some(method))
                         }
                     }
                 }
@@ -144,7 +146,7 @@ struct AddCareRecordView: View {
                     Picker("晾乾／烘乾", selection: $dryingMethod) {
                         Text("未選擇").tag(String?.none)
                         ForEach(Constants.dryingMethods, id: \.self) { method in
-                            Text(method).tag(String?.some(method))
+                            Text(method.localized).tag(String?.some(method))
                         }
                     }
                 }
@@ -155,7 +157,7 @@ struct AddCareRecordView: View {
                             toggleOtherMethod(method)
                         } label: {
                             HStack {
-                                Text(method)
+                                Text(method.localized)
                                     .foregroundStyle(AppColors.charcoal)
                                 Spacer()
                                 if selectedOtherMethods.contains(method) {
@@ -206,7 +208,7 @@ struct AddCareRecordView: View {
     private func save() {
         let orderedOthers = Constants.otherCareMethods.filter { selectedOtherMethods.contains($0) }
         guard washingMethod != nil || dryingMethod != nil || !orderedOthers.isEmpty else {
-            errorMessage = "請至少選擇一項洗滌、乾燥或其他保養方式。"
+            errorMessage = String(localized: "請至少選擇一項洗滌、乾燥或其他保養方式。")
             return
         }
 
@@ -225,7 +227,7 @@ struct AddCareRecordView: View {
             dismiss()
         } catch {
             context.rollback()
-            errorMessage = "儲存失敗，請重試。"
+            errorMessage = String(localized: "儲存失敗，請重試。")
         }
     }
 }

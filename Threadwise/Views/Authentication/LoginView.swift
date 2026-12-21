@@ -34,12 +34,12 @@ struct AuthField: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).editorialLabel()
+            Text(title.localized).editorialLabel()
             Group {
                 if secure {
-                    SecureField(title, text: $text)
+                    SecureField(title.localized, text: $text)
                 } else {
-                    TextField(title, text: $text)
+                    TextField(title.localized, text: $text)
                 }
             }
             .textInputAutocapitalization(.never)

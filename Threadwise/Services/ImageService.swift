@@ -10,7 +10,7 @@ import Vision
 enum ImageError: LocalizedError {
     case unreadable
 
-    var errorDescription: String? { "照片讀取失敗，請重新選擇。" }
+    var errorDescription: String? { String(localized: "照片讀取失敗，請重新選擇。") }
 }
 
 enum ImageService {

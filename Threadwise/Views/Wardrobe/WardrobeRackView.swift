@@ -154,7 +154,7 @@ private struct GarmentItem: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(garment.name)，\(garment.category)")
-        .accessibilityHint(isSelected ? "已放大，點選可縮小" : "點選可放大檢視")
+        .accessibilityHint(LocalizedStringKey(isSelected ? "已放大，點選可縮小" : "點選可放大檢視"))
     }
 }
 
@@ -233,7 +233,7 @@ private struct SelectedGarmentSpotlight: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("\(garment.category) · \(garment.season ?? "未指定季節")")
+                    Text("\(garment.category.localized) · \((garment.season ?? "未指定季節").localized)")
                         .editorialLabel()
                     Text(garment.name)
                         .font(AppFonts.title)

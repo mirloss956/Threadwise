@@ -66,17 +66,17 @@ struct GarmentForm: View {
                     }, onError: { message in
                         errorMessage = message
                     }) {
-                        Text(imageData == nil ? "拍照或從相簿選擇" : "更換照片")
+                        Text(LocalizedStringKey(imageData == nil ? "拍照或從相簿選擇" : "更換照片"))
                     }
                 }
                 Section("基本資料") {
                     TextField("名稱（必填）", text: $name)
                     Picker("類型", selection: $category) {
-                        ForEach(Constants.categories, id: \.self) { Text($0) }
+                        ForEach(Constants.categories, id: \.self) { Text($0.localized) }
                     }
                     TextField("顏色", text: $color)
                     Picker("季節", selection: $season) {
-                        ForEach(Constants.seasons, id: \.self) { Text($0) }
+                        ForEach(Constants.seasons, id: \.self) { Text($0.localized) }
                     }
                 }
                 Section("材質與洗標") {
@@ -97,7 +97,7 @@ struct GarmentForm: View {
             }
             .scrollContentBackground(.hidden)
             .background(AppColors.ivory)
-            .navigationTitle(title)
+            .navigationTitle(LocalizedStringKey(title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -113,7 +113,7 @@ struct GarmentForm: View {
     private func save() {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else {
-            errorMessage = "請輸入衣物名稱。"
+            errorMessage = String(localized: "請輸入衣物名稱。")
             return
         }
         let custom = customMaterial.trimmingCharacters(in: .whitespaces)
@@ -138,7 +138,7 @@ struct GarmentForm: View {
             dismiss()
         } catch {
             context.rollback()
-            errorMessage = "儲存失敗，輸入內容已保留，請重試。"
+            errorMessage = String(localized: "儲存失敗，輸入內容已保留，請重試。")
         }
     }
 }

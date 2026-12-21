@@ -10,7 +10,7 @@ struct DayWeather: Equatable {
 enum WeatherError: LocalizedError {
     case unavailable
 
-    var errorDescription: String? { "目前取不到氣溫，請手動輸入。" }
+    var errorDescription: String? { String(localized: "目前取不到氣溫，請手動輸入。") }
 }
 
 /// 以 Open-Meteo（免金鑰）取得某天氣溫；位置用 CoreLocation，拒絕授權時改用台北

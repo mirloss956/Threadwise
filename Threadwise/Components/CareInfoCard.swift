@@ -8,9 +8,9 @@ struct CareInfoSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             SectionDivider()
-            Text(kicker).editorialLabel().padding(.top, 6)
-            Text(title).font(AppFonts.headline)
-            Text(text).font(AppFonts.body)
+            Text(kicker.localized).editorialLabel().padding(.top, 6)
+            Text(title.localized).font(AppFonts.headline)
+            Text(text.localized).font(AppFonts.body)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

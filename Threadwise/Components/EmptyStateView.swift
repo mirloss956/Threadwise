@@ -8,12 +8,12 @@ struct EmptyStateView: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Text(title).font(AppFonts.title)
-            Text(message)
+            Text(title.localized).font(AppFonts.title)
+            Text(message.localized)
                 .font(AppFonts.caption)
                 .foregroundStyle(AppColors.taupeText)
             if let actionTitle, let action {
-                Button(actionTitle, action: action)
+                Button(actionTitle.localized, action: action)
                     .buttonStyle(SecondaryButtonStyle())
                     .padding(.top, 8)
             }

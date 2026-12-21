@@ -41,7 +41,7 @@ struct AnalysisView: View {
                     SectionDivider()
                     Text("請確認材質").font(AppFonts.title)
                     Picker("確認方式", selection: $model.choice) {
-                        ForEach(ConfirmChoice.allCases) { Text($0.rawValue).tag(Optional($0)) }
+                        ForEach(ConfirmChoice.allCases) { Text($0.rawValue.localized).tag(Optional($0)) }
                     }
                     .pickerStyle(.segmented)
                     if model.choice == .modify {
@@ -77,9 +77,9 @@ struct AnalysisView: View {
 
     private func confidenceText(_ value: String) -> String {
         switch value {
-        case "high": "High（高）"
-        case "medium": "Medium（中）"
-        default: "Low（低）"
+        case "high": String(localized: "High（高）")
+        case "medium": String(localized: "Medium（中）")
+        default: String(localized: "Low（低）")
         }
     }
 }

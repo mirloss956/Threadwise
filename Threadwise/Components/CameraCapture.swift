@@ -91,7 +91,7 @@ struct PhotoSourcePicker<Content: View>: View {
 
     private func handleCaptured(_ image: UIImage) async {
         guard let jpeg = image.jpegData(compressionQuality: 0.9) else {
-            onError?(ImageError.unreadable.errorDescription ?? "照片讀取失敗，請重新選擇。")
+            onError?(ImageError.unreadable.errorDescription ?? String(localized: "照片讀取失敗，請重新選擇。"))
             return
         }
         isLoading.wrappedValue = true

@@ -32,7 +32,7 @@ struct CareRecordRow: View {
             SectionDivider()
             Text(record.date.formatted(date: .abbreviated, time: .omitted)).editorialLabel()
                 .padding(.top, 4)
-            Text(showsName ? "\(record.garment?.name ?? "衣物")・\(record.displayMethod)" : record.displayMethod)
+            Text(showsName ? "\(record.garment?.name ?? String(localized: "衣物"))・\(record.localizedMethod)" : record.localizedMethod)
                 .font(AppFonts.headline)
             if let note = record.note {
                 Text(note).font(AppFonts.caption)

@@ -1,5 +1,6 @@
 import PhotosUI
 import SwiftUI
+import TipKit
 
 struct ScanView: View {
     let uid: String
@@ -15,6 +16,7 @@ struct ScanView: View {
                         kicker: "Scan",
                         subtitle: "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。"
                     )
+                    TipView(ScanPhotoTip())
 
                     PhotoSourcePicker(onImageData: { data in
                         model.setImage(data)
@@ -22,7 +24,7 @@ struct ScanView: View {
                         ZStack {
                             GarmentImage(data: model.imageData)
                                 .frame(height: 260)
-                            Text(model.imageData == nil ? "拍照或從相簿選擇照片" : "更換照片")
+                            Text(LocalizedStringKey(model.imageData == nil ? "拍照或從相簿選擇照片" : "更換照片"))
                                 .font(AppFonts.headline)
                                 .padding(12)
                                 .background(AppColors.ivory)
@@ -34,7 +36,7 @@ struct ScanView: View {
                         Text("衣物類型")
                         Spacer()
                         Picker("衣物類型", selection: $model.category) {
-                            ForEach(Constants.categories, id: \.self) { Text($0) }
+                            ForEach(Constants.categories, id: \.self) { Text($0.localized) }
                         }
                     }
                     SectionDivider()

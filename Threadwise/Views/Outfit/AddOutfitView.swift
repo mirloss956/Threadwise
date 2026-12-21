@@ -37,7 +37,7 @@ struct AddOutfitView: View {
                     }, onError: { message in
                         errorMessage = message
                     }) {
-                        Text(photoData == nil ? "拍照或從相簿選擇" : "更換照片")
+                        Text(LocalizedStringKey(photoData == nil ? "拍照或從相簿選擇" : "更換照片"))
                     }
                     if isLoadingPhoto { LoadingView(message: "讀取照片中") }
                     Text("儲存後 AI 會辨識並自動截出照片中的衣服，僅供預覽。")
@@ -115,7 +115,7 @@ struct AddOutfitView: View {
         do {
             try context.save()
         } catch {
-            errorMessage = "儲存失敗，請重試。"
+            errorMessage = String(localized: "儲存失敗，請重試。")
             return
         }
         dismiss()
