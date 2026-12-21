@@ -125,7 +125,7 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
 enum WeatherSymbol {
     /// WMO weather code → SF Symbol
     static func name(for code: Int?) -> String {
-        switch code {
+        switch code ?? -1 {
         case 0: "sun.max"
         case 1, 2: "cloud.sun"
         case 3: "cloud"

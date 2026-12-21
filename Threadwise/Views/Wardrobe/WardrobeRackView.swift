@@ -19,23 +19,41 @@ struct WardrobeRackView: View {
         return garments.first { $0.id == selectedGarmentID }
     }
 
+    /// 詳情面板覆蓋的垂直位置：永遠以「第一列」的實際高度為準，
+    /// 這樣不管選到的衣物在第幾列，面板都像只有一列衣物時一樣緊接在下方，並蓋住後面幾列。
+    @State private var firstRowHeight: CGFloat = 230
+
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            VStack(alignment: .leading, spacing: 28) {
-                ForEach(Array(rows.enumerated()), id: \.offset) { _, rowGarments in
-                    RackRow(garments: rowGarments, selectedGarmentID: $selectedGarmentID)
-                }
-            }
-
-            if let selected = selectedGarment {
-                SelectedGarmentSpotlight(garment: selected) {
-                    withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
-                        selectedGarmentID = nil
+            ZStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 28) {
+                    ForEach(Array(rows.enumerated()), id: \.offset) { index, rowGarments in
+                        RackRow(garments: rowGarments, selectedGarmentID: $selectedGarmentID)
+                            .background(alignment: .top) {
+                                if index == 0 {
+                                    GeometryReader { proxy in
+                                        Color.clear
+                                            .preference(key: FirstRowHeightPreferenceKey.self, value: proxy.size.height)
+                                    }
+                                }
+                            }
                     }
                 }
-                .padding(.horizontal, 24)
-                .transition(.move(edge: .bottom).combined(with: .opacity))
-            } else {
+
+                if let selected = selectedGarment {
+                    SelectedGarmentSpotlight(garment: selected) {
+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+                            selectedGarmentID = nil
+                        }
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.top, firstRowHeight + 28)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .onPreferenceChange(FirstRowHeightPreferenceKey.self) { firstRowHeight = $0 }
+
+            if selectedGarment == nil {
                 Text("點選衣物即可放大檢視")
                     .font(AppFonts.caption)
                     .foregroundStyle(AppColors.taupeText)
@@ -44,6 +62,13 @@ struct WardrobeRackView: View {
                     .padding(.horizontal, 24)
             }
         }
+    }
+}
+
+private struct FirstRowHeightPreferenceKey: PreferenceKey {
+    static var defaultValue: CGFloat = 230
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
     }
 }
 

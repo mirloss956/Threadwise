@@ -45,6 +45,12 @@
 		4BB330F630D4D99D000F817D /* CareRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330AD30D4D99D000F817D /* CareRecord.swift */; };
 		4BB330F830D4E1EB000F817D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4BB330F730D4E1EB000F817D /* GoogleService-Info.plist */; };
 		4BB330FA30D50DDB000F817D /* WardrobeRackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330F930D50DDB000F817D /* WardrobeRackView.swift */; };
+		4BB330FD30D8D8BD000F817D /* OutfitEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330FC30D8D8BD000F817D /* OutfitEntry.swift */; };
+		4BB330FF30D8D8CA000F817D /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330FE30D8D8CA000F817D /* WeatherService.swift */; };
+		4BB3310130D8D8D2000F817D /* OutfitViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310030D8D8D2000F817D /* OutfitViewModel.swift */; };
+		4BB3310830D8DA21000F817D /* AddOutfitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310730D8DA21000F817D /* AddOutfitView.swift */; };
+		4BB3310A30D8DA35000F817D /* OutfitCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310930D8DA35000F817D /* OutfitCalendarView.swift */; };
+		4BB3310C30D8DA44000F817D /* OutfitDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310B30D8DA44000F817D /* OutfitDetailView.swift */; };
 		A10000000000000000000001 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000001 /* FirebaseCore */; };
 		A10000000000000000000002 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000002 /* FirebaseAuth */; };
 		A10000000000000000000003 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000003 /* FirebaseAILogic */; };
@@ -90,6 +96,12 @@
 		4BB330CF30D4D99D000F817D /* WardrobeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WardrobeView.swift; sourceTree = "<group>"; };
 		4BB330F730D4E1EB000F817D /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		4BB330F930D50DDB000F817D /* WardrobeRackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WardrobeRackView.swift; sourceTree = "<group>"; };
+		4BB330FC30D8D8BD000F817D /* OutfitEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitEntry.swift; sourceTree = "<group>"; };
+		4BB330FE30D8D8CA000F817D /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		4BB3310030D8D8D2000F817D /* OutfitViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitViewModel.swift; sourceTree = "<group>"; };
+		4BB3310730D8DA21000F817D /* AddOutfitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOutfitView.swift; sourceTree = "<group>"; };
+		4BB3310930D8DA35000F817D /* OutfitCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitCalendarView.swift; sourceTree = "<group>"; };
+		4BB3310B30D8DA44000F817D /* OutfitDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitDetailView.swift; sourceTree = "<group>"; };
 		A20000000000000000000001 /* Threadwise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Threadwise.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -138,6 +150,7 @@
 				4BB330AD30D4D99D000F817D /* CareRecord.swift */,
 				4BB330AE30D4D99D000F817D /* FabricAnalysis.swift */,
 				4BB330AF30D4D99D000F817D /* Garment.swift */,
+				4BB330FC30D8D8BD000F817D /* OutfitEntry.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -156,6 +169,7 @@
 				4BB330B330D4D99D000F817D /* AuthService.swift */,
 				4BB330B430D4D99D000F817D /* GeminiService.swift */,
 				4BB330B530D4D99D000F817D /* ImageService.swift */,
+				4BB330FE30D8D8CA000F817D /* WeatherService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -177,6 +191,7 @@
 				4BB330BC30D4D99D000F817D /* GarmentDetailViewModel.swift */,
 				4BB330BD30D4D99D000F817D /* ScanViewModel.swift */,
 				4BB330BE30D4D99D000F817D /* WardrobeViewModel.swift */,
+				4BB3310030D8D8D2000F817D /* OutfitViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -237,6 +252,7 @@
 				4BB330C730D4D99D000F817D /* Profile */,
 				4BB330CB30D4D99D000F817D /* Scan */,
 				4BB330D030D4D99D000F817D /* Wardrobe */,
+				4BB3310630D8DA10000F817D /* Outfit */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -254,6 +270,16 @@
 				4BB330D130D4D99D000F817D /* Views */,
 			);
 			path = Threadwise;
+			sourceTree = "<group>";
+		};
+		4BB3310630D8DA10000F817D /* Outfit */ = {
+			isa = PBXGroup;
+			children = (
+				4BB3310730D8DA21000F817D /* AddOutfitView.swift */,
+				4BB3310930D8DA35000F817D /* OutfitCalendarView.swift */,
+				4BB3310B30D8DA44000F817D /* OutfitDetailView.swift */,
+			);
+			path = Outfit;
 			sourceTree = "<group>";
 		};
 		A60000000000000000000001 = {
@@ -355,8 +381,10 @@
 				4BB330D830D4D99D000F817D /* FabricAnalysis.swift in Sources */,
 				4BB330D930D4D99D000F817D /* RegisterView.swift in Sources */,
 				4BB330DA30D4D99D000F817D /* ScanView.swift in Sources */,
+				4BB3310A30D8DA35000F817D /* OutfitCalendarView.swift in Sources */,
 				4BB330DB30D4D99D000F817D /* PrimaryButton.swift in Sources */,
 				4BB330DC30D4D99D000F817D /* EditorialHeader.swift in Sources */,
+				4BB3310C30D8DA44000F817D /* OutfitDetailView.swift in Sources */,
 				4BB330DD30D4D99D000F817D /* AppColors.swift in Sources */,
 				4BB330DE30D4D99D000F817D /* ImageService.swift in Sources */,
 				4BB330FA30D50DDB000F817D /* WardrobeRackView.swift in Sources */,
@@ -377,12 +405,16 @@
 				4BB330ED30D4D99D000F817D /* AnalysisView.swift in Sources */,
 				4BB330EE30D4D99D000F817D /* GarmentDetailViewModel.swift in Sources */,
 				4BB330EF30D4D99D000F817D /* AppFonts.swift in Sources */,
+				4BB3310830D8DA21000F817D /* AddOutfitView.swift in Sources */,
 				4BB330F030D4D99D000F817D /* GarmentDetailView.swift in Sources */,
+				4BB330FF30D8D8CA000F817D /* WeatherService.swift in Sources */,
 				4BB330F130D4D99D000F817D /* AuthViewModel.swift in Sources */,
 				4BB330F230D4D99D000F817D /* EditGarmentView.swift in Sources */,
 				4BB330F330D4D99D000F817D /* Constants.swift in Sources */,
 				4BB330F430D4D99D000F817D /* HomeView.swift in Sources */,
 				4BB330F530D4D99D000F817D /* CareGuide.swift in Sources */,
+				4BB3310130D8D8D2000F817D /* OutfitViewModel.swift in Sources */,
+				4BB330FD30D8D8BD000F817D /* OutfitEntry.swift in Sources */,
 				4BB330F630D4D99D000F817D /* CareRecord.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -433,8 +465,8 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Threadwise;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "用來取得今天所在地的氣溫，記錄在穿搭月曆上。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -462,8 +494,8 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Threadwise;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "用來取得今天所在地的氣溫，記錄在穿搭月曆上。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (

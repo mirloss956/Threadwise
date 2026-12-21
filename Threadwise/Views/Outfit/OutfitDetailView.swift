@@ -24,13 +24,10 @@ struct OutfitDetailView: View {
         .confirmationDialog("刪除這天的穿搭？", isPresented: $isConfirmingDelete, titleVisibility: .visible) {
             Button("刪除穿搭紀錄", role: .destructive) {
                 isDeleted = true
-                // 只刪紀錄，已收進衣櫃的衣物保留
                 context.delete(entry)
                 try? context.save()
                 dismiss()
             }
-        } message: {
-            Text("已收進衣櫃的衣物不會被刪除。")
         }
         .sheet(isPresented: $isEditingTemp) { EditTemperatureView(entry: entry) }
     }
@@ -42,7 +39,7 @@ struct OutfitDetailView: View {
                 kicker: entry.date.formatted(.dateTime.year())
             )
             GarmentImage(data: entry.photoData)
-                .aspectRatio(3 / 4, contentMode: .fit)
+                .aspectRatio(9 / 16, contentMode: .fit)
 
             HStack(spacing: 12) {
                 Image(systemName: WeatherSymbol.name(for: entry.weatherCode))
@@ -69,31 +66,37 @@ struct OutfitDetailView: View {
     private var garmentsSection: some View {
         switch entry.status {
         case .analyzing:
-            LoadingView(message: "AI 正在辨識衣物並收進衣櫃")
+            LoadingView(message: "AI 正在辨識衣物")
         case .failed, .notStarted:
             if entry.status == .failed {
                 ErrorText(message: "衣物辨識失敗，穿搭紀錄已保留。")
             }
-            PrimaryButton(title: "重新辨識並收錄衣物") {
+            PrimaryButton(title: "重新辨識衣物") {
                 Task { await model.analyze(entry, in: context) }
             }
         case .done:
-            if entry.garments.isEmpty {
+            if entry.detectedGarments.isEmpty {
                 Text("沒有辨識出衣物。照片請盡量完整、清楚地拍到全身。")
                     .font(AppFonts.caption)
                     .foregroundStyle(AppColors.taupeText)
             } else {
-                Text("已自動收進衣櫃。材質是 AI 從照片推測的，請到衣物頁確認。")
+                Text("以下是從照片截出的衣物，僅供預覽，不會收進衣櫃。")
                     .font(AppFonts.caption)
                     .foregroundStyle(AppColors.taupeText)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 16, alignment: .top)], spacing: 24) {
-                    ForEach(entry.garments) { garment in
-                        NavigationLink {
-                            GarmentDetailView(garment: garment)
-                        } label: {
-                            GarmentCard(garment: garment)
+                    ForEach(entry.detectedGarments) { garment in
+                        VStack(alignment: .leading, spacing: 6) {
+                            GarmentImage(data: garment.imageData)
+                                .aspectRatio(3 / 4, contentMode: .fit)
+                            Text(garment.name)
+                                .font(AppFonts.headline)
+                                .lineLimit(2)
+                            Text(garment.color)
+                                .font(AppFonts.caption)
+                                .foregroundStyle(AppColors.taupeText)
+                                .lineLimit(2)
                         }
-                        .buttonStyle(.plain)
+                        .multilineTextAlignment(.leading)
                     }
                 }
             }

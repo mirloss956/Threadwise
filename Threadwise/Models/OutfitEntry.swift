@@ -20,8 +20,8 @@ final class OutfitEntry {
     var analysisStatus: String
     var createdAt: Date
 
-    /// 照片中辨識出並收錄進衣櫃的衣物
-    var garments: [Garment] = []
+    /// 照片中辨識並截出的衣物，只用於顯示，不會收進衣櫃
+    var detectedGarments: [DetectedOutfitGarment] = []
 
     init(ownerUID: String, date: Date, photoData: Data?, note: String? = nil) {
         self.id = UUID()
@@ -65,4 +65,13 @@ struct DetectedGarment: Decodable, Hashable {
     var predictedMaterial: String
     /// [ymin, xmin, ymax, xmax]，0–1000 相對座標
     var box: [Int]?
+}
+
+/// 從穿搭照片截出的單件衣物圖片，只用於顯示，不會存進衣櫃
+struct DetectedOutfitGarment: Codable, Hashable, Identifiable {
+    var id = UUID()
+    var name: String
+    var category: String
+    var color: String
+    var imageData: Data
 }

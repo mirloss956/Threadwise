@@ -30,11 +30,11 @@ struct AddOutfitView: View {
             Form {
                 Section("全身照") {
                     if photoData != nil {
-                        GarmentImage(data: photoData).frame(height: 320)
+                        GarmentImage(data: photoData).aspectRatio(9 / 16, contentMode: .fit)
                     }
                     PhotosPicker(photoData == nil ? "從相簿選擇" : "更換照片", selection: $photoItem, matching: .images)
                     if isLoadingPhoto { LoadingView(message: "讀取照片中") }
-                    Text("儲存後 AI 會辨識照片中的衣服，並自動收進衣櫃。")
+                    Text("儲存後 AI 會辨識並自動截出照片中的衣服，僅供預覽。")
                         .font(AppFonts.caption)
                         .foregroundStyle(AppColors.taupeText)
                 }

@@ -43,12 +43,12 @@ struct OutfitCalendarView: View {
                             if let day {
                                 dayCell(day)
                             } else {
-                                Color.clear.aspectRatio(3 / 5, contentMode: .fit)
+                                Color.clear.aspectRatio(9 / 16, contentMode: .fit)
                             }
                         }
                     }
                     if entries.isEmpty {
-                        Text("點一下今天的格子，記錄第一套穿搭。衣服會自動收進衣櫃。")
+                        Text("點一下今天的格子，記錄第一套穿搭。AI 會自動截出照片中的衣服。")
                             .font(AppFonts.caption)
                             .foregroundStyle(AppColors.taupeText)
                     }
@@ -146,7 +146,7 @@ struct OutfitCalendarView: View {
                     .background(entry?.photoData == nil ? Color.clear : AppColors.ivory.opacity(0.85))
                     .padding(2)
             }
-            .aspectRatio(3 / 4, contentMode: .fit)
+            .aspectRatio(9 / 16, contentMode: .fit)
             .overlay(Rectangle().stroke(isToday ? AppColors.charcoal : AppColors.stone, lineWidth: isToday ? 2 : 1))
             // 沒有氣溫時保留空間，格子高度才一致
             Text(entry?.shortTemperatureText ?? " ")
