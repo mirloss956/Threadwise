@@ -19,6 +19,8 @@ protocol FabricAIService {
     ) async throws -> CareGuideResult
 
     func detectOutfitGarments(imageData: Data) async throws -> [DetectedGarment]
+
+    func suggestGarmentInfo(imageData: Data) async throws -> GarmentSuggestion
 }
 
 enum AIError: LocalizedError {
@@ -178,6 +180,35 @@ struct GeminiService: FabricAIService {
             return item
         }
         return Array(cleaned)
+    }
+
+    /// 新增衣物時依單件衣物照片快速推測基本資料，供表單自動帶入
+    func suggestGarmentInfo(imageData: Data) async throws -> GarmentSuggestion {
+        let schema = Schema.object(properties: [
+            "name": .string(description: "簡短衣物名稱，語言跟回覆語言一致，例如「酒紅色長袖襯衫」"),
+            "category": .enumeration(values: Constants.categories),
+            "color": .string(description: "主要顏色，語言跟回覆語言一致"),
+            "season": .enumeration(values: Constants.seasons),
+            "predictedMaterial": .string(description: "Cotton, Polyester, Wool, Linen, Silk, Nylon, Blend 或 Unknown"),
+        ])
+        let prompt = """
+        這是單件衣物的照片，用於快速建立衣櫃紀錄，請推測它的基本資料。
+        name 請用「顏色＋款式＋衣物類型」的簡短描述，例如「酒紅色長袖襯衫」。
+        season 請依衣物厚薄與款式推測合適季節，四季皆可穿或無法判斷時選「其他」。
+        材質只能依外觀推測，不確定就填 Unknown。
+        """
+        var result: GarmentSuggestion = try await request(schema: schema) { model in
+            try await model.generateContent(
+                InlineDataPart(data: imageData, mimeType: "image/jpeg"), prompt
+            )
+        }
+        // 模型輸出視為不可信輸入：限制長度並驗證列舉值
+        result.name = clip(result.name, 40)
+        if !Constants.categories.contains(result.category) { result.category = Constants.categories[0] }
+        result.color = clip(result.color, 20)
+        if !Constants.seasons.contains(result.season) { result.season = Constants.seasons[0] }
+        result.predictedMaterial = clip(result.predictedMaterial, 40)
+        return result
     }
 
     private func request<T: Decodable>(

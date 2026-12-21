@@ -31,6 +31,7 @@ struct GarmentForm: View {
     @State private var careLabelText = ""
     @State private var notes = ""
     @State private var errorMessage: String?
+    @State private var isLoadingPhoto = false
 
     init(title: String, uid: String, garment: Garment?) {
         self.title = title
@@ -60,13 +61,21 @@ struct GarmentForm: View {
                     if imageData != nil {
                         GarmentImage(data: imageData).frame(height: 220)
                     }
-                    PhotoSourcePicker(onImageData: { data in
+                    PhotoSourcePicker(isLoading: $isLoadingPhoto, onImageData: { data in
                         imageData = data
                         errorMessage = nil
+                        if garment == nil {
+                            await applySuggestion(for: data)
+                        }
                     }, onError: { message in
                         errorMessage = message
                     }) {
-                        Text(LocalizedStringKey(imageData == nil ? "拍照或從相簿選擇" : "更換照片"))
+                        HStack {
+                            Text(LocalizedStringKey(imageData == nil ? "拍照或從相簿選擇" : "更換照片"))
+                            if isLoadingPhoto {
+                                ProgressView()
+                            }
+                        }
                     }
                 }
                 Section("基本資料") {
@@ -107,6 +116,24 @@ struct GarmentForm: View {
                     Button("儲存", action: save)
                 }
             }
+        }
+    }
+
+    /// 新增衣物時，依匯入的照片快速推測基本資料並帶入表單，僅在尚未填寫時覆蓋名稱
+    private func applySuggestion(for data: Data) async {
+        do {
+            let suggestion = try await AppContainer.aiService.suggestGarmentInfo(imageData: data)
+            if name.trimmingCharacters(in: .whitespaces).isEmpty {
+                name = suggestion.name
+            }
+            category = suggestion.category
+            color = suggestion.color
+            season = suggestion.season
+            let type = MaterialType.classify(suggestion.predictedMaterial)
+            material = type
+            customMaterial = type == .other ? suggestion.predictedMaterial : ""
+        } catch {
+            // 自動帶入僅為輔助功能，失敗時不顯示錯誤，使用者仍可手動填寫
         }
     }
 

@@ -131,21 +131,21 @@ private struct GarmentItem: View {
                 GarmentCutoutImage(data: garment.imageData, isEnlarged: isSelected)
                     .frame(width: itemWidth - 12, height: garmentHeight)
 
-                VStack(spacing: 3) {
-                    Text(garment.name)
-                        .font(isSelected ? AppFonts.headline : AppFonts.caption)
-                        .foregroundStyle(AppColors.charcoal)
-                        .lineLimit(2)
-                        .multilineTextAlignment(.center)
+                if !isSelected {
+                    VStack(spacing: 3) {
+                        Text(garment.name)
+                            .font(AppFonts.caption)
+                            .foregroundStyle(AppColors.charcoal)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.center)
 
-                    if !isSelected {
                         Text(MaterialType.displayName(for: garment.material))
                             .font(.caption2)
                             .foregroundStyle(AppColors.taupeText)
                             .lineLimit(1)
                     }
+                    .frame(width: itemWidth - 8)
                 }
-                .frame(width: itemWidth - 8)
             }
             .frame(width: itemWidth)
             .opacity(isDimmed ? 0.52 : 1)

@@ -60,3 +60,12 @@ final class Garment {
     var sortedRecords: [CareRecord] { records.sorted { $0.date > $1.date } }
     var latestWashRecord: CareRecord? { sortedRecords.first { $0.includesWashing } }
 }
+
+/// Gemini 由單件衣物照片推測出的基本資料，用於新增衣物時快速自動帶入表單
+struct GarmentSuggestion: Decodable, Hashable {
+    var name: String
+    var category: String
+    var color: String
+    var season: String
+    var predictedMaterial: String
+}

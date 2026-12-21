@@ -51,6 +51,10 @@
 		4BB3310A30D8DA35000F817D /* OutfitCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310930D8DA35000F817D /* OutfitCalendarView.swift */; };
 		4BB3310C30D8DA44000F817D /* OutfitDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310B30D8DA44000F817D /* OutfitDetailView.swift */; };
 		4BB3310E30D90CE4000F817D /* CameraCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310D30D90CE4000F817D /* CameraCapture.swift */; };
+		4BB3311030D9325B000F817D /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310F30D9325B000F817D /* Localization.swift */; };
+		4BB3311230D9326D000F817D /* AppTips.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3311130D9326D000F817D /* AppTips.swift */; };
+		4BB3311530D9385D000F817D /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4BB3311330D9385D000F817D /* InfoPlist.xcstrings */; };
+		4BB3311630D9385D000F817D /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4BB3311430D9385D000F817D /* Localizable.xcstrings */; };
 		A10000000000000000000001 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000001 /* FirebaseCore */; };
 		A10000000000000000000002 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000002 /* FirebaseAuth */; };
 		A10000000000000000000003 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000003 /* FirebaseAILogic */; };
@@ -102,6 +106,10 @@
 		4BB3310930D8DA35000F817D /* OutfitCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitCalendarView.swift; sourceTree = "<group>"; };
 		4BB3310B30D8DA44000F817D /* OutfitDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitDetailView.swift; sourceTree = "<group>"; };
 		4BB3310D30D90CE4000F817D /* CameraCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCapture.swift; sourceTree = "<group>"; };
+		4BB3310F30D9325B000F817D /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		4BB3311130D9326D000F817D /* AppTips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTips.swift; sourceTree = "<group>"; };
+		4BB3311330D9385D000F817D /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		4BB3311430D9385D000F817D /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		A20000000000000000000001 /* Threadwise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Threadwise.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -140,6 +148,7 @@
 				4BB330A930D4D99D000F817D /* MaterialTag.swift */,
 				4BB330AA30D4D99D000F817D /* PrimaryButton.swift */,
 				4BB3310D30D90CE4000F817D /* CameraCapture.swift */,
+				4BB3311130D9326D000F817D /* AppTips.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -159,6 +168,8 @@
 		4BB330B230D4D99D000F817D /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				4BB3311330D9385D000F817D /* InfoPlist.xcstrings */,
+				4BB3311430D9385D000F817D /* Localizable.xcstrings */,
 				4BB330B130D4D99D000F817D /* Assets.xcassets */,
 			);
 			path = Resources;
@@ -181,6 +192,7 @@
 				4BB330B730D4D99D000F817D /* AppColors.swift */,
 				4BB330B830D4D99D000F817D /* AppFonts.swift */,
 				4BB330B930D4D99D000F817D /* Constants.swift */,
+				4BB3310F30D9325B000F817D /* Localization.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -324,7 +336,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastUpgradeCheck = 2620;
+				LastUpgradeCheck = 2700;
 			};
 			buildConfigurationList = A90000000000000000000001 /* Build configuration list for PBXProject "Threadwise" */;
 			developmentRegion = "zh-Hant";
@@ -356,6 +368,8 @@
 			files = (
 				4BB330D330D4D99D000F817D /* Assets.xcassets in Resources */,
 				4BB330F830D4E1EB000F817D /* GoogleService-Info.plist in Resources */,
+				4BB3311530D9385D000F817D /* InfoPlist.xcstrings in Resources */,
+				4BB3311630D9385D000F817D /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -395,6 +409,7 @@
 				4BB330EA30D4D99D000F817D /* EmptyStateView.swift in Sources */,
 				4BB330EB30D4D99D000F817D /* AppContainer.swift in Sources */,
 				4BB330EC30D4D99D000F817D /* CareHistoryView.swift in Sources */,
+				4BB3311230D9326D000F817D /* AppTips.swift in Sources */,
 				4BB330ED30D4D99D000F817D /* AnalysisView.swift in Sources */,
 				4BB330EE30D4D99D000F817D /* GarmentDetailViewModel.swift in Sources */,
 				4BB330EF30D4D99D000F817D /* AppFonts.swift in Sources */,
@@ -407,6 +422,7 @@
 				4BB330F530D4D99D000F817D /* CareGuide.swift in Sources */,
 				4BB3310130D8D8D2000F817D /* OutfitViewModel.swift in Sources */,
 				4BB330FD30D8D8BD000F817D /* OutfitEntry.swift in Sources */,
+				4BB3311030D9325B000F817D /* Localization.swift in Sources */,
 				4BB330F630D4D99D000F817D /* CareRecord.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -418,17 +434,46 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
 				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -438,11 +483,40 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
