@@ -49,9 +49,11 @@
 		4BB330FD30D8D8BD000F817D /* OutfitEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330FC30D8D8BD000F817D /* OutfitEntry.swift */; };
 		4BB330FF30D8D8CA000F817D /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330FE30D8D8CA000F817D /* WeatherService.swift */; };
 		4BB3310130D8D8D2000F817D /* OutfitViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310030D8D8D2000F817D /* OutfitViewModel.swift */; };
+		4BB3310E30D8DA44000F8A01 /* OutfitRecommendationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310F30D8DA44000F8A02 /* OutfitRecommendationViewModel.swift */; };
 		4BB3310830D8DA21000F817D /* AddOutfitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310730D8DA21000F817D /* AddOutfitView.swift */; };
 		4BB3310A30D8DA35000F817D /* OutfitCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310930D8DA35000F817D /* OutfitCalendarView.swift */; };
 		4BB3310C30D8DA44000F817D /* OutfitDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310B30D8DA44000F817D /* OutfitDetailView.swift */; };
+		4BB3310E30D8DA44000F8A03 /* RecommendOutfitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310F30D8DA44000F8A04 /* RecommendOutfitView.swift */; };
 		4BB3310E30D90CE4000F817D /* CameraCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310D30D90CE4000F817D /* CameraCapture.swift */; };
 		4BB3311030D9325B000F817D /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3310F30D9325B000F817D /* Localization.swift */; };
 		4BB3311230D9326D000F817D /* AppTips.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3311130D9326D000F817D /* AppTips.swift */; };
@@ -106,9 +108,11 @@
 		4BB330FC30D8D8BD000F817D /* OutfitEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitEntry.swift; sourceTree = "<group>"; };
 		4BB330FE30D8D8CA000F817D /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
 		4BB3310030D8D8D2000F817D /* OutfitViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitViewModel.swift; sourceTree = "<group>"; };
+		4BB3310F30D8DA44000F8A02 /* OutfitRecommendationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitRecommendationViewModel.swift; sourceTree = "<group>"; };
 		4BB3310730D8DA21000F817D /* AddOutfitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOutfitView.swift; sourceTree = "<group>"; };
 		4BB3310930D8DA35000F817D /* OutfitCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitCalendarView.swift; sourceTree = "<group>"; };
 		4BB3310B30D8DA44000F817D /* OutfitDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitDetailView.swift; sourceTree = "<group>"; };
+		4BB3310F30D8DA44000F8A04 /* RecommendOutfitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecommendOutfitView.swift; sourceTree = "<group>"; };
 		4BB3310D30D90CE4000F817D /* CameraCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCapture.swift; sourceTree = "<group>"; };
 		4BB3310F30D9325B000F817D /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
 		4BB3311130D9326D000F817D /* AppTips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTips.swift; sourceTree = "<group>"; };
@@ -211,6 +215,7 @@
 				4BB330BD30D4D99D000F817D /* ScanViewModel.swift */,
 				4BB330BE30D4D99D000F817D /* WardrobeViewModel.swift */,
 				4BB3310030D8D8D2000F817D /* OutfitViewModel.swift */,
+				4BB3310F30D8DA44000F8A02 /* OutfitRecommendationViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -288,6 +293,7 @@
 				4BB3310730D8DA21000F817D /* AddOutfitView.swift */,
 				4BB3310930D8DA35000F817D /* OutfitCalendarView.swift */,
 				4BB3310B30D8DA44000F817D /* OutfitDetailView.swift */,
+				4BB3310F30D8DA44000F8A04 /* RecommendOutfitView.swift */,
 			);
 			path = Outfit;
 			sourceTree = "<group>";
@@ -398,6 +404,7 @@
 				4BB330DB30D4D99D000F817D /* PrimaryButton.swift in Sources */,
 				4BB330DC30D4D99D000F817D /* EditorialHeader.swift in Sources */,
 				4BB3310C30D8DA44000F817D /* OutfitDetailView.swift in Sources */,
+				4BB3310E30D8DA44000F8A03 /* RecommendOutfitView.swift in Sources */,
 				4BB330DD30D4D99D000F817D /* AppColors.swift in Sources */,
 				4BB330DE30D4D99D000F817D /* ImageService.swift in Sources */,
 				4BB330FA30D50DDB000F817D /* WardrobeRackView.swift in Sources */,
@@ -429,6 +436,7 @@
 				4BB330F530D4D99D000F817D /* CareGuide.swift in Sources */,
 				9B00008960601FC99FCE0000 /* CareLabel.swift in Sources */,
 				4BB3310130D8D8D2000F817D /* OutfitViewModel.swift in Sources */,
+				4BB3310E30D8DA44000F8A01 /* OutfitRecommendationViewModel.swift in Sources */,
 				4BB330FD30D8D8BD000F817D /* OutfitEntry.swift in Sources */,
 				4BB3311030D9325B000F817D /* Localization.swift in Sources */,
 				4BB330F630D4D99D000F817D /* CareRecord.swift in Sources */,

@@ -45,8 +45,10 @@ struct OutfitDetailView: View {
                 title: entry.date.formatted(.dateTime.month().day().weekday(.wide)),
                 kicker: entry.date.formatted(.dateTime.year())
             )
-            GarmentImage(data: entry.photoData)
-                .aspectRatio(9 / 16, contentMode: .fit)
+            if entry.photoData != nil {
+                GarmentImage(data: entry.photoData)
+                    .aspectRatio(9 / 16, contentMode: .fit)
+            }
 
             HStack(spacing: 12) {
                 Image(systemName: WeatherSymbol.name(for: entry.weatherCode))
@@ -77,6 +79,13 @@ struct OutfitDetailView: View {
     @ViewBuilder
     private var garmentsSection: some View {
         switch entry.status {
+        case _ where entry.photoData == nil:
+            // 由穿搭推薦建立、沒有照片：衣物已直接連結，不需要比對
+            if let items = entry.outfitItems, !items.isEmpty {
+                ForEach(items) { item in
+                    OutfitItemRow(item: item, entry: entry, garments: garments, model: model)
+                }
+            }
         case .analyzing:
             LoadingView(message: "AI 正在辨識衣物並比對衣櫃")
         case .failed, .notStarted:

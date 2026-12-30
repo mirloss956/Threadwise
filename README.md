@@ -9,6 +9,7 @@
 - 衣櫃新增、查看、編輯、刪除、搜尋、分類
 - 布料照片 AI 材質推測、人工確認、照護指南
 - 照護紀錄
+- 穿搭推薦：依當天氣溫、天氣與衣櫃衣物，由 AI 推薦一套搭配，可換一套或一鍵存成 OOTD
 
 ## 技術
 SwiftUI、SwiftData、Firebase Authentication、Firebase AI Logic（Gemini `gemini-4-hydrogen`）、App Check

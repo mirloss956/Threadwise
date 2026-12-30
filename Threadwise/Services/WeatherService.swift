@@ -159,4 +159,19 @@ enum WeatherSymbol {
         default: "thermometer.medium"
         }
     }
+
+    /// WMO weather code → 給 AI 看的天氣描述
+    static func description(for code: Int?) -> String {
+        switch code ?? -1 {
+        case 0: "晴天"
+        case 1, 2: "晴時多雲"
+        case 3: "陰天"
+        case 45, 48: "有霧"
+        case 51...57: "毛毛雨"
+        case 61...67, 80...82: "下雨"
+        case 71...77, 85, 86: "下雪"
+        case 95...99: "雷雨"
+        default: "天氣不明"
+        }
+    }
 }

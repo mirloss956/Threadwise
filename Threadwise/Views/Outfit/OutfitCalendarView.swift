@@ -7,6 +7,7 @@ struct OutfitCalendarView: View {
     @Query private var entries: [OutfitEntry]
     @State private var month = Calendar.current.startOfMonth(for: .now)
     @State private var addingDate: DayTarget?
+    @State private var recommendingDate: DayTarget?
 
     private let calendar = Calendar.current
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 7)
@@ -59,7 +60,13 @@ struct OutfitCalendarView: View {
             }
             .editorialBackground()
             .toolbar {
-                Button("記錄今天", systemImage: "plus") { addingDate = DayTarget(date: .now) }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button("穿搭推薦", systemImage: "sparkles") { recommendingDate = DayTarget(date: .now) }
+                    Button("記錄今天", systemImage: "plus") { addingDate = DayTarget(date: .now) }
+                }
+            }
+            .sheet(item: $recommendingDate) { target in
+                RecommendOutfitView(uid: uid, date: target.date)
             }
             .sheet(item: $addingDate) { target in
                 AddOutfitView(uid: uid, date: target.date)
@@ -137,15 +144,15 @@ struct OutfitCalendarView: View {
     private func cell(number: Int, entry: OutfitEntry?, isToday: Bool) -> some View {
         VStack(spacing: 2) {
             ZStack(alignment: .topLeading) {
-                if let entry, entry.photoData != nil {
-                    GarmentImage(data: entry.photoData)
+                if let entry, let image = entry.photoData ?? entry.linkedGarments?.first(where: { $0.imageData != nil })?.imageData {
+                    GarmentImage(data: image)
                 } else {
                     Rectangle().fill(AppColors.white)
                 }
                 Text("\(number)")
                     .font(.system(.caption2, weight: .semibold))
                     .padding(3)
-                    .background(entry?.photoData == nil ? Color.clear : AppColors.ivory.opacity(0.85))
+                    .background(hasImage(entry) ? AppColors.ivory.opacity(0.85) : Color.clear)
                     .padding(2)
             }
             .aspectRatio(9 / 16, contentMode: .fit)
@@ -156,6 +163,11 @@ struct OutfitCalendarView: View {
                 .foregroundStyle(AppColors.taupeText)
         }
         .contentShape(Rectangle())
+    }
+
+    private func hasImage(_ entry: OutfitEntry?) -> Bool {
+        guard let entry else { return false }
+        return entry.photoData != nil || (entry.linkedGarments ?? []).contains { $0.imageData != nil }
     }
 
     private func accessibility(_ day: Date, _ entry: OutfitEntry) -> String {
