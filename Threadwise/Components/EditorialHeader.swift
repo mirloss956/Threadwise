@@ -94,7 +94,10 @@ struct PersonFitImage: View {
             CGRect(x: $0.minX * scaled.width, y: $0.minY * scaled.height,
                    width: $0.width * scaled.width, height: $0.height * scaled.height)
         }
-        if let person, person.width > size.width + 1 || person.height > size.height + 1 {
+        // 沒有人物框時，若填滿裁切會損失超過 8% 的畫面，就改為完整顯示，避免切到頭腳
+        let lossy = max(scaled.width / size.width, scaled.height / size.height) > 1.08
+        let overflows = person.map { $0.width > size.width + 1 || $0.height > size.height + 1 } ?? lossy
+        if overflows {
             ZStack {
                 Image(uiImage: image).resizable().scaledToFill()
                     .frame(width: size.width, height: size.height)

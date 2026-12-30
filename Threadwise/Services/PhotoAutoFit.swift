@@ -29,14 +29,23 @@ enum PhotoAutoFit {
         var originalPersonRect: CGRect?
     }
 
+    /// 演算法版本；變更後舊紀錄會重新處理
+    static let version = 4
+
     /// 顯示用比例（寬 / 高），與詳細頁一致
     static let targetAspect: CGFloat = 9.0 / 16.0
-    /// 人物高度占比低於此值就放大
-    static let minPersonHeightRatio: CGFloat = 0.6
+    /// 目標：人物（頭到腳）高度約占顯示畫面高度的 3/5。
+    /// 規則：目前占比 ≥ 0.55 不放大；低於就裁切，讓人物高度剛好約 0.6，
+    /// 但裁切框一定要完整包含外擴後的安全框，且不超出原圖。
+    static let targetPersonHeightRatio: CGFloat = 0.6
+    static let noZoomPersonHeightRatio: CGFloat = 0.55
     /// 人物框距離上下邊緣小於此比例，視為貼邊（被切頭或切腳）
-    static let edgeTolerance: CGFloat = 0.015
-    /// 裁切時人物周圍保留的邊距（相對人物框尺寸）
-    static let margin: CGFloat = 0.1
+    static let edgeTolerance: CGFloat = 0.02
+    /// 人物框外擴的安全邊距（相對人物框尺寸）。Vision 的框常比實際略小（頭髮、鞋子、手持物），
+    /// 所以上下都多留一些，裁切範圍一定要完整包含這個外擴後的框。
+    static let padTop: CGFloat = 0.15
+    static let padBottom: CGFloat = 0.12
+    static let padSide: CGFloat = 0.15
 
     /// 偵測並調整。CPU 密集，請在背景執行緒呼叫（ViewModel 以 Task.detached 呼叫）。
     static func process(_ data: Data) -> Result {
@@ -54,28 +63,42 @@ enum PhotoAutoFit {
             height: box.height * height
         )
 
+        // 外擴後的安全框（像素）。裁切與顯示都以它為準
+        let imageRect = CGRect(x: 0, y: 0, width: width, height: height)
+        let safe = CGRect(
+            x: person.minX - person.width * padSide,
+            y: person.minY - person.height * padTop,
+            width: person.width * (1 + padSide * 2),
+            height: person.height * (1 + padTop + padBottom)
+        ).intersection(imageRect)
+        let safeNormalized = CGRect(x: safe.minX / width, y: safe.minY / height, width: safe.width / width, height: safe.height / height)
+
         let touchesTopOrBottom = box.minY < edgeTolerance || box.maxY > 1 - edgeTolerance
         if touchesTopOrBottom {
             return render(.incomplete, pad: cgImage, person: original)
         }
 
-        guard let window = cropWindow(for: person, imageSize: CGSize(width: width, height: height)) else {
-            return render(.padded, pad: cgImage, person: original)
+        guard let window = cropWindow(person: person, safe: safe, imageSize: CGSize(width: width, height: height)) else {
+            return render(.padded, pad: cgImage, person: safeNormalized)
         }
         // 預設顯示會以 9:16 置中填滿；若人物夠大且已完整落在該範圍內就不調整
         let defaultWindow = centeredWindow(imageSize: CGSize(width: width, height: height))
-        let bigEnough = box.height >= minPersonHeightRatio
-        if bigEnough && defaultWindow.insetBy(dx: -1, dy: -1).contains(person) {
-            return Result(status: .unchanged, data: nil, personRect: original, originalPersonRect: original)
+        let bigEnough = person.height / defaultWindow.height >= noZoomPersonHeightRatio
+        if bigEnough && defaultWindow.insetBy(dx: -1, dy: -1).contains(safe) {
+            return Result(status: .unchanged, data: nil, personRect: safeNormalized, originalPersonRect: safeNormalized)
         }
         guard let cropped = cgImage.cropping(to: window.integral) else { return Result(status: .none, data: nil) }
         let inCrop = CGRect(
-            x: (person.minX - window.integral.minX) / window.integral.width,
-            y: (person.minY - window.integral.minY) / window.integral.height,
-            width: person.width / window.integral.width,
-            height: person.height / window.integral.height
+            x: (safe.minX - window.integral.minX) / window.integral.width,
+            y: (safe.minY - window.integral.minY) / window.integral.height,
+            width: safe.width / window.integral.width,
+            height: safe.height / window.integral.height
         )
-        return Result(status: .cropped, data: jpeg(from: UIImage(cgImage: cropped)), personRect: inCrop, originalPersonRect: original)
+        // 驗證：裁切結果必須完整包含安全框，否則寧可不裁，改為完整顯示
+        guard window.integral.insetBy(dx: -1, dy: -1).contains(safe) else {
+            return render(.padded, pad: cgImage, person: safeNormalized)
+        }
+        return Result(status: .cropped, data: jpeg(from: UIImage(cgImage: cropped)), personRect: inCrop, originalPersonRect: safeNormalized)
     }
 
     // MARK: - Vision
@@ -85,13 +108,26 @@ enum PhotoAutoFit {
         let request = VNDetectHumanRectanglesRequest()
         // 預設只偵測上半身；要判斷腳有沒有被切到，需要全身框
         request.upperBodyOnly = false
+        let poseRequest = VNDetectHumanBodyPoseRequest()
         let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
         guard (try? handler.perform([request])) != nil else { return nil }
+        // 姿勢偵測只是補強，失敗（例如部分模擬器不支援）時仍用人物框
+        try? handler.perform([poseRequest])
         let best = (request.results ?? [])
             .filter { $0.confidence >= 0.5 }
             .max { $0.boundingBox.width * $0.boundingBox.height < $1.boundingBox.width * $1.boundingBox.height }
-        guard let rect = best?.boundingBox, rect.width * rect.height >= 0.02 else { return nil }
-        return rect
+        guard var rect = best?.boundingBox, rect.width * rect.height >= 0.02 else { return nil }
+        // 與身體姿勢關節點（頭、肩、手、腳）取聯集，補足人物框漏掉的頭部或鞋子
+        for pose in poseRequest.results ?? [] {
+            guard let points = try? pose.recognizedPoints(.all) else { continue }
+            let joints = points.values.filter { $0.confidence >= 0.3 }.map(\.location)
+            guard let first = joints.first else { continue }
+            var jointBox = CGRect(x: first.x, y: first.y, width: 0, height: 0)
+            for point in joints { jointBox = jointBox.union(CGRect(x: point.x, y: point.y, width: 0, height: 0)) }
+            // 只併入與人物框明顯重疊的姿勢，避免把背景中的其他人算進來
+            if jointBox.intersection(rect).width * jointBox.intersection(rect).height > 0 { rect = rect.union(jointBox) }
+        }
+        return rect.intersection(CGRect(x: 0, y: 0, width: 1, height: 1))
     }
 
     // MARK: - 幾何
@@ -119,30 +155,26 @@ enum PhotoAutoFit {
     }
 
     /// 以人物為中心、含邊距的 9:16 裁切框；容納不下時回傳 nil
-    private static func cropWindow(for person: CGRect, imageSize: CGSize) -> CGRect? {
-        let needW = person.width * (1 + margin * 2)
-        let needH = person.height * (1 + margin * 2)
-        var h = max(needH, needW / targetAspect)
-        var w = h * targetAspect
+    private static func cropWindow(person: CGRect, safe: CGRect, imageSize: CGSize) -> CGRect? {
         let limit = fittedSize(maxSize: imageSize)
-        if h > limit.height + 0.5 || w > limit.width + 0.5 {
-            // 帶邊距放不下：若人物本身放得下，就盡量用最大範圍，否則改為完整顯示
-            guard person.width <= limit.width, person.height <= limit.height else { return nil }
-            w = limit.width
-            h = limit.height
-        }
-        var x = person.midX - w / 2
-        var y = person.midY - h / 2
+        // 必須包含安全框，才不會切到頭腳；放不下就不裁（呼叫端改為完整顯示）
+        let minimum = max(safe.height, safe.width / targetAspect)
+        guard minimum <= limit.height + 0.5 else { return nil }
+        // 讓人物高度約占視窗 3/5；不放大過度（不小於 minimum），也不超出原圖
+        let h = min(max(person.height / targetPersonHeightRatio, minimum), limit.height)
+        let w = h * targetAspect
+        var x = safe.midX - w / 2
+        var y = safe.midY - h / 2
         x = min(max(0, x), imageSize.width - w)
         y = min(max(0, y), imageSize.height - h)
         let window = CGRect(x: x, y: y, width: w, height: h)
-        return window.contains(person) ? window : nil
+        return window.contains(safe.insetBy(dx: 1, dy: 1)) ? window : nil
     }
 
     // MARK: - 輸出
 
     /// 完整顯示：把整張照片以 aspect fit 放進 9:16 畫布，背景用同一張照片放大模糊填充
-    private static func render(_ status: Status, pad cgImage: CGImage, person: CGRect) -> Result {
+    private static func render(_ status: Status, pad cgImage: CGImage, person: CGRect, inset: CGFloat = 1) -> Result {
         let canvasHeight = Constants.maxImageDimension
         let canvas = CGSize(width: (canvasHeight * targetAspect).rounded(), height: canvasHeight)
         let image = UIImage(cgImage: cgImage)
@@ -160,10 +192,10 @@ enum PhotoAutoFit {
             UIColor.white.withAlphaComponent(0.25).setFill()
             context.fill(CGRect(origin: .zero, size: canvas))
             // 前景：完整照片
-            image.draw(in: Self.rect(of: image.size, fitting: canvas))
+            image.draw(in: Self.rect(of: image.size, fitting: canvas, inset: inset))
         }
         // 人物框換算到畫布內（前景照片所在的位置）
-        let fit = rect(of: image.size, fitting: canvas)
+        let fit = rect(of: image.size, fitting: canvas, inset: inset)
         let inCanvas = CGRect(
             x: (fit.minX + person.minX * fit.width) / canvas.width,
             y: (fit.minY + person.minY * fit.height) / canvas.height,
@@ -173,8 +205,8 @@ enum PhotoAutoFit {
         return Result(status: status, data: jpeg(from: rendered), personRect: inCanvas, originalPersonRect: person)
     }
 
-    private static func rect(of size: CGSize, fitting canvas: CGSize) -> CGRect {
-        let scale = min(canvas.width / size.width, canvas.height / size.height)
+    private static func rect(of size: CGSize, fitting canvas: CGSize, inset: CGFloat = 1) -> CGRect {
+        let scale = min(canvas.width / size.width, canvas.height / size.height) * inset
         let w = size.width * scale, h = size.height * scale
         return CGRect(x: (canvas.width - w) / 2, y: (canvas.height - h) / 2, width: w, height: h)
     }
