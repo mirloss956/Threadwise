@@ -90,6 +90,26 @@ final class ScanViewModel {
         return String(localized: "請至少拍或選一張照片。")
     }
 
+    var finalMaterial: String {
+        guard choice == .modify else { return analysis?.predictedMaterial ?? MaterialType.unknown.rawValue }
+        if selectedMaterial == .other {
+            let custom = customMaterial.trimmingCharacters(in: .whitespaces)
+            return custom.isEmpty ? MaterialType.other.rawValue : custom
+        }
+        return selectedMaterial.rawValue
+    }
+
+    var isMaterialConfirmed: Bool {
+        (choice == .accept || choice == .modify)
+            && MaterialType.classify(finalMaterial) != .unknown
+    }
+
+    private var labelText: String? {
+        guard let text = analysis?.careLabelText.trimmingCharacters(in: .whitespacesAndNewlines),
+              hasCareLabel, !text.isEmpty else { return nil }
+        return text
+    }
+
     func setHasLabelPhoto(_ value: Bool) {
         hasLabelPhoto = value
         // 關閉開關且已有衣物照片時，洗標照片不會被儲存，直接移除；只有洗標時保留作一次性判斷
