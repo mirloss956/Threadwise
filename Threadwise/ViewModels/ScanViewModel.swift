@@ -74,6 +74,15 @@ final class ScanViewModel {
         clearResults()
     }
 
+    /// 使用者確認洗標掃描結果後，帶入洗標內容；已有手動輸入的內容時接在後面，不覆蓋
+    func applyCareLabel(_ result: CareLabelResult) {
+        let scanned = result.asLabelText
+        let existing = careLabelText.trimmingCharacters(in: .whitespacesAndNewlines)
+        hasCareLabel = true
+        careLabelText = existing.isEmpty ? scanned : existing + "\n" + scanned
+        clearResults()
+    }
+
     func analyze() async {
         guard !isAnalyzing else { return }
         guard let imageData else {

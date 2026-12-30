@@ -21,10 +21,12 @@ protocol FabricAIService {
     func detectOutfitGarments(imageData: Data) async throws -> [DetectedGarment]
 
     func suggestGarmentInfo(imageData: Data) async throws -> GarmentSuggestion
+
+    func scanCareLabel(imageData: Data) async throws -> CareLabelResult
 }
 
 enum AIError: LocalizedError {
-    case network, timeout, invalidResponse, unsafePrecision, service
+    case network, timeout, invalidResponse, unsafePrecision, service, labelUnreadable
 
     var errorDescription: String? {
         switch self {
@@ -33,6 +35,7 @@ enum AIError: LocalizedError {
         case .invalidResponse: String(localized: "目前無法產生完整建議，請重試。")
         case .unsafePrecision: String(localized: "AI 在缺少洗標的情況下給出精確參數，已略過這次結果，請重試。")
         case .service: String(localized: "AI 服務暫時無法使用，請稍後重試。")
+        case .labelUnreadable: String(localized: "看不清楚洗標，請對準洗標、補足光線後重拍。")
         }
     }
 }
@@ -208,6 +211,47 @@ struct GeminiService: FabricAIService {
         result.color = clip(result.color, 20)
         if !Constants.seasons.contains(result.season) { result.season = Constants.seasons[0] }
         result.predictedMaterial = clip(result.predictedMaterial, 40)
+        return result
+    }
+
+    /// 辨識洗標照片上的文字與洗滌符號，回傳結構化結果；內容僅為辨識結果，需由使用者確認後才套用
+    func scanCareLabel(imageData: Data) async throws -> CareLabelResult {
+        let schema = Schema.object(properties: [
+            "isLegible": .boolean(description: "照片是否為洗標且內容清楚可讀"),
+            "rawText": .string(description: "洗標上實際讀到的文字，保留原文，沒有就留空字串"),
+            "items": .array(items: .object(properties: [
+                "category": .enumeration(values: CareLabelItem.categories),
+                "meaning": .string(description: "單一符號或文字的意義，例如「機洗 30°C 柔洗」「不可漂白」「不可烘乾」"),
+            ])),
+            "composition": .string(description: "洗標上的成分與比例，沒有就留空字串"),
+            "primaryMaterial": .string(description: "占比最高的材質：Cotton, Polyester, Wool, Linen, Silk, Nylon, Blend 或 Unknown"),
+            "warnings": .array(items: .string(), description: "看不清楚或不確定的符號，請在此說明"),
+        ])
+        let prompt = """
+        這是衣物洗標的照片。請辨識洗標上的文字與洗滌符號（水洗、漂白、乾燥、熨燙、乾洗）。
+        只回報照片中真的看得到的內容，不可依常識補上沒有的符號或溫度。
+        看不清楚或不確定的符號不要猜，寫進 warnings。
+        若照片不是洗標或完全無法閱讀，isLegible 填 false，其餘欄位留空。
+        """
+        var result: CareLabelResult = try await request(schema: schema) { model in
+            try await model.generateContent(
+                InlineDataPart(data: imageData, mimeType: "image/jpeg"), prompt
+            )
+        }
+
+        // 模型輸出視為不可信輸入：限制數量與長度，過濾空項目
+        result.rawText = clip(result.rawText, 400)
+        result.composition = clip(result.composition, 120)
+        result.primaryMaterial = clip(result.primaryMaterial, 40)
+        result.items = result.items.prefix(12).compactMap { item in
+            var item = item
+            item.meaning = clip(item.meaning, 80)
+            guard !item.meaning.isEmpty else { return nil }
+            if !CareLabelItem.categories.contains(item.category) { item.category = "other" }
+            return item
+        }
+        result.warnings = result.warnings.prefix(5).map { clip($0, 120) }.filter { !$0.isEmpty }
+        guard result.isLegible, result.hasContent else { throw AIError.labelUnreadable }
         return result
     }
 

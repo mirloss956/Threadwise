@@ -45,6 +45,9 @@ struct ScanView: View {
                         TextField("輸入洗標上的材質或照護文字", text: $model.careLabelText, axis: .vertical)
                             .textFieldStyle(.roundedBorder)
                     }
+                    CareLabelScanner { result in
+                        model.applyCareLabel(result)
+                    }
                     TextField("補充資訊（品牌、已知成分等，可不填）", text: $model.notes, axis: .vertical)
                         .textFieldStyle(.roundedBorder)
 

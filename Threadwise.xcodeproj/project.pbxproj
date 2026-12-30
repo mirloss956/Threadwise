@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9B0000853CC7FB88D1E10000 /* CareLabelScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000F55D00ACDA09F10000 /* CareLabelScanner.swift */; };
+		9B00008960601FC99FCE0000 /* CareLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A00000C943A8280A5BF0000 /* CareLabel.swift */; };
 		4BB330D330D4D99D000F817D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4BB330B130D4D99D000F817D /* Assets.xcassets */; };
 		4BB330D430D4D99D000F817D /* ThreadwiseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330A330D4D99D000F817D /* ThreadwiseApp.swift */; };
 		4BB330D530D4D99D000F817D /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330C030D4D99D000F817D /* LoginView.swift */; };
@@ -62,6 +64,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		9A0000F55D00ACDA09F10000 /* CareLabelScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareLabelScanner.swift; sourceTree = "<group>"; };
+		9A00000C943A8280A5BF0000 /* CareLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareLabel.swift; sourceTree = "<group>"; };
 		4BB330A130D4D99D000F817D /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
 		4BB330A230D4D99D000F817D /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		4BB330A330D4D99D000F817D /* ThreadwiseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadwiseApp.swift; sourceTree = "<group>"; };
@@ -142,6 +146,7 @@
 			isa = PBXGroup;
 			children = (
 				4BB330A530D4D99D000F817D /* CareInfoCard.swift */,
+				9A0000F55D00ACDA09F10000 /* CareLabelScanner.swift */,
 				4BB330A630D4D99D000F817D /* EditorialHeader.swift */,
 				4BB330A730D4D99D000F817D /* EmptyStateView.swift */,
 				4BB330A830D4D99D000F817D /* GarmentCard.swift */,
@@ -157,6 +162,7 @@
 			isa = PBXGroup;
 			children = (
 				4BB330AC30D4D99D000F817D /* CareGuide.swift */,
+				9A00000C943A8280A5BF0000 /* CareLabel.swift */,
 				4BB330AD30D4D99D000F817D /* CareRecord.swift */,
 				4BB330AE30D4D99D000F817D /* FabricAnalysis.swift */,
 				4BB330AF30D4D99D000F817D /* Garment.swift */,
@@ -402,6 +408,7 @@
 				4BB330E330D4D99D000F817D /* CareGuideView.swift in Sources */,
 				4BB330E430D4D99D000F817D /* MaterialTag.swift in Sources */,
 				4BB330E530D4D99D000F817D /* CareInfoCard.swift in Sources */,
+				9B0000853CC7FB88D1E10000 /* CareLabelScanner.swift in Sources */,
 				4BB330E630D4D99D000F817D /* AuthService.swift in Sources */,
 				4BB330E730D4D99D000F817D /* Garment.swift in Sources */,
 				4BB330E830D4D99D000F817D /* GeminiService.swift in Sources */,
@@ -420,6 +427,7 @@
 				4BB330F230D4D99D000F817D /* EditGarmentView.swift in Sources */,
 				4BB330F330D4D99D000F817D /* Constants.swift in Sources */,
 				4BB330F530D4D99D000F817D /* CareGuide.swift in Sources */,
+				9B00008960601FC99FCE0000 /* CareLabel.swift in Sources */,
 				4BB3310130D8D8D2000F817D /* OutfitViewModel.swift in Sources */,
 				4BB330FD30D8D8BD000F817D /* OutfitEntry.swift in Sources */,
 				4BB3311030D9325B000F817D /* Localization.swift in Sources */,
