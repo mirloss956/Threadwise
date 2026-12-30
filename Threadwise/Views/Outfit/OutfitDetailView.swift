@@ -65,7 +65,7 @@ struct OutfitDetailView: View {
                 kicker: entry.date.formatted(.dateTime.year())
             )
             if entry.photoData != nil {
-                GarmentImage(data: entry.displayPhotoData)
+                PersonFitImage(data: entry.displayPhotoData, personRect: entry.displayPersonRect)
                     .aspectRatio(9 / 16, contentMode: .fit)
                 photoFitNotice
             }

@@ -76,6 +76,8 @@ final class OutfitViewModel {
             }
             entry.adjustedPhotoData = result.data
             entry.photoFitStatus = result.status.rawValue
+            entry.photoPersonRect = result.originalPersonRect.map { [$0.minX, $0.minY, $0.width, $0.height] }
+            entry.adjustedPersonRect = result.personRect.map { [$0.minX, $0.minY, $0.width, $0.height] }
             entry.photoFitSourceFingerprint = fingerprint
             try? context.save()
         }
@@ -207,6 +209,8 @@ final class OutfitViewModel {
         // 新照片重新自動調整；調整版與使用者的取消選擇都屬於舊照片
         entry.adjustedPhotoData = nil
         entry.photoFitStatus = nil
+        entry.photoPersonRect = nil
+        entry.adjustedPersonRect = nil
         entry.photoFitSourceFingerprint = nil
         entry.autoFitDisabled = nil
         entry.analyzedPhotoFingerprint = nil

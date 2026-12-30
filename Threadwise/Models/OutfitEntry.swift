@@ -17,6 +17,9 @@ final class OutfitEntry {
     var photoFitStatus: String?
     /// 產生調整版時所用原始照片的指紋；與目前照片不同就會重新處理
     var photoFitSourceFingerprint: String?
+    /// 人物框 [x, y, w, h]，正規化座標（原點左上）。分別對應原圖與調整版，供顯示時依顯示框決定裁切範圍。可選值
+    var photoPersonRect: [Double]?
+    var adjustedPersonRect: [Double]?
     /// 使用者手動取消自動調整，固定顯示原圖。可選值，舊資料為 nil（視為未取消）
     var autoFitDisabled: Bool?
     /// 氣溫（攝氏）。取不到時為 nil，使用者可手動輸入
@@ -73,6 +76,13 @@ final class OutfitEntry {
     /// 比對衣櫃與指紋一律用原圖（photoData），不受調整影響。
     var displayPhotoData: Data? {
         autoFitDisabled == true ? photoData : (adjustedPhotoData ?? photoData)
+    }
+
+    /// 目前顯示用照片對應的人物框
+    var displayPersonRect: CGRect? {
+        let values = (autoFitDisabled == true || adjustedPhotoData == nil) ? photoPersonRect : adjustedPersonRect
+        guard let v = values, v.count == 4 else { return nil }
+        return CGRect(x: v[0], y: v[1], width: v[2], height: v[3])
     }
 
     /// 人物被切頭或切腳，無法補回，建議重拍
