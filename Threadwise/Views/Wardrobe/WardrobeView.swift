@@ -33,7 +33,13 @@ struct WardrobeView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 16) {
                         EditorialHeader(title: "我的衣櫃", kicker: "Wardrobe", subtitle: String(localized: "\(garments.count) 件衣物"))
-                        TipView(WardrobeRackTip())
+                        if isSelecting {
+                            Text(checkedIDs.isEmpty ? "請先選取衣物" : "已選 \(checkedIDs.count) 件")
+                                .font(AppFonts.caption)
+                                .foregroundStyle(AppColors.taupeText)
+                        } else {
+                            TipView(WardrobeRackTip())
+                        }
 
                         Picker("篩選方式", selection: $model.filterMode) {
                             ForEach(WardrobeFilterMode.allCases) { mode in
@@ -108,9 +114,15 @@ struct WardrobeView: View {
                         }
                         .disabled(visible.isEmpty || isDeletingBatch)
                     }
-                    ToolbarItem(placement: .principal) {
-                        Text("已選 \(checkedIDs.count) 件")
-                            .font(AppFonts.headline)
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button(role: .destructive) {
+                            isConfirmingBatchDelete = true
+                        } label: {
+                            Text("刪除（\(checkedIDs.count)）")
+                                .fontWeight(.semibold)
+                        }
+                        .tint(.red)
+                        .disabled(checkedIDs.isEmpty || isDeletingBatch)
                     }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("完成") { exitSelection() }
@@ -131,14 +143,6 @@ struct WardrobeView: View {
                         } label: {
                             Label("更多", systemImage: "ellipsis.circle")
                         }
-                    }
-                }
-                if isSelecting {
-                    ToolbarItem(placement: .bottomBar) {
-                        Button("刪除", systemImage: "trash", role: .destructive) {
-                            isConfirmingBatchDelete = true
-                        }
-                        .disabled(checkedIDs.isEmpty || isDeletingBatch)
                     }
                 }
             }
