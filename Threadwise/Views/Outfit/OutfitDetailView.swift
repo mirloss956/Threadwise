@@ -27,9 +27,6 @@ struct OutfitDetailView: View {
             // 刪除後不可再讀取 model 屬性
             if !isDeleted { content.padding(24) }
         }
-        // 內容底部留出 Tab 列（與安全區）的空間，最後一列不會被蓋住
-        .contentMargins(.bottom, 96, for: .scrollContent)
-        .contentMargins(.top, 8, for: .scrollContent)
         .editorialBackground()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -68,11 +65,8 @@ struct OutfitDetailView: View {
                 kicker: entry.date.formatted(.dateTime.year())
             )
             if entry.photoData != nil {
-                // 限制高度，標題、照片與下方資訊不必捲動就能同時看到，也不會被底部 Tab 列蓋住
                 PersonFitImage(data: entry.displayPhotoData, personRect: entry.displayPersonRect)
                     .aspectRatio(9 / 16, contentMode: .fit)
-                    .frame(maxHeight: 460)
-                    .frame(maxWidth: .infinity)
                 photoFitNotice
             }
 
