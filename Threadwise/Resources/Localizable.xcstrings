@@ -18,9 +18,7 @@
         }
       }
     },
-    "%@" : {
-
-    },
+    "%@" : {},
     "%@ · %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -378,12 +376,8 @@
         }
       }
     },
-    "Packing" : {
-
-    },
-    "Weather" : {
-
-    },
+    "Packing" : {},
+    "Weather" : {},
     "一次匯入多件衣物" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1030,9 +1024,7 @@
         }
       }
     },
-    "共 %@ 天" : {
-
-    },
+    "共 %@ 天" : {},
     "共 %lld 天" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1169,9 +1161,7 @@
         }
       }
     },
-    "最多 %@ 張" : {
-
-    },
+    "最多 %@ 張" : {},
     "最多 %lld 張" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2179,23 +2169,6 @@
         }
       }
     },
-    "已選「有洗標」，請再拍或選洗標照片。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "\"Has care label\" is on. Take or choose the care label photo too."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已選「有洗標」，請再拍或選洗標照片。"
-          }
-        }
-      }
-    },
     "平放晾乾" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2515,23 +2488,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。"
-          }
-        }
-      }
-    },
-    "拍一張或選一張衣物照片，衣物有洗標的話打開「有洗標」並補上洗標照片。洗標會綁定在這件衣物上。照片會上傳給 AI（Google Gemini）分析。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Take or choose a garment photo. If it has a care label, turn on \"Has care label\" and add the label photo too. The label is bound to this garment. Photos are uploaded to AI (Google Gemini) for analysis."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拍一張或選一張衣物照片，衣物有洗標的話打開「有洗標」並補上洗標照片。洗標會綁定在這件衣物上。照片會上傳給 AI（Google Gemini）分析。"
           }
         }
       }
@@ -3756,23 +3712,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "氣溫地點（選填）"
-          }
-        }
-      }
-    },
-    "沒有洗標只要衣物照片；有洗標要衣物與洗標照片都拍，洗標會綁定在這件衣物上。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Without a label you only need the garment photo. With a label, take both photos; the label is bound to that garment."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "沒有洗標只要衣物照片；有洗標要衣物與洗標照片都拍，洗標會綁定在這件衣物上。"
           }
         }
       }
@@ -5324,23 +5263,6 @@
         }
       }
     },
-    "衣物有洗標就打開開關" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn on the switch if the garment has a label"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣物有洗標就打開開關"
-          }
-        }
-      }
-    },
     "衣物照片" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5575,40 +5497,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請先取得或輸入氣溫。"
-          }
-        }
-      }
-    },
-    "請先拍或選衣物照片。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Take or choose a garment photo first."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請先拍或選衣物照片。"
-          }
-        }
-      }
-    },
-    "請先拍或選衣物照片與洗標照片，才能開始分析。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Take or choose both the garment and care label photos to start analysis."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請先拍或選衣物照片與洗標照片，才能開始分析。"
           }
         }
       }
@@ -6656,6 +6544,142 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "點選衣物即可放大檢視"
+          }
+        }
+      }
+    },
+    "要存進衣櫃一定要有衣物照片；有洗標的衣物請兩張都給，洗標會綁定在衣物詳情頁。也可以只拍洗標做一次性判斷，但不會被儲存。照片會上傳給 AI（Google Gemini）分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To save to your wardrobe you need a garment photo; for a garment with a care label, give both, and the label is bound to the garment's detail page. You can also scan just a label for a one-time check, but it won't be saved. Photos are uploaded to AI (Google Gemini) for analysis."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要存進衣櫃一定要有衣物照片；有洗標的衣物請兩張都給，洗標會綁定在衣物詳情頁。也可以只拍洗標做一次性判斷，但不會被儲存。照片會上傳給 AI（Google Gemini）分析。"
+          }
+        }
+      }
+    },
+    "衣服和洗標的照片區都能用" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both photo areas are always available"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣服和洗標的照片區都能用"
+          }
+        }
+      }
+    },
+    "存進衣櫃一定要有衣物照片，有洗標就兩張都給，洗標會綁在衣物上。只拍洗標也能分析，但只是一次性判斷，不會被儲存。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To save to your wardrobe you need a garment photo; if it has a label, add both and the label is bound to the garment. A label-only photo can be analyzed, but it's a one-time check and won't be saved."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存進衣櫃一定要有衣物照片，有洗標就兩張都給，洗標會綁在衣物上。只拍洗標也能分析，但只是一次性判斷，不會被儲存。"
+          }
+        }
+      }
+    },
+    "打開後，衣物與洗標照片都要有才能分析。兩張都有時會自動視為有洗標；關閉開關會移除洗標照片。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When on, both the garment and care label photos are required to analyze. If both photos are present it counts as having a label; turning this off removes the label photo."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打開後，衣物與洗標照片都要有才能分析。兩張都有時會自動視為有洗標；關閉開關會移除洗標照片。"
+          }
+        }
+      }
+    },
+    "已選「有洗標」，還需要衣物照片，才能分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"Has care label\" is on. A garment photo is also needed to analyze."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已選「有洗標」，還需要衣物照片，才能分析。"
+          }
+        }
+      }
+    },
+    "已選「有洗標」，還需要洗標照片，才能分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"Has care label\" is on. A care label photo is also needed to analyze."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已選「有洗標」，還需要洗標照片，才能分析。"
+          }
+        }
+      }
+    },
+    "只有洗標：可以分析，但只是一次性判斷，不會被儲存。要存進衣櫃請再補衣物照片。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Label only: you can analyze it, but it's a one-time check and won't be saved. Add a garment photo to save it to your wardrobe."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有洗標：可以分析，但只是一次性判斷，不會被儲存。要存進衣櫃請再補衣物照片。"
+          }
+        }
+      }
+    },
+    "請至少拍或選一張照片。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take or choose at least one photo."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請至少拍或選一張照片。"
           }
         }
       }

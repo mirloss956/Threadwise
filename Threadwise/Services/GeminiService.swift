@@ -144,7 +144,13 @@ struct GeminiService: FabricAIService {
         if !Constants.categories.contains(result.category) { result.category = Constants.categories[0] }
         result.careLabelText = clip(result.careLabelText, 600)
         result.hasCareLabel = result.hasCareLabel && !result.careLabelText.isEmpty
-        result.isLabelOnly = garmentImage == nil || labelImage != nil ? false : (result.isLabelOnly ?? false)
+        if garmentImage != nil && labelImage != nil {
+            result.isLabelOnly = false
+        } else if garmentImage == nil {
+            result.isLabelOnly = true
+        } else {
+            result.isLabelOnly = result.isLabelOnly ?? false
+        }
         result.alternatives = result.alternatives.prefix(5).map { clip($0, 60) }
         result.limitations = result.limitations.prefix(6).map { clip($0) }
         if result.limitations.isEmpty { result.limitations = [String(localized: "僅憑照片無法確認纖維成分。")] }
