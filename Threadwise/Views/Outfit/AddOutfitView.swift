@@ -143,6 +143,7 @@ struct AddOutfitView: View {
         }
         dismiss()
         // 先關閉表單，辨識在背景進行；結果到詳細頁查看
+        model.autoFitIfNeeded(entry, in: context)
         Task { await model.analyze(entry, in: context) }
     }
 }
