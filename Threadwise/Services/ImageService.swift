@@ -1,5 +1,7 @@
 import CoreImage
 import CoreImage.CIFilterBuiltins
+import CoreML
+import CoreVideo
 import CryptoKit
 import ImageIO
 import PhotosUI
@@ -80,8 +82,8 @@ enum ImageService {
 
     private static func cacheKey(for data: Data, strength: Int) -> String {
         let digest = SHA256.hash(data: data)
-        // v6：新增殘留背景區塊清理（v5 之前的快取全部作廢）
-        return "v6_s\(max(0, min(2, strength)))_" + digest.map { String(format: "%02x", $0) }.joined()
+        // v7：加入 Core ML 去背模型（舊版快取全部作廢）
+        return "v7_s\(max(0, min(2, strength)))_" + digest.map { String(format: "%02x", $0) }.joined()
     }
 }
 
@@ -235,26 +237,36 @@ private actor GarmentCutoutCache {
             }
         }
 
-        // Simulator 或不支援 Vision 主體遮罩時，改用邊緣色彩模型推估背景
-        if mask == nil {
-            mask = CutoutRefiner.backgroundModelMask(from: workingCG, strength: strength)
+        let parameters = CutoutParameters.forStrength(strength, shortSide: min(width, height))
+
+        /// 遮罩 → 保守後處理（含安全網）→ 合成 → 裁切；遮罩不可信時回傳 nil，換下一種方法
+        func finish(_ raw: [UInt8]) -> UIImage? {
+            guard let refined = CutoutRefiner.refine(
+                      mask: raw, width: width, height: height, parameters: parameters
+                  ),
+                  let composed = CutoutRefiner.compose(source: workingCG, alpha: refined) else {
+                return nil
+            }
+            return trimTransparentBounds(of: composed) ?? UIImage(cgImage: composed)
         }
-        // 第二階段：殘留的木地板、毛皮等「與邊緣背景同色、貼著畫面邊緣」的區塊（Vision 與備援皆適用）
-        if let current = mask {
-            mask = CutoutRefiner.removeSecondaryBackground(mask: current, source: workingCG, strength: strength)
+
+        // 方法順序：1. Vision 前景遮罩（真機；模擬器上多半不可用，會靜默略過）
+        //          2. 內建 Core ML 顯著物件模型（U²-Netp，模擬器與真機皆可，離線）
+        //          3. 邊緣色彩規則（最後後援，容易殘留紋理背景）
+        //          皆失敗 → 回傳 nil，畫面顯示完整原圖
+        if let visionMask = mask {
+            let cleaned = CutoutRefiner.removeSecondaryBackground(mask: visionMask, source: workingCG, strength: strength)
+            if let image = finish(cleaned) { return image }
         }
-        guard let initialMask = mask,
-              let refined = CutoutRefiner.refine(
-                  mask: initialMask,
-                  width: width,
-                  height: height,
-                  parameters: CutoutParameters.forStrength(strength, shortSide: min(width, height))
-              ),
-              let composed = CutoutRefiner.compose(source: workingCG, alpha: refined) else {
-            // 遮罩不可信（涵蓋率異常）時回傳 nil，由畫面降級顯示原圖
-            return nil
+        if let modelMask = CoreMLSaliency.mask(for: workingCG, width: width, height: height),
+           let image = finish(modelMask) {
+            return image
         }
-        return trimTransparentBounds(of: composed) ?? UIImage(cgImage: composed)
+        if let colorMask = CutoutRefiner.backgroundModelMask(from: workingCG, strength: strength) {
+            let cleaned = CutoutRefiner.removeSecondaryBackground(mask: colorMask, source: workingCG, strength: strength)
+            if let image = finish(cleaned) { return image }
+        }
+        return nil
     }
 
     /// 挑選最可能是主要衣物的實例，排除人臉獨立區塊與體積過小的旁物
@@ -1177,5 +1189,118 @@ enum CutoutRefiner {
             }
         }
         return out
+    }
+}
+
+// MARK: - Core ML 顯著物件分割（U²-Netp）
+
+/// 內建 U²-Netp（Apache-2.0）顯著物件分割模型，離線執行，模擬器與真機皆可。
+///
+/// - 模型：`U2Netp.mlpackage`，由 `Scripts/convert_u2netp_to_coreml.py` 轉出（約 2.5 MB，FP16）
+/// - 輸入：`image`，320×320 RGB（BGRA 像素緩衝，整張圖拉伸成 320×320；模型內做 ÷255 與 ImageNet 正規化）
+/// - 輸出：`mask`，1×1×320×320，0~1 的前景機率
+/// - 後處理：min-max 正規化 → 雙線性放大回工作解析度 → 以 0.5 為界二值化（放大的平滑邊界即天然的邊緣羽化基礎，
+///   之後仍由 CutoutRefiner 做開閉運算、填洞、內縮與羽化）
+/// - 若模型檔未加入 target（找不到 U2Netp.mlmodelc），或預測失敗，會靜默回傳 nil，由流程退到下一種方法。
+enum CoreMLSaliency {
+    static let inputSize = 320
+    private static let lock = NSLock()   // 同一時間只跑一個預測，限制記憶體與 CPU 峰值
+
+    private static let model: MLModel? = {
+        guard let url = Bundle.main.url(forResource: "U2Netp", withExtension: "mlmodelc") else { return nil }
+        let config = MLModelConfiguration()
+        #if targetEnvironment(simulator)
+        config.computeUnits = .cpuOnly
+        #else
+        config.computeUnits = .all
+        #endif
+        return try? MLModel(contentsOf: url, configuration: config)
+    }()
+
+    static var isAvailable: Bool { model != nil }
+
+    /// 回傳 width×height 的前景遮罩（0~255），無法判斷時回傳 nil
+    static func mask(for source: CGImage, width: Int, height: Int) -> [UInt8]? {
+        guard let model, width > 0, height > 0 else { return nil }
+        let size = inputSize
+
+        return autoreleasepool { () -> [UInt8]? in
+            var pixelBuffer: CVPixelBuffer?
+            let attrs: [CFString: Any] = [
+                kCVPixelBufferCGImageCompatibilityKey: true,
+                kCVPixelBufferCGBitmapContextCompatibilityKey: true
+            ]
+            guard CVPixelBufferCreate(
+                kCFAllocatorDefault, size, size, kCVPixelFormatType_32BGRA,
+                attrs as CFDictionary, &pixelBuffer
+            ) == kCVReturnSuccess, let buffer = pixelBuffer else { return nil }
+
+            CVPixelBufferLockBaseAddress(buffer, [])
+            let drawn: Bool = {
+                guard let base = CVPixelBufferGetBaseAddress(buffer),
+                      let ctx = CGContext(
+                          data: base, width: size, height: size, bitsPerComponent: 8,
+                          bytesPerRow: CVPixelBufferGetBytesPerRow(buffer),
+                          space: CGColorSpaceCreateDeviceRGB(),
+                          bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue
+                              | CGBitmapInfo.byteOrder32Little.rawValue
+                      ) else { return false }
+                ctx.interpolationQuality = .high
+                ctx.draw(source, in: CGRect(x: 0, y: 0, width: size, height: size))
+                return true
+            }()
+            CVPixelBufferUnlockBaseAddress(buffer, [])
+            guard drawn else { return nil }
+
+            lock.lock()
+            defer { lock.unlock() }
+            guard let input = try? MLDictionaryFeatureProvider(
+                      dictionary: ["image": MLFeatureValue(pixelBuffer: buffer)]
+                  ),
+                  let output = try? model.prediction(from: input),
+                  let array = output.featureValue(for: "mask")?.multiArrayValue,
+                  array.shape.count >= 2 else { return nil }
+
+            // 依 strides 讀取（FP16 輸出可能有對齊填充），並找出最小／最大值做正規化
+            let strides = array.strides.map { $0.intValue }
+            let rowStride = strides[strides.count - 2]
+            let colStride = strides[strides.count - 1]
+            var values = [Float](repeating: 0, count: size * size)
+            var lo = Float.greatestFiniteMagnitude
+            var hi = -Float.greatestFiniteMagnitude
+            for y in 0..<size {
+                for x in 0..<size {
+                    let v = array[y * rowStride + x * colStride].floatValue
+                    values[y * size + x] = v
+                    lo = min(lo, v)
+                    hi = max(hi, v)
+                }
+            }
+            // 動態範圍太小代表模型沒找到明確主體
+            guard hi - lo > 0.25 else { return nil }
+            let range = hi - lo
+            var small = [UInt8](repeating: 0, count: size * size)
+            for i in 0..<(size * size) {
+                small[i] = UInt8(max(0, min(255, (values[i] - lo) / range * 255)))
+            }
+
+            // 放大回工作解析度（雙線性）
+            guard let provider = CGDataProvider(data: Data(small) as CFData),
+                  let smallImage = CGImage(
+                      width: size, height: size, bitsPerComponent: 8, bitsPerPixel: 8,
+                      bytesPerRow: size, space: CGColorSpaceCreateDeviceGray(),
+                      bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue),
+                      provider: provider, decode: nil, shouldInterpolate: true,
+                      intent: .defaultIntent
+                  ) else { return nil }
+            var full = [UInt8](repeating: 0, count: width * height)
+            guard let gctx = CGContext(
+                data: &full, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width,
+                space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue
+            ) else { return nil }
+            gctx.interpolationQuality = .high
+            gctx.draw(smallImage, in: CGRect(x: 0, y: 0, width: width, height: height))
+            return full
+        }
     }
 }
