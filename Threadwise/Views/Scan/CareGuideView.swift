@@ -3,13 +3,10 @@ import SwiftUI
 
 struct CareGuideView: View {
     @Environment(\.modelContext) private var context
-    let model: ScanViewModel
+    @Bindable var model: ScanViewModel
     let uid: String
     let onSaved: () -> Void
 
-    @State private var name = ""
-    @State private var color = ""
-    @State private var season = Constants.seasons[0]
     @State private var errorMessage: String?
 
     var body: some View {
@@ -22,11 +19,17 @@ struct CareGuideView: View {
 
                     SectionDivider()
                     Text("存入衣櫃").font(AppFonts.title)
-                    TextField("衣物名稱（必填）", text: $name)
+                    Text("以下基本資料由 AI 依照片推測並自動帶入，請確認或修改後再存。無法判斷的欄位會留空。")
+                        .font(AppFonts.caption)
+                        .foregroundStyle(AppColors.taupeText)
+                    TextField("衣物名稱（必填）", text: $model.name)
                         .textFieldStyle(.roundedBorder)
-                    TextField("顏色", text: $color)
+                    Picker("類別", selection: $model.category) {
+                        ForEach(Constants.categories, id: \.self) { Text($0.localized).tag($0) }
+                    }
+                    TextField("顏色", text: $model.color)
                         .textFieldStyle(.roundedBorder)
-                    Picker("季節", selection: $season) {
+                    Picker("季節", selection: $model.season) {
                         ForEach(Constants.seasons, id: \.self) { Text($0.localized) }
                     }
                     .pickerStyle(.segmented)
@@ -42,13 +45,13 @@ struct CareGuideView: View {
     }
 
     private func save() {
-        let trimmed = name.trimmingCharacters(in: .whitespaces)
+        let trimmed = model.name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else {
             errorMessage = String(localized: "請輸入衣物名稱。")
             return
         }
         do {
-            try model.save(name: trimmed, color: color, season: season, uid: uid, context: context)
+            try model.save(uid: uid, context: context)
             model.reset()
             onSaved()
         } catch {

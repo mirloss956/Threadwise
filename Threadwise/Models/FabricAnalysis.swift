@@ -44,4 +44,8 @@ struct FabricAnalysisResult: Decodable, Hashable {
     var careLabelText: String
     /// 只給了一張照片且內容是洗標、看不到衣物本體（一次性判斷，不存入衣櫃）
     var isLabelOnly: Bool?
+    /// AI 由照片推測的名稱、顏色、季節（可選值；與批次匯入共用判斷邏輯），只作為存入衣櫃時的預填，使用者可修改
+    var name: String?
+    var color: String?
+    var season: String?
 }

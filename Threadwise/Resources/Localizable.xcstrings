@@ -6768,6 +6768,40 @@
           }
         }
       }
+    },
+    "類別" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Category"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "類別"
+          }
+        }
+      }
+    },
+    "以下基本資料由 AI 依照片推測並自動帶入，請確認或修改後再存。無法判斷的欄位會留空。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name, category, color and season below are AI guesses from your photo, filled in automatically. Check or edit them before saving. Anything the AI can't tell is left blank."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以下基本資料由 AI 依照片推測並自動帶入，請確認或修改後再存。無法判斷的欄位會留空。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"
