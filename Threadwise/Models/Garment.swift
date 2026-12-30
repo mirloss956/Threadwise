@@ -73,3 +73,14 @@ struct GarmentSuggestion: Decodable, Hashable {
     var season: String
     var predictedMaterial: String
 }
+
+/// 批次匯入時，Gemini 由單張照片（衣物或洗標）推測出的資料；材質僅為推測，不代表已確認
+struct BatchGarmentResult: Decodable, Hashable {
+    var name: String
+    var category: String
+    var color: String
+    var season: String
+    var predictedMaterial: String
+    var hasCareLabel: Bool
+    var careLabelText: String
+}

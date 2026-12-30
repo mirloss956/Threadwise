@@ -18,6 +18,9 @@ protocol FabricAIService {
 
     func suggestGarmentInfo(imageData: Data) async throws -> GarmentSuggestion
 
+    /// 批次匯入用：一張照片（衣物本體或洗標）一次辨識出類別、顏色、季節、名稱、可能材質與洗標內容
+    func analyzeBatchPhoto(imageData: Data) async throws -> BatchGarmentResult
+
     func scanCareLabel(imageData: Data) async throws -> CareLabelResult
 
     /// 依天氣與衣櫃衣物推薦一套搭配；只能從 wardrobe 中挑選，並避開 avoiding 中已推薦過的組合
@@ -408,6 +411,41 @@ struct GeminiService: FabricAIService {
         result.color = clip(result.color, 20)
         if !Constants.seasons.contains(result.season) { result.season = Constants.seasons[0] }
         result.predictedMaterial = clip(result.predictedMaterial, 40)
+        return result
+    }
+
+    func analyzeBatchPhoto(imageData: Data) async throws -> BatchGarmentResult {
+        let schema = Schema.object(properties: [
+            "name": .string(description: "簡短衣物名稱，語言跟回覆語言一致，例如「酒紅色長袖襯衫」；只有洗標、看不出款式時寫「洗標照片」之類的描述"),
+            "category": .enumeration(values: Constants.categories, description: "衣物類型，只有洗標照片、看不出款式時填「其他」"),
+            "color": .string(description: "主要顏色，語言跟回覆語言一致；看不出來就留空字串"),
+            "season": .enumeration(values: Constants.seasons),
+            "predictedMaterial": .string(description: "Cotton, Polyester, Wool, Linen, Silk, Nylon, Blend, Unknown 或其他材質英文名"),
+            "hasCareLabel": .boolean(description: "照片中是否真的看得到可讀的洗標"),
+            "careLabelText": .string(description: "洗標上實際讀到的成分與洗滌符號意義，每項一行；沒有洗標或讀不到就留空字串"),
+        ])
+        let prompt = """
+        這是一張要匯入衣櫃的照片，內容可能是單件衣物，也可能是衣物的洗標。請自行判斷並推測基本資料。
+        name 請用「顏色＋款式＋衣物類型」的簡短描述。
+        season 請依衣物厚薄與款式推測，四季皆可穿或無法判斷時選「其他」。
+        有洗標時，careLabelText 只抄錄照片中真的看得到的內容，不可依常識補上；材質以洗標成分為準。
+        只有衣物外觀時，材質只能依外觀推測，不確定就填 Unknown。
+        如果照片既不是衣物也不是洗標，name 填「無法辨識」、材質填 Unknown。
+        """
+        var result: BatchGarmentResult = try await request(schema: schema) { model in
+            try await model.generateContent(
+                InlineDataPart(data: imageData, mimeType: "image/jpeg"), prompt
+            )
+        }
+        // 模型輸出視為不可信輸入：限制長度並驗證列舉值
+        result.name = clip(result.name, 40)
+        if !Constants.categories.contains(result.category) { result.category = Constants.categories[0] }
+        result.color = clip(result.color, 20)
+        if !Constants.seasons.contains(result.season) { result.season = Constants.seasons[0] }
+        result.predictedMaterial = clip(result.predictedMaterial, 40)
+        if result.predictedMaterial.isEmpty { result.predictedMaterial = MaterialType.unknown.rawValue }
+        result.careLabelText = clip(result.careLabelText, 600)
+        result.hasCareLabel = result.hasCareLabel && !result.careLabelText.isEmpty
         return result
     }
 

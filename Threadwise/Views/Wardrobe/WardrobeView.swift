@@ -7,6 +7,7 @@ struct WardrobeView: View {
     @Query private var garments: [Garment]
     @State private var model = WardrobeViewModel()
     @State private var isAdding = false
+    @State private var isBatchImporting = false
 
     init(uid: String) {
         self.uid = uid
@@ -87,10 +88,16 @@ struct WardrobeView: View {
             .editorialBackground()
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("新增衣物", systemImage: "plus") { isAdding = true }
+                    Menu {
+                        Button("新增衣物", systemImage: "plus") { isAdding = true }
+                        Button("批次匯入", systemImage: "photo.stack") { isBatchImporting = true }
+                    } label: {
+                        Label("新增衣物", systemImage: "plus")
+                    }
                 }
             }
             .sheet(isPresented: $isAdding) { AddGarmentView(uid: uid) }
+            .sheet(isPresented: $isBatchImporting) { BatchImportView(uid: uid) }
             .onChange(of: visible.map(\.id)) { _, visibleIDs in
                 if let selectedID = model.selectedGarmentID, !visibleIDs.contains(selectedID) {
                     model.selectedGarmentID = nil
