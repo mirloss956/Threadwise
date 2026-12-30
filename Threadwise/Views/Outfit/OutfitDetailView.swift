@@ -37,6 +37,8 @@ struct OutfitDetailView: View {
             }
         }
         .sheet(isPresented: $isEditingTemp) { EditTemperatureView(entry: entry) }
+        .onAppear { model.startIfNeeded(entry, in: context) }
+        .onChange(of: entry.photoData) { model.startIfNeeded(entry, in: context) }
     }
 
     private var content: some View {
@@ -88,11 +90,13 @@ struct OutfitDetailView: View {
             }
         case .analyzing:
             LoadingView(message: "AI 正在辨識衣物並比對衣櫃")
-        case .failed, .notStarted:
-            if entry.status == .failed {
-                ErrorText(message: "衣物辨識失敗，穿搭紀錄已保留。")
+        case .notStarted:
+            if entry.photoData != nil {
+                LoadingView(message: "AI 正在辨識衣物並比對衣櫃")
             }
-            PrimaryButton(title: "比對衣櫃") {
+        case .failed:
+            ErrorText(message: entry.analysisError ?? "衣物辨識失敗，穿搭紀錄已保留。")
+            PrimaryButton(title: "重試") {
                 Task { await model.analyze(entry, in: context) }
             }
         case .done:
@@ -110,7 +114,7 @@ struct OutfitDetailView: View {
                     }
                 }
             }
-            Button(LocalizedStringKey(entry.outfitItems == nil ? "比對衣櫃" : "重新比對衣櫃")) {
+            Button("重新比對衣櫃") {
                 Task { await model.analyze(entry, in: context) }
             }
             .buttonStyle(SecondaryButtonStyle())

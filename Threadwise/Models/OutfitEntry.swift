@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 import SwiftData
 
 /// 某一天的穿搭紀錄（OOTD）。一天一筆。
@@ -23,6 +24,11 @@ final class OutfitEntry {
     /// notStarted / analyzing / done / failed
     var analysisStatus: String
     var createdAt: Date
+    /// 最近一次比對所用照片的指紋（SHA256）。照片更換後與目前照片不同，就會自動重新比對。可選值，舊資料為 nil
+    var analyzedPhotoFingerprint: String?
+    /// 最近一次比對失敗的原因（已轉成使用者看得懂的文字）。可選值
+    var analysisError: String?
+    var analyzedAt: Date?
 
     /// 照片中辨識出的衣物與衣櫃比對結果。nil 表示尚未比對（含舊資料）
     var outfitItems: [OutfitItem]?
@@ -45,6 +51,12 @@ final class OutfitEntry {
     var status: AnalysisStatus {
         get { AnalysisStatus(rawValue: analysisStatus) ?? .notStarted }
         set { analysisStatus = newValue.rawValue }
+    }
+
+    /// 目前照片的指紋
+    var currentPhotoFingerprint: String? {
+        guard let photoData else { return nil }
+        return SHA256.hash(data: photoData).map { String(format: "%02x", $0) }.joined()
     }
 
     var temperatureText: String? {
