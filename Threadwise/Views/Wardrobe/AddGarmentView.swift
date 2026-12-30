@@ -96,6 +96,7 @@ struct GarmentForm: View {
                     if hasCareLabel {
                         TextField("洗標內容", text: $careLabelText, axis: .vertical)
                     }
+                    CareLabelScanner { result in applyCareLabel(result) }
                 }
                 Section("備註") {
                     TextField("備註", text: $notes, axis: .vertical)
@@ -134,6 +135,18 @@ struct GarmentForm: View {
             customMaterial = type == .other ? suggestion.predictedMaterial : ""
         } catch {
             // 自動帶入僅為輔助功能，失敗時不顯示錯誤，使用者仍可手動填寫
+        }
+    }
+
+    /// 洗標掃描結果經使用者確認後帶入；材質只在尚未選擇時帶入，且不會自動標示為已確認
+    private func applyCareLabel(_ result: CareLabelResult) {
+        let existing = careLabelText.trimmingCharacters(in: .whitespacesAndNewlines)
+        hasCareLabel = true
+        careLabelText = existing.isEmpty ? result.asLabelText : existing + "\n" + result.asLabelText
+        let type = MaterialType.classify(result.primaryMaterial)
+        if material == .unknown, type != .unknown {
+            material = type
+            customMaterial = type == .other ? result.primaryMaterial : ""
         }
     }
 
