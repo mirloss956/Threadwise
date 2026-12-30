@@ -4847,6 +4847,74 @@
           }
         }
       }
+    },
+    "更換照片後，已確認的衣物連結要怎麼處理？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What should happen to confirmed garment links after changing the photo?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更換照片後，已確認的衣物連結要怎麼處理？"
+          }
+        }
+      }
+    },
+    "保留已確認的連結" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep confirmed links"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留已確認的連結"
+          }
+        }
+      }
+    },
+    "清除所有連結" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear all links"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除所有連結"
+          }
+        }
+      }
+    },
+    "新照片會重新比對衣櫃。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new photo will be matched against your wardrobe again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新照片會重新比對衣櫃。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

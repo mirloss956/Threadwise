@@ -95,12 +95,25 @@ final class OutfitViewModel {
             }
             // 比對期間紀錄被刪除就不再寫入
             guard entry.modelContext != nil, !entry.isDeleted else { return }
+            // 比對期間照片被更換：這份結果屬於舊照片，丟掉並用新照片重跑
+            if entry.currentPhotoFingerprint != fingerprint {
+                entry.status = .notStarted
+                try? context.save()
+                Task { await analyze(entry, in: context) }
+                return
+            }
             entry.outfitItems = kept + fresh
             entry.analyzedPhotoFingerprint = fingerprint
             entry.analyzedAt = .now
             entry.status = .done
         } catch {
             guard entry.modelContext != nil, !entry.isDeleted else { return }
+            if entry.currentPhotoFingerprint != fingerprint {
+                entry.status = .notStarted
+                try? context.save()
+                Task { await analyze(entry, in: context) }
+                return
+            }
             entry.analysisError = Self.message(for: error)
             entry.status = .failed
         }
@@ -118,6 +131,36 @@ final class OutfitViewModel {
             }
         }
         return String(localized: "衣物辨識失敗，穿搭紀錄已保留。")
+    }
+
+    /// 這筆穿搭是否有使用者已確認的衣物連結
+    func hasLinks(_ entry: OutfitEntry) -> Bool {
+        !(entry.linkedGarments ?? []).isEmpty || (entry.outfitItems ?? []).contains { $0.linkedGarmentID != nil }
+    }
+
+    /// 更換穿搭照片：舊的比對結果失效並重新比對。
+    /// keepLinks 為 true 時保留使用者已確認的連結（其餘候選重新產生）；false 時清除全部連結與比對結果。
+    /// 照片存在 SwiftData 的外部儲存，指定新資料後舊檔會由系統清除，不會殘留。
+    func replacePhoto(of entry: OutfitEntry, with data: Data, keepLinks: Bool, in context: ModelContext) {
+        // 比對進行中換照片：舊請求結果以指紋判斷已過期，這裡直接重設狀態
+        entry.photoData = data
+        entry.analyzedPhotoFingerprint = nil
+        entry.analyzedAt = nil
+        entry.analysisError = nil
+        entry.status = .notStarted
+        if keepLinks {
+            // 未確認的候選屬於舊照片，丟掉；已確認的連結保留
+            entry.outfitItems = (entry.outfitItems ?? []).filter { $0.linkedGarmentID != nil }.map {
+                var item = $0
+                item.candidateIDs = []
+                return item
+            }
+        } else {
+            entry.outfitItems = nil
+            entry.linkedGarments = []
+        }
+        try? context.save()
+        Task { await analyze(entry, in: context) }
     }
 
     /// 使用者確認：把這件衣物與穿搭雙向連結
