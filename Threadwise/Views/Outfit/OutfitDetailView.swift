@@ -11,6 +11,10 @@ struct OutfitDetailView: View {
     @State private var isConfirmingDelete = false
     @State private var isDeleted = false
     @State private var isEditingTemp = false
+    @State private var pendingPhoto: Data?
+    @State private var isAskingLinks = false
+    @State private var isLoadingPhoto = false
+    @State private var photoError: String?
 
     init(entry: OutfitEntry) {
         self.entry = entry
@@ -37,6 +41,13 @@ struct OutfitDetailView: View {
             }
         }
         .sheet(isPresented: $isEditingTemp) { EditTemperatureView(entry: entry) }
+        .confirmationDialog("更換照片後，已確認的衣物連結要怎麼處理？", isPresented: $isAskingLinks, titleVisibility: .visible) {
+            Button("保留已確認的連結") { applyPendingPhoto(keepLinks: true) }
+            Button("清除所有連結", role: .destructive) { applyPendingPhoto(keepLinks: false) }
+            Button("取消", role: .cancel) { pendingPhoto = nil }
+        } message: {
+            Text("新照片會重新比對衣櫃。")
+        }
         .onAppear { model.startIfNeeded(entry, in: context) }
         .onChange(of: entry.photoData) { model.startIfNeeded(entry, in: context) }
     }
@@ -51,6 +62,21 @@ struct OutfitDetailView: View {
                 GarmentImage(data: entry.photoData)
                     .aspectRatio(9 / 16, contentMode: .fit)
             }
+
+            PhotoSourcePicker(isLoading: $isLoadingPhoto, onImageData: { data in
+                photoError = nil
+                if model.hasLinks(entry) {
+                    pendingPhoto = data
+                    isAskingLinks = true
+                } else {
+                    model.replacePhoto(of: entry, with: data, keepLinks: false, in: context)
+                }
+            }, onError: { photoError = $0 }) {
+                Label("更換照片", systemImage: "photo.badge.arrow.down")
+                    .font(AppFonts.caption)
+            }
+            if isLoadingPhoto { LoadingView(message: "讀取照片中") }
+            if let photoError { ErrorText(message: photoError) }
 
             HStack(spacing: 12) {
                 Image(systemName: WeatherSymbol.name(for: entry.weatherCode))
@@ -76,6 +102,12 @@ struct OutfitDetailView: View {
             Text("這套穿搭的衣物").font(AppFonts.title)
             garmentsSection
         }
+    }
+
+    private func applyPendingPhoto(keepLinks: Bool) {
+        guard let data = pendingPhoto else { return }
+        pendingPhoto = nil
+        model.replacePhoto(of: entry, with: data, keepLinks: keepLinks, in: context)
     }
 
     @ViewBuilder
