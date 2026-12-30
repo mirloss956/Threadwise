@@ -6,6 +6,15 @@ enum Constants {
     static let aiTimeout: TimeInterval = 90
     static let maxImageDimension: CGFloat = 1600
     static let maxAITextLength = 600
+    /// OOTD 比對衣櫃時，衣櫃縮圖的長邊（px）與 JPEG 品質；縮圖只用來視覺比對，不需要高解析度
+    static let wardrobeThumbnailDimension: CGFloat = 320
+    static let wardrobeThumbnailQuality: CGFloat = 0.6
+    /// OOTD 比對衣櫃時，單次請求最多帶幾件衣櫃衣物（每張縮圖約 10–25KB，一批約 1MB 以內）
+    static let wardrobeMatchBatchSize = 40
+    /// 分批比對時，同時進行的請求數上限
+    static let wardrobeMatchConcurrency = 3
+    /// 低於此信心分數（0–100）的比對結果不採用
+    static let wardrobeMatchMinConfidence = 50
 
     static let categories = ["上衣", "褲子", "外套", "裙子", "洋裝", "其他"]
     static let seasons = ["其他", "春", "夏", "秋", "冬"]

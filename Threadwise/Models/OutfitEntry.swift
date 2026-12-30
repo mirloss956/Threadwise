@@ -26,6 +26,8 @@ final class OutfitEntry {
     var createdAt: Date
     /// 最近一次比對所用照片的指紋（SHA256）。照片更換後與目前照片不同，就會自動重新比對。可選值，舊資料為 nil
     var analyzedPhotoFingerprint: String?
+    /// 最近一次比對時的衣櫃指紋。衣櫃之後有新增、刪除或修改衣物，就與目前指紋不同，可提示使用者重新比對。可選值，舊資料為 nil
+    var analyzedWardrobeFingerprint: String?
     /// 最近一次比對失敗的原因（已轉成使用者看得懂的文字）。可選值
     var analysisError: String?
     var analyzedAt: Date?

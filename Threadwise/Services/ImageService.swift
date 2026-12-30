@@ -37,6 +37,26 @@ enum ImageService {
         return jpeg
     }
 
+    /// 產生給 AI 比對用的小縮圖（長邊 Constants.wardrobeThumbnailDimension、JPEG）。
+    /// 用 ImageIO 直接縮圖，不必完整解碼原圖；同一張圖（以 key 區分）會用記憶體快取。
+    /// 可在背景執行緒呼叫。
+    static func matchingThumbnail(from data: Data, key: String) -> Data? {
+        if let cached = thumbnailCache.object(forKey: key as NSString) { return cached as Data }
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: Constants.wardrobeThumbnailDimension,
+        ]
+        guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary),
+              let jpeg = UIImage(cgImage: cgImage).jpegData(compressionQuality: Constants.wardrobeThumbnailQuality)
+        else { return nil }
+        thumbnailCache.setObject(jpeg as NSData, forKey: key as NSString)
+        return jpeg
+    }
+
+    private static let thumbnailCache = NSCache<NSString, NSData>()
+
     /// 讀取記憶體快取中的去背圖片，避免重複閃爍
     static func cachedCutout(for data: Data) -> UIImage? {
         cutoutMemoryCache.object(forKey: cacheKey(for: data) as NSString)
