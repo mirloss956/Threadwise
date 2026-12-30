@@ -50,7 +50,7 @@ struct OutfitCalendarView: View {
                         }
                     }
                     if entries.isEmpty {
-                        Text("點一下今天的格子，記錄第一套穿搭。AI 會自動截出照片中的衣服。")
+                        Text("點一下今天的格子，記錄第一套穿搭。AI 會比對照片中的衣服與你的衣櫃。")
                             .font(AppFonts.caption)
                             .foregroundStyle(AppColors.taupeText)
                     }

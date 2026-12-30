@@ -24,8 +24,10 @@ final class OutfitEntry {
     var analysisStatus: String
     var createdAt: Date
 
-    /// 照片中辨識並截出的衣物，只用於顯示，不會收進衣櫃
-    var detectedGarments: [DetectedOutfitGarment] = []
+    /// 照片中辨識出的衣物與衣櫃比對結果。nil 表示尚未比對（含舊資料）
+    var outfitItems: [OutfitItem]?
+    /// 使用者已確認連結的衣櫃衣物（雙向，對應 Garment.outfits）
+    @Relationship var linkedGarments: [Garment]? = []
 
     init(ownerUID: String, date: Date, photoData: Data?, note: String? = nil) {
         self.id = UUID()
@@ -68,21 +70,24 @@ final class OutfitEntry {
     }
 }
 
-/// Gemini 從全身照辨識出的單件衣物
+/// Gemini 從全身照辨識出的單件衣物，以及它在衣櫃中可能對應的衣物編號
 struct DetectedGarment: Decodable, Hashable {
     var name: String
     var category: String
     var color: String
     var predictedMaterial: String
-    /// [ymin, xmin, ymax, xmax]，0–1000 相對座標
-    var box: [Int]?
+    /// 對應到送出的衣櫃清單中的編號（可能為空）
+    var matchIndexes: [Int]?
 }
 
-/// 從穿搭照片截出的單件衣物圖片，只用於顯示，不會存進衣櫃
-struct DetectedOutfitGarment: Codable, Hashable, Identifiable {
+/// 穿搭照片中的一件衣物。候選與連結都只存衣物 id，連結需使用者確認。
+struct OutfitItem: Codable, Hashable, Identifiable {
     var id = UUID()
     var name: String
     var category: String
     var color: String
-    var imageData: Data
+    /// AI 找到的衣櫃候選（衣物 id），等待使用者確認
+    var candidateIDs: [UUID]
+    /// 使用者確認後的衣物 id
+    var linkedGarmentID: UUID?
 }

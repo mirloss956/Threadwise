@@ -72,6 +72,30 @@ struct GarmentDetailView: View {
             .disabled(model.isGenerating)
 
             SectionDivider()
+            Text("穿過的 OOTD").font(AppFonts.title)
+            if garment.sortedOutfits.isEmpty {
+                Text("還沒有連結的 OOTD。").font(AppFonts.caption)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 12) {
+                        ForEach(garment.sortedOutfits) { outfit in
+                            NavigationLink {
+                                OutfitDetailView(entry: outfit)
+                            } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    GarmentImage(data: outfit.photoData)
+                                        .frame(width: 96, height: 128)
+                                    Text(outfit.date.formatted(.dateTime.month().day()))
+                                        .font(AppFonts.caption)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+
+            SectionDivider()
             Text("照護紀錄").font(AppFonts.title)
             if garment.records.isEmpty {
                 Text("尚無紀錄。").font(AppFonts.caption)
