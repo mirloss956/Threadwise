@@ -1,6 +1,142 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "衣櫃裡好像已有類似的衣服" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It looks like you already have something similar in your wardrobe"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃裡好像已有類似的衣服"
+          }
+        }
+      }
+    },
+    "衣櫃裡已經有這張照片的衣物。確認不是重複新增後，再決定要不要新增。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wardrobe already has a garment with this exact photo. Check it isn't a duplicate before adding."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃裡已經有這張照片的衣物。確認不是重複新增後，再決定要不要新增。"
+          }
+        }
+      }
+    },
+    "以下是衣櫃中最像的衣物，請比對看看是不是同一件。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These are the closest matches in your wardrobe. Compare them to see if it's the same piece."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以下是衣櫃中最像的衣物，請比對看看是不是同一件。"
+          }
+        }
+      }
+    },
+    "仍要新增" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Anyway"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仍要新增"
+          }
+        }
+      }
+    },
+    "相同的照片" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same photo"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相同的照片"
+          }
+        }
+      }
+    },
+    "查看該件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View This Piece"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看該件"
+          }
+        }
+      }
+    },
+    "檢查衣櫃是否已有類似的衣服…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking for similar pieces in your wardrobe…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查衣櫃是否已有類似的衣服…"
+          }
+        }
+      }
+    },
+    "查看類似的衣服" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Similar Pieces"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看類似的衣服"
+          }
+        }
+      }
+    },
     "，氣溫 %@" : {
       "extractionState" : "manual",
       "localizations" : {

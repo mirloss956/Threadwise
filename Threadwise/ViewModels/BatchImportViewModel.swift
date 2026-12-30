@@ -19,7 +19,8 @@ final class BatchImportViewModel {
         case labelOnly          // 只有洗標的照片：洗標不能單獨成為衣物，不匯入
     }
 
-    enum DuplicateKind: Equatable { case inWardrobe, inBatch }
+    /// inWardrobe／inBatch：相同照片；similar：照片不同，但衣櫃裡好像已有類似的衣服（辨識完成後才判斷）
+    enum DuplicateKind: Equatable { case inWardrobe, inBatch, similar }
 
     struct Item: Identifiable {
         let id = UUID()
@@ -40,9 +41,13 @@ final class BatchImportViewModel {
         var attempts = 0
         /// 重複照片時，使用者選擇仍要匯入
         var forceImport = false
+        /// 辨識完成後，正在檢查衣櫃是否已有類似的衣服；檢查完成前不能存入
+        var isCheckingSimilar = false
+        /// 衣櫃裡最像的 1–3 件（狀態為 .duplicate(.similar) 時才有）
+        var similar: [DuplicateMatch] = []
 
         var isSavable: Bool {
-            if case .ready = status { return !name.trimmingCharacters(in: .whitespaces).isEmpty }
+            if case .ready = status { return !isCheckingSimilar && !name.trimmingCharacters(in: .whitespaces).isEmpty }
             return false
         }
     }
@@ -61,6 +66,7 @@ final class BatchImportViewModel {
     @ObservationIgnored private var queue: [UUID] = []
     @ObservationIgnored private var running = 0
     @ObservationIgnored private var existingHashes: Set<String>?
+    @ObservationIgnored private var wardrobe: [Garment] = []
     @ObservationIgnored private let monitor = NWPathMonitor()
     @ObservationIgnored private let service: FabricAIService
 
@@ -81,17 +87,19 @@ final class BatchImportViewModel {
     var total: Int { items.count }
     var finishedCount: Int {
         items.filter {
+            if $0.isCheckingSimilar { return false }
             switch $0.status {
-            case .ready, .failed, .duplicate, .labelOnly: true
-            default: false
+            case .ready, .failed, .duplicate, .labelOnly: return true
+            default: return false
             }
         }.count
     }
     var isWorking: Bool {
         items.contains {
+            if $0.isCheckingSimilar { return true }
             switch $0.status {
-            case .loading, .queued, .analyzing: true
-            default: false
+            case .loading, .queued, .analyzing: return true
+            default: return false
             }
         }
     }
@@ -105,6 +113,7 @@ final class BatchImportViewModel {
     func add(_ selected: [PhotosPickerItem], existingGarments: [Garment]) {
         let accepted = Array(selected.prefix(remainingSlots))
         guard !accepted.isEmpty else { return }
+        wardrobe = existingGarments
         if existingHashes == nil {
             // 衣櫃既有照片的雜湊，用來提示重複；只算一次，在背景計算
             let datas = existingGarments.compactMap(\.imageData)
@@ -238,6 +247,34 @@ final class BatchImportViewModel {
         items[index].hasCareLabel = result.hasCareLabel
         items[index].careLabelText = result.careLabelText
         items[index].status = .ready
+        checkSimilar(items[index].id)
+    }
+
+    /// 辨識完成後，用與 Scan、手動新增相同的判斷檢查衣櫃是否已有類似的衣服；
+    /// 有的話標示疑似重複並預設不匯入（沒有候選就不會呼叫 AI，沒網路時只用本機規則）
+    private func checkSimilar(_ id: UUID) {
+        guard let index = indexOf(id), !items[index].forceImport, !wardrobe.isEmpty else { return }
+        items[index].isCheckingSimilar = true
+        let probe = DuplicateProbe(
+            name: items[index].name,
+            category: items[index].category,
+            color: items[index].color,
+            photo: items[index].imageData
+        )
+        let garments = wardrobe
+        let allowAI = !isOffline
+        tasks[id] = Task {
+            // 相同照片已在載入時比對過，這裡只看名稱／類別／顏色與視覺相似
+            let matches = await DuplicateDetector.find(
+                probe, in: garments, checkPhotoHash: false, allowAI: allowAI, service: service
+            )
+            guard !Task.isCancelled, let index = indexOf(id) else { return }
+            items[index].isCheckingSimilar = false
+            if !matches.isEmpty {
+                items[index].similar = matches
+                items[index].status = .duplicate(.similar)
+            }
+        }
     }
 
     func retry(_ id: UUID) {
@@ -258,9 +295,15 @@ final class BatchImportViewModel {
 
     /// 重複照片仍要匯入：照一般流程送 AI 辨識
     func importAnyway(_ id: UUID) {
-        guard let index = indexOf(id), case .duplicate = items[index].status else { return }
+        guard let index = indexOf(id), case .duplicate(let kind) = items[index].status else { return }
         items[index].forceImport = true
-        enqueue(id)
+        if kind == .similar {
+            // 已經辨識完成，直接回到可匯入狀態
+            items[index].similar = []
+            items[index].status = .ready
+        } else {
+            enqueue(id)
+        }
     }
 
     func remove(_ id: UUID) {
@@ -317,6 +360,6 @@ final class BatchImportViewModel {
     private func indexOf(_ id: UUID) -> Int? { items.firstIndex { $0.id == id } }
 
     nonisolated private static func hash(_ data: Data) -> String {
-        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        DuplicateDetector.fingerprint(data)
     }
 }

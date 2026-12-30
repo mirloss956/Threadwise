@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4BB3330430D8DA44000F8C02 /* DuplicateWarningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3330330D8DA44000F8C01 /* DuplicateWarningView.swift */; };
+		4BB3330230D8DA44000F8C02 /* DuplicateDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3330130D8DA44000F8C01 /* DuplicateDetector.swift */; };
 		B70000000000000000000002 /* U2Netp.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = B70000000000000000000001 /* U2Netp.mlpackage */; };
 		9B0000853CC7FB88D1E10000 /* CareLabelScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000F55D00ACDA09F10000 /* CareLabelScanner.swift */; };
 		9B00008960601FC99FCE0000 /* CareLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A00000C943A8280A5BF0000 /* CareLabel.swift */; };
@@ -77,6 +79,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		4BB3330330D8DA44000F8C01 /* DuplicateWarningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateWarningView.swift; sourceTree = "<group>"; };
+		4BB3330130D8DA44000F8C01 /* DuplicateDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateDetector.swift; sourceTree = "<group>"; };
 		B70000000000000000000001 /* U2Netp.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = U2Netp.mlpackage; sourceTree = "<group>"; };
 		9A0000F55D00ACDA09F10000 /* CareLabelScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareLabelScanner.swift; sourceTree = "<group>"; };
 		9A00000C943A8280A5BF0000 /* CareLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareLabel.swift; sourceTree = "<group>"; };
@@ -173,6 +177,7 @@
 			children = (
 				4BB330A530D4D99D000F817D /* CareInfoCard.swift */,
 				9A0000F55D00ACDA09F10000 /* CareLabelScanner.swift */,
+				4BB3330330D8DA44000F8C01 /* DuplicateWarningView.swift */,
 				4BB330A630D4D99D000F817D /* EditorialHeader.swift */,
 				4BB330A730D4D99D000F817D /* EmptyStateView.swift */,
 				4BB330A830D4D99D000F817D /* GarmentCard.swift */,
@@ -213,6 +218,7 @@
 			isa = PBXGroup;
 			children = (
 				4BB330B330D4D99D000F817D /* AuthService.swift */,
+				4BB3330130D8DA44000F8C01 /* DuplicateDetector.swift */,
 				4BB330B430D4D99D000F817D /* GeminiService.swift */,
 				4BB330B530D4D99D000F817D /* ImageService.swift */,
 				4BB330B530D4D99D00AF1702 /* PhotoAutoFit.swift */,
@@ -487,6 +493,8 @@
 				4BB330F630D4D99D000F817D /* CareRecord.swift in Sources */,
 				4BB3321130D8DA44000F8B02 /* TravelPackingList.swift in Sources */,
 				4BB3321230D8DA44000F8B02 /* TravelService.swift in Sources */,
+				4BB3330230D8DA44000F8C02 /* DuplicateDetector.swift in Sources */,
+				4BB3330430D8DA44000F8C02 /* DuplicateWarningView.swift in Sources */,
 				4BB3321230D8DA44000F8C02 /* GarmentDeletion.swift in Sources */,
 				4BB3321330D8DA44000F8B02 /* TravelPackingViewModel.swift in Sources */,
 				4BB3321430D8DA44000F8B02 /* TravelPackingHomeView.swift in Sources */,

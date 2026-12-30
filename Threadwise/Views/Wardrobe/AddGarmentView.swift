@@ -32,6 +32,8 @@ struct GarmentForm: View {
     @State private var notes = ""
     @State private var errorMessage: String?
     @State private var isLoadingPhoto = false
+    @State private var duplicateMatches: [DuplicateMatch] = []
+    @State private var isCheckingDuplicates = false
 
     init(title: String, uid: String, garment: Garment?) {
         self.title = title
@@ -114,9 +116,14 @@ struct GarmentForm: View {
                     Button("取消") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("儲存", action: save)
+                    if isCheckingDuplicates {
+                        ProgressView()
+                    } else {
+                        Button("儲存", action: save)
+                    }
                 }
             }
+            .duplicateWarning(matches: $duplicateMatches, onAddAnyway: commit)
         }
     }
 
@@ -156,6 +163,27 @@ struct GarmentForm: View {
             errorMessage = String(localized: "請輸入衣物名稱。")
             return
         }
+        // 編輯既有衣物不檢查；新增時先看衣櫃裡是否已有類似的衣服
+        guard garment == nil, !isCheckingDuplicates else {
+            if garment != nil { commit() }
+            return
+        }
+        isCheckingDuplicates = true
+        let ownerUID = uid
+        let probe = DuplicateProbe(name: trimmed, category: category, color: color, photo: imageData)
+        Task { @MainActor in
+            let wardrobe = (try? context.fetch(FetchDescriptor<Garment>(
+                predicate: #Predicate { $0.ownerUID == ownerUID }
+            ))) ?? []
+            let matches = await DuplicateDetector.find(probe, in: wardrobe)
+            isCheckingDuplicates = false
+            if matches.isEmpty { commit() } else { duplicateMatches = matches }
+        }
+    }
+
+    private func commit() {
+        let trimmed = name.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return }
         let custom = customMaterial.trimmingCharacters(in: .whitespaces)
         let materialValue = material == .other && !custom.isEmpty ? custom : material.rawValue
 
