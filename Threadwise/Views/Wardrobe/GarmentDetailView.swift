@@ -33,9 +33,53 @@ struct GarmentDetailView: View {
         }
     }
 
+    /// 去背選項：原圖永遠保留，這裡只切換「顯示用」的衍生圖，不會自動批次重跑
+    private var cutoutMenu: some View {
+        Menu {
+            Button("重新去背（更嚴格）", systemImage: "wand.and.sparkles") {
+                garment.cutoutMode = nil
+                garment.cutoutStrength = min(2, garment.resolvedCutoutStrength + 1)
+                try? context.save()
+            }
+            .disabled(garment.resolvedCutoutStrength >= 2 && !garment.usesOriginalPhoto)
+
+            if garment.usesOriginalPhoto {
+                Button("使用去背圖", systemImage: "scissors") {
+                    garment.cutoutMode = nil
+                    try? context.save()
+                }
+            } else {
+                Button("使用原圖", systemImage: "photo") {
+                    garment.cutoutMode = "original"
+                    try? context.save()
+                }
+            }
+
+            if garment.resolvedCutoutStrength > 0 {
+                Button("恢復預設去背", systemImage: "arrow.counterclockwise") {
+                    garment.cutoutMode = nil
+                    garment.cutoutStrength = nil
+                    try? context.save()
+                }
+            }
+        } label: {
+            Label("去背選項", systemImage: "scissors")
+                .font(AppFonts.caption)
+                .foregroundStyle(AppColors.taupeText)
+        }
+        .frame(maxWidth: .infinity, alignment: .center)
+    }
+
     private var content: some View {
         VStack(alignment: .leading, spacing: 20) {
-            GarmentImage(data: garment.imageData).frame(height: 360)
+            GarmentCutoutImage(
+                data: garment.imageData,
+                isEnlarged: true,
+                strength: garment.resolvedCutoutStrength,
+                useOriginal: garment.usesOriginalPhoto
+            )
+            .frame(height: 360)
+            cutoutMenu
             EditorialHeader(title: garment.name, kicker: garment.category)
             MaterialTag(material: garment.material, confirmed: garment.materialConfirmed)
 
