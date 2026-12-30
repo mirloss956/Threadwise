@@ -18,7 +18,9 @@
         }
       }
     },
-    "%@" : {},
+    "%@" : {
+
+    },
     "%@ · %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -376,8 +378,12 @@
         }
       }
     },
-    "Packing" : {},
-    "Weather" : {},
+    "Packing" : {
+
+    },
+    "Weather" : {
+
+    },
     "一次匯入多件衣物" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -646,6 +652,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "低溫烘乾"
+          }
+        }
+      }
+    },
+    "使用原圖" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use original photo"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用原圖"
+          }
+        }
+      }
+    },
+    "使用去背圖" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use cutout"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用去背圖"
           }
         }
       }
@@ -990,6 +1030,23 @@
         }
       }
     },
+    "全選" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select all"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全選"
+          }
+        }
+      }
+    },
     "全部" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1024,7 +1081,9 @@
         }
       }
     },
-    "共 %@ 天" : {},
+    "共 %@ 天" : {
+
+    },
     "共 %lld 天" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1161,7 +1220,9 @@
         }
       }
     },
-    "最多 %@ 張" : {},
+    "最多 %@ 張" : {
+
+    },
     "最多 %lld 張" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1277,6 +1338,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "刪除"
+          }
+        }
+      }
+    },
+    "刪除 %lld 件衣物？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete %lld garments?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除 %lld 件衣物？"
+          }
+        }
+      }
+    },
+    "刪除（%lld）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete (%lld)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除（%lld）"
           }
         }
       }
@@ -1451,6 +1546,23 @@
         }
       }
     },
+    "去背選項" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cutout options"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "去背選項"
+          }
+        }
+      }
+    },
     "取消" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1464,6 +1576,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消"
+          }
+        }
+      }
+    },
+    "取消全選" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect all"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消全選"
           }
         }
       }
@@ -1498,6 +1627,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "只有你主動選擇的照片會傳送給 Google Gemini 分析。衣櫃資料保存在本機，目前沒有雲端同步。"
+          }
+        }
+      }
+    },
+    "只有洗標：可以分析，但只是一次性判斷，不會被儲存。要存進衣櫃請再補衣物照片。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Label only: you can analyze it, but it's a one-time check and won't be saved. Add a garment photo to save it to your wardrobe."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有洗標：可以分析，但只是一次性判斷，不會被儲存。要存進衣櫃請再補衣物照片。"
           }
         }
       }
@@ -1808,6 +1954,23 @@
         }
       }
     },
+    "好" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
+          }
+        }
+      }
+    },
     "存入衣櫃" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1838,6 +2001,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "存成 OOTD"
+          }
+        }
+      }
+    },
+    "存進衣櫃一定要有衣物照片，有洗標就兩張都給，洗標會綁在衣物上。只拍洗標也能分析，但只是一次性判斷，不會被儲存。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To save to your wardrobe you need a garment photo; if it has a label, add both and the label is bound to the garment. A label-only photo can be analyzed, but it's a one-time check and won't be saved."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存進衣櫃一定要有衣物照片，有洗標就兩張都給，洗標會綁在衣物上。只拍洗標也能分析，但只是一次性判斷，不會被儲存。"
           }
         }
       }
@@ -2047,6 +2227,26 @@
         }
       }
     },
+    "已刪除 %@ 件衣物" : {
+
+    },
+    "已刪除 %lld 件衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted %lld garments"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已刪除 %lld 件衣物"
+          }
+        }
+      }
+    },
     "已套用到洗標內容" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2169,6 +2369,57 @@
         }
       }
     },
+    "已選 %lld 件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld selected"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已選 %lld 件"
+          }
+        }
+      }
+    },
+    "已選「有洗標」，還需要洗標照片。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"Has care label\" is on. A care label photo is also needed."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已選「有洗標」，還需要洗標照片。"
+          }
+        }
+      }
+    },
+    "已選「有洗標」，還需要衣物照片。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"Has care label\" is on. A garment photo is also needed."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已選「有洗標」，還需要衣物照片。"
+          }
+        }
+      }
+    },
     "平放晾乾" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2284,6 +2535,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "從相簿選擇照片"
+          }
+        }
+      }
+    },
+    "恢復預設去背" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset cutout"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢復預設去背"
           }
         }
       }
@@ -2420,6 +2688,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手洗"
+          }
+        }
+      }
+    },
+    "打開後，衣物與洗標照片都要有才能分析。兩張都有時會自動視為有洗標；關閉開關會移除洗標照片。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When on, both the garment and care label photos are required to analyze. If both photos are present it counts as having a label; turning this off removes the label photo."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打開後，衣物與洗標照片都要有才能分析。兩張都有時會自動視為有洗標；關閉開關會移除洗標照片。"
           }
         }
       }
@@ -3100,6 +3385,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "晾乾／烘乾"
+          }
+        }
+      }
+    },
+    "更多" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多"
           }
         }
       }
@@ -5059,6 +5361,23 @@
         }
       }
     },
+    "衣服和洗標的照片區都能用" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both photo areas are always available"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣服和洗標的照片區都能用"
+          }
+        }
+      }
+    },
     "衣櫃中可能是這件，請確認：" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5399,6 +5718,23 @@
         }
       }
     },
+    "要存進衣櫃一定要有衣物照片；有洗標的衣物請兩張都給，洗標會綁定在衣物詳情頁。也可以只拍洗標做一次性判斷，但不會被儲存。照片會上傳給 AI（Google Gemini）分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To save to your wardrobe you need a garment photo; for a garment with a care label, give both, and the label is bound to the garment's detail page. You can also scan just a label for a one-time check, but it won't be saved. Photos are uploaded to AI (Google Gemini) for analysis."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要存進衣櫃一定要有衣物照片；有洗標的衣物請兩張都給，洗標會綁定在衣物詳情頁。也可以只拍洗標做一次性判斷，但不會被儲存。照片會上傳給 AI（Google Gemini）分析。"
+          }
+        }
+      }
+    },
     "要帶的衣物" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5518,6 +5854,23 @@
         }
       }
     },
+    "請先選取衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select garments first"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先選取衣物"
+          }
+        }
+      }
+    },
     "請先選擇上方的確認方式。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5582,6 +5935,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請確認材質"
+          }
+        }
+      }
+    },
+    "請至少拍或選一張照片。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take or choose at least one photo."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請至少拍或選一張照片。"
           }
         }
       }
@@ -5868,6 +6238,23 @@
         }
       }
     },
+    "這些衣物的照護指南、照護紀錄、洗標照片，以及與 OOTD 的連結都會一併刪除，且無法復原。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care guides, care records, care label photos and OOTD links for these garments will also be deleted. This can't be undone."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這些衣物的照護指南、照護紀錄、洗標照片，以及與 OOTD 的連結都會一併刪除，且無法復原。"
+          }
+        }
+      }
+    },
     "這件衣物有洗標" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6089,6 +6476,23 @@
         }
       }
     },
+    "選取" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取"
+          }
+        }
+      }
+    },
     "還沒有帳號？前往註冊" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6170,6 +6574,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "都不是"
+          }
+        }
+      }
+    },
+    "重新去背（更嚴格）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redo cutout (stricter)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新去背（更嚴格）"
           }
         }
       }
@@ -6531,6 +6952,23 @@
         }
       }
     },
+    "點選衣物即可勾選" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap garments to select them"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選衣物即可勾選"
+          }
+        }
+      }
+    },
     "點選衣物即可放大檢視" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6544,227 +6982,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "點選衣物即可放大檢視"
-          }
-        }
-      }
-    },
-    "要存進衣櫃一定要有衣物照片；有洗標的衣物請兩張都給，洗標會綁定在衣物詳情頁。也可以只拍洗標做一次性判斷，但不會被儲存。照片會上傳給 AI（Google Gemini）分析。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "To save to your wardrobe you need a garment photo; for a garment with a care label, give both, and the label is bound to the garment's detail page. You can also scan just a label for a one-time check, but it won't be saved. Photos are uploaded to AI (Google Gemini) for analysis."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "要存進衣櫃一定要有衣物照片；有洗標的衣物請兩張都給，洗標會綁定在衣物詳情頁。也可以只拍洗標做一次性判斷，但不會被儲存。照片會上傳給 AI（Google Gemini）分析。"
-          }
-        }
-      }
-    },
-    "衣服和洗標的照片區都能用" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Both photo areas are always available"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣服和洗標的照片區都能用"
-          }
-        }
-      }
-    },
-    "存進衣櫃一定要有衣物照片，有洗標就兩張都給，洗標會綁在衣物上。只拍洗標也能分析，但只是一次性判斷，不會被儲存。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "To save to your wardrobe you need a garment photo; if it has a label, add both and the label is bound to the garment. A label-only photo can be analyzed, but it's a one-time check and won't be saved."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存進衣櫃一定要有衣物照片，有洗標就兩張都給，洗標會綁在衣物上。只拍洗標也能分析，但只是一次性判斷，不會被儲存。"
-          }
-        }
-      }
-    },
-    "打開後，衣物與洗標照片都要有才能分析。兩張都有時會自動視為有洗標；關閉開關會移除洗標照片。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When on, both the garment and care label photos are required to analyze. If both photos are present it counts as having a label; turning this off removes the label photo."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打開後，衣物與洗標照片都要有才能分析。兩張都有時會自動視為有洗標；關閉開關會移除洗標照片。"
-          }
-        }
-      }
-    },
-    "已選「有洗標」，還需要衣物照片。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "\"Has care label\" is on. A garment photo is also needed."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已選「有洗標」，還需要衣物照片。"
-          }
-        }
-      }
-    },
-    "已選「有洗標」，還需要洗標照片。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "\"Has care label\" is on. A care label photo is also needed."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已選「有洗標」，還需要洗標照片。"
-          }
-        }
-      }
-    },
-    "只有洗標：可以分析，但只是一次性判斷，不會被儲存。要存進衣櫃請再補衣物照片。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Label only: you can analyze it, but it's a one-time check and won't be saved. Add a garment photo to save it to your wardrobe."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "只有洗標：可以分析，但只是一次性判斷，不會被儲存。要存進衣櫃請再補衣物照片。"
-          }
-        }
-      }
-    },
-    "請至少拍或選一張照片。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Take or choose at least one photo."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請至少拍或選一張照片。"
-          }
-        }
-      }
-    },
-    "去背選項" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cutout options"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "去背選項"
-          }
-        }
-      }
-    },
-    "重新去背（更嚴格）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redo cutout (stricter)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重新去背（更嚴格）"
-          }
-        }
-      }
-    },
-    "使用原圖" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use original photo"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用原圖"
-          }
-        }
-      }
-    },
-    "使用去背圖" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use cutout"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用去背圖"
-          }
-        }
-      }
-    },
-    "恢復預設去背" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset cutout"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "恢復預設去背"
           }
         }
       }

@@ -3,6 +3,8 @@ import SwiftUI
 struct WardrobeRackView: View {
     let garments: [Garment]
     @Binding var selectedGarmentID: UUID?
+    var isSelecting = false
+    @Binding var checkedIDs: Set<UUID>
 
     /// 將衣物平均分配到最多三列；每列都可獨立向右滑動。
     private var rows: [[Garment]] {
@@ -28,7 +30,7 @@ struct WardrobeRackView: View {
             ZStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 28) {
                     ForEach(Array(rows.enumerated()), id: \.offset) { index, rowGarments in
-                        RackRow(garments: rowGarments, selectedGarmentID: $selectedGarmentID)
+                        RackRow(garments: rowGarments, selectedGarmentID: $selectedGarmentID, isSelecting: isSelecting, checkedIDs: $checkedIDs)
                             .background(alignment: .top) {
                                 if index == 0 {
                                     GeometryReader { proxy in
@@ -54,7 +56,7 @@ struct WardrobeRackView: View {
             .onPreferenceChange(FirstRowHeightPreferenceKey.self) { firstRowHeight = $0 }
 
             if selectedGarment == nil {
-                Text("點選衣物即可放大檢視")
+                Text(isSelecting ? "點選衣物即可勾選" : "點選衣物即可放大檢視")
                     .font(AppFonts.caption)
                     .foregroundStyle(AppColors.taupeText)
                     .frame(maxWidth: .infinity)
@@ -75,6 +77,8 @@ private struct FirstRowHeightPreferenceKey: PreferenceKey {
 private struct RackRow: View {
     let garments: [Garment]
     @Binding var selectedGarmentID: UUID?
+    let isSelecting: Bool
+    @Binding var checkedIDs: Set<UUID>
 
     private var hasSelectionInRow: Bool {
         guard let selectedGarmentID else { return false }
@@ -92,8 +96,14 @@ private struct RackRow: View {
                         GarmentItem(
                                 garment: garment,
                                 isSelected: isSelected,
-                                isDimmed: hasSelection && !isSelected
+                                isDimmed: hasSelection && !isSelected,
+                                isSelecting: isSelecting,
+                                isChecked: checkedIDs.contains(garment.id)
                             ) {
+                                if isSelecting {
+                                    if !checkedIDs.insert(garment.id).inserted { checkedIDs.remove(garment.id) }
+                                    return
+                                }
                                 withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) {
                                     selectedGarmentID = isSelected ? nil : garment.id
                                 }
@@ -120,6 +130,8 @@ private struct GarmentItem: View {
     let garment: Garment
     let isSelected: Bool
     let isDimmed: Bool
+    var isSelecting = false
+    var isChecked = false
     let onTap: () -> Void
 
     private var itemWidth: CGFloat { isSelected ? 224 : 132 }
@@ -156,8 +168,18 @@ private struct GarmentItem: View {
             .opacity(isDimmed ? 0.52 : 1)
             .scaleEffect(isDimmed ? 0.92 : 1, anchor: .top)
             .contentShape(Rectangle())
+            .overlay(alignment: .topTrailing) {
+                if isSelecting {
+                    Image(systemName: isChecked ? "checkmark.circle.fill" : "circle")
+                        .font(.title2)
+                        .foregroundStyle(isChecked ? AppColors.charcoal : AppColors.taupeText)
+                        .background(Circle().fill(AppColors.white))
+                        .padding(4)
+                }
+            }
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isChecked ? .isSelected : [])
         .accessibilityLabel("\(garment.name)，\(garment.category)")
         .accessibilityHint(LocalizedStringKey(isSelected ? "已放大，點選可縮小" : "點選可放大檢視"))
     }
