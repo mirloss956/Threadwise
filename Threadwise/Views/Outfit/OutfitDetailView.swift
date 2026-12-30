@@ -114,6 +114,12 @@ struct OutfitDetailView: View {
                     }
                 }
             }
+            if let analyzed = entry.analyzedWardrobeFingerprint,
+               analyzed != OutfitViewModel.wardrobeFingerprint(garments) {
+                Text("衣櫃有新增或修改衣物，可以重新比對，結果會涵蓋最新的衣櫃。")
+                    .font(AppFonts.caption)
+                    .foregroundStyle(AppColors.taupeText)
+            }
             Button("重新比對衣櫃") {
                 Task { await model.analyze(entry, in: context) }
             }

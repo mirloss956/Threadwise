@@ -4338,6 +4338,23 @@
         }
       }
     },
+    "衣櫃有新增或修改衣物，可以重新比對，結果會涵蓋最新的衣櫃。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wardrobe has changed. Match again to include the latest items."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃有新增或修改衣物，可以重新比對，結果會涵蓋最新的衣櫃。"
+          }
+        }
+      }
+    },
     "重新比對衣櫃" : {
       "extractionState" : "manual",
       "localizations" : {
