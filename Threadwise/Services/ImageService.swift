@@ -80,8 +80,8 @@ enum ImageService {
 
     private static func cacheKey(for data: Data, strength: Int) -> String {
         let digest = SHA256.hash(data: data)
-        // v5：修正去背回歸（v4 會把貼邊衣物誤判成背景），舊版快取全部作廢
-        return "v5_s\(max(0, min(2, strength)))_" + digest.map { String(format: "%02x", $0) }.joined()
+        // v6：新增殘留背景區塊清理（v5 之前的快取全部作廢）
+        return "v6_s\(max(0, min(2, strength)))_" + digest.map { String(format: "%02x", $0) }.joined()
     }
 }
 
@@ -238,6 +238,10 @@ private actor GarmentCutoutCache {
         // Simulator 或不支援 Vision 主體遮罩時，改用邊緣色彩模型推估背景
         if mask == nil {
             mask = CutoutRefiner.backgroundModelMask(from: workingCG, strength: strength)
+        }
+        // 第二階段：殘留的木地板、毛皮等「與邊緣背景同色、貼著畫面邊緣」的區塊（Vision 與備援皆適用）
+        if let current = mask {
+            mask = CutoutRefiner.removeSecondaryBackground(mask: current, source: workingCG, strength: strength)
         }
         guard let initialMask = mask,
               let refined = CutoutRefiner.refine(
@@ -929,6 +933,131 @@ enum CutoutRefiner {
             (center: centers[ci], radius: cnt[ci] > 0 ? (sq[ci] / Float(cnt[ci])).squareRoot() : Float(0), count: cnt[ci])
         }
         return (clusters, assign)
+    }
+
+    // MARK: 第二階段：殘留背景區塊清理
+
+    /// 遮罩內若仍有一大塊顏色與「邊緣背景色」相同、且貼著畫面邊緣的區域（例如鞋子底下的木地板、
+    /// 包包旁的毛皮地毯），而遮罩裡另有明顯不同色的主體，就把那塊區域去掉。
+    /// 保守條件：主體色（與邊緣背景色不同）至少占 15%；被移除的面積不得超過遮罩的 60%；
+    /// 若整件衣物都與邊緣色相近（例如衣物貼邊或與背景同色），不做任何事。
+    static func removeSecondaryBackground(mask: [UInt8], source: CGImage, strength: Int) -> [UInt8] {
+        let w = source.width, h = source.height
+        guard mask.count == w * h, w > 32, h > 32 else { return mask }
+        let fgTotal = foregroundCount(mask)
+        guard fgTotal > 0 else { return mask }
+
+        var px = [UInt8](repeating: 0, count: w * h * 4)
+        guard let ctx = CGContext(
+            data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return mask }
+        ctx.draw(source, in: CGRect(x: 0, y: 0, width: w, height: h))
+        @inline(__always) func rgb(_ i: Int) -> SIMD3<Float> {
+            SIMD3(Float(px[i * 4]), Float(px[i * 4 + 1]), Float(px[i * 4 + 2]))
+        }
+
+        // 邊緣背景色模型（任何占邊緣 3% 以上的顏色群；紋理背景會被分成多個相近的群）
+        let band = max(3, min(w, h) / 40)
+        var borderSamples: [SIMD3<Float>] = []
+        for y in 0..<h {
+            for x in 0..<w where x < band || x >= w - band || y < band || y >= h - band {
+                if (x + y) % 2 == 0 { borderSamples.append(rgb(y * w + x)) }
+            }
+        }
+        guard borderSamples.count > 50 else { return mask }
+        let boost = Float(1 + 0.15 * Double(max(0, min(2, strength))))
+        let borderModels = kMeans(borderSamples, k: 4, iterations: 8).0
+            .filter { Double($0.count) / Double(borderSamples.count) >= 0.03 }
+            .map { (center: $0.center, tol: min(45, max(24, 1.8 * $0.radius)) * boost) }
+        guard !borderModels.isEmpty else { return mask }
+
+        // 遮罩內像素分群，判斷哪些群與邊緣背景同色
+        var fgSamples: [SIMD3<Float>] = []
+        var counter = 0
+        for i in 0..<(w * h) where mask[i] > 127 {
+            counter += 1
+            if counter % 3 == 0 { fgSamples.append(rgb(i)) }
+        }
+        guard fgSamples.count > 100 else { return mask }
+        let fgClusters = kMeans(fgSamples, k: 4, iterations: 8).0
+        let matchesBorder: [Bool] = fgClusters.map { c in
+            borderModels.contains { m in
+                let d = c.center - m.center
+                return (d * d).sum().squareRoot() <= m.tol
+            }
+        }
+        let distinctShare = zip(fgClusters, matchesBorder)
+            .filter { !$0.1 }
+            .reduce(0) { $0 + $1.0.count }
+        guard Double(distinctShare) / Double(fgSamples.count) >= 0.15, matchesBorder.contains(true) else {
+            return mask
+        }
+
+        var candidate = [UInt8](repeating: 0, count: w * h)
+        for i in 0..<(w * h) where mask[i] > 127 {
+            let v = rgb(i)
+            var best = 0
+            var bestD = Float.greatestFiniteMagnitude
+            for (ci, c) in fgClusters.enumerated() {
+                let d = v - c.center
+                let dd = (d * d).sum()
+                if dd < bestD { bestD = dd; best = ci }
+            }
+            if matchesBorder[best] { candidate[i] = 255 }
+        }
+        let r = max(1, min(w, h) / 300)
+        let smoothed = dilate(erode(candidate, w, h, r), w, h, r)
+
+        let (labels, sizes) = labelComponents(smoothed, w, h)
+        let minContact = max(6, min(w, h) / 50)
+        var contact = [Int](repeating: 0, count: sizes.count)
+        for i in 0..<(w * h) where labels[i] >= 0 {
+            let x = i % w, y = i / w
+            if x == 0 || y == 0 || x == w - 1 || y == h - 1 { contact[Int(labels[i])] += 1 }
+        }
+        var flagged = [UInt8](repeating: 0, count: w * h)
+        for i in 0..<(w * h) where labels[i] >= 0 {
+            let id = Int(labels[i])
+            if sizes[id] * 100 >= fgTotal * 3 / 2 && contact[id] >= minContact { flagged[i] = 255 }
+        }
+        guard flagged.contains(where: { $0 > 0 }) else { return mask }
+
+        // 往外擴一點，吃掉被開運算縮掉的邊緣同色像素；只清除同色（candidate）像素
+        let grown = dilate(flagged, w, h, r + 2)
+        var out = mask
+        var removed = 0
+        for i in 0..<(w * h) where grown[i] > 0 && candidate[i] > 0 && out[i] > 127 {
+            out[i] = 0
+            removed += 1
+        }
+        // 安全網：移除超過 60% 的遮罩面積就不採用
+        return removed * 100 <= fgTotal * 60 ? out : mask
+    }
+
+    static func labelComponents(_ m: [UInt8], _ w: Int, _ h: Int) -> ([Int32], [Int]) {
+        let n = w * h
+        var label = [Int32](repeating: -1, count: n)
+        var sizes: [Int] = []
+        var queue = [Int]()
+        for s in 0..<n where m[s] > 0 && label[s] == -1 {
+            let id = Int32(sizes.count)
+            label[s] = id
+            queue.removeAll(keepingCapacity: true)
+            queue.append(s)
+            var head = 0
+            while head < queue.count {
+                let c = queue[head]; head += 1
+                let x = c % w, y = c / w
+                if x > 0, m[c - 1] > 0, label[c - 1] == -1 { label[c - 1] = id; queue.append(c - 1) }
+                if x + 1 < w, m[c + 1] > 0, label[c + 1] == -1 { label[c + 1] = id; queue.append(c + 1) }
+                if y > 0, m[c - w] > 0, label[c - w] == -1 { label[c - w] = id; queue.append(c - w) }
+                if y + 1 < h, m[c + w] > 0, label[c + w] == -1 { label[c + w] = id; queue.append(c + w) }
+            }
+            sizes.append(queue.count)
+        }
+        return (label, sizes)
     }
 
     // MARK: 形態學與連通區域

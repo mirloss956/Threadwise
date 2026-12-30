@@ -127,6 +127,35 @@ def bg_mask(img,strength=0):
     m=(~bg).astype(np.uint8)
     return m if plausible_garment(m) else None
 
+
+def secondary(mask,img,strength=0):
+    h,w=mask.shape; fgt=int(mask.sum())
+    if fgt==0: return mask
+    band=max(3,min(w,h)//40); B=[]
+    for y in range(h):
+        for x in range(w):
+            if (x<band or x>=w-band or y<band or y>=h-band) and (x+y)%2==0: B.append(img[y,x])
+    B=np.array(B,float); cs,rad,a=kmeans(B,4)
+    boost=1+0.15*strength
+    models=[(cs[i],min(45,max(24,1.8*rad[i]))*boost) for i in range(4) if (a==i).mean()>=0.03]
+    if not models: return mask
+    fs=img[mask>0].astype(float)[2::3]
+    if len(fs)<100: return mask
+    fc,_,fa=kmeans(fs,4)
+    match=[any(np.linalg.norm(fc[i]-c)<=t for c,t in models) for i in range(4)]
+    distinct=sum((fa==i).sum() for i in range(4) if not match[i])
+    if distinct/len(fs)<0.15 or not any(match): return mask
+    imf=img.astype(float); lab=np.argmin(((imf[:,:,None,:]-fc[None,None])**2).sum(3),2)
+    cand=((mask>0)&np.array(match)[lab]).astype(np.uint8)
+    r=max(1,min(w,h)//300); sm=dilate(erode(cand,r),r)
+    L,sizes=components(sm); minc=max(6,min(w,h)//50); flagged=np.zeros_like(mask)
+    for i,sz in enumerate(sizes):
+        reg=L==i; border=int(reg[0].sum()+reg[-1].sum()+reg[:,0].sum()+reg[:,-1].sum())
+        if sz*100>=fgt*3/2 and border>=minc: flagged[reg]=1
+    if not flagged.any(): return mask
+    grown=dilate(flagged,r+2); out=mask.copy(); out[(grown>0)&(cand>0)]=0
+    return out if (mask.sum()-out.sum())*100<=fgt*60 else mask
+
 rng=np.random.default_rng(1)
 H,W=240,180
 def bgimg(base=(215,205,185),noise=10):
@@ -166,5 +195,34 @@ check("G radii scale with short side", b['open']>a['open'] and a['open']<=2 and 
 img=bgimg((225,218,205),6); truth=np.zeros((H,W),np.uint8); truth[80:170,30:150]=1; img[truth>0]=(245,245,243)+rng.normal(0,3,(int(truth.sum()),3)).astype(int)
 img=np.clip(img,0,255).astype(np.uint8)
 m=bg_mask(img); check("H low-contrast: None or intact (never shredded)", m is None or iou(m,truth)>0.8, "None->show original" if m is None else f"iou={iou(m,truth):.2f}")
+
+# J: white shoes on textured wood patch (touching left/bottom borders) over cream cloth; wood is NOT on 3 sides
+def noise(n,sd): return rng.normal(0,sd,(n,3))
+img=bgimg((212,202,186),6); wood=np.zeros((H,W),np.uint8); wood[120:200,0:120]=1
+img[wood>0]=np.clip(np.array((185,140,95))+noise(int(wood.sum()),14),0,255)
+shoe=np.zeros((H,W),np.uint8); shoe[70:160,30:150]=1
+img[shoe>0]=np.clip(np.array((250,250,248))+noise(int(shoe.sum()),3),0,255); img=img.astype(np.uint8)
+m1=bg_mask(img)
+stage1=m1 if m1 is not None else ((wood|shoe).astype(np.uint8))   # stage 1 keeps wood (<3 sides) -> simulate
+m2=secondary(stage1,img)
+print("   J stage1:", "None" if m1 is None else f"iou_shoe={iou(m1,shoe):.2f} wood_kept={((m1>0)&(wood>0)&(shoe==0)).sum()/max(1,(wood&(1-shoe)).sum()):.2f}")
+wood_left=((m2>0)&(wood>0)&(shoe==0)).sum()/max(1,((wood>0)&(shoe==0)).sum())
+check("J wood floor under shoes removed (<15% left) and shoes kept (>=90%)", wood_left<0.15 and ((m2>0)&(shoe>0)).sum()>=0.9*shoe.sum(), f"wood_left={wood_left:.2f} shoe_kept={((m2>0)&(shoe>0)).sum()/shoe.sum():.2f}")
+# K: dark bag with light fur rug patch touching top/right borders
+img=bgimg((200,190,170),6); fur=np.zeros((H,W),np.uint8); fur[0:120,60:W]=1
+img[fur>0]=np.clip(np.array((238,232,222))+noise(int(fur.sum()),16),0,255)
+bag=np.zeros((H,W),np.uint8); bag[70:190,50:130]=1
+img[bag>0]=np.clip(np.array((70,40,35))+noise(int(bag.sum()),6),0,255); img=img.astype(np.uint8)
+stage1=(bag|fur).astype(np.uint8)
+m2=secondary(stage1,img)
+fur_left=((m2>0)&(fur>0)&(bag==0)).sum()/((fur>0)&(bag==0)).sum()
+check("K fur rug removed (<15% left) and bag kept (>=90%)", fur_left<0.15 and ((m2>0)&(bag>0)).sum()>=0.9*bag.sum(), f"fur_left={fur_left:.2f} bag_kept={((m2>0)&(bag>0)).sum()/bag.sum():.2f}")
+# L: regression - whole garment same color as border-touching content, nothing distinct -> untouched
+img=bgimg(); g=np.zeros((H,W),np.uint8); g[60:H,0:W]=1; img[g>0]=np.clip(np.array((110,30,40))+noise(int(g.sum()),6),0,255); img=img.astype(np.uint8)
+m2=secondary(g,img); check("L garment touching border, single color: untouched", (m2==g).all())
+# M: two-tone garment fully inside frame (navy body + cream collar) keeps both
+img=bgimg((225,218,205),6); g=np.zeros((H,W),np.uint8); g[60:200,50:130]=1; col=np.zeros((H,W),np.uint8); col[60:90,50:130]=1
+img[g>0]=np.clip(np.array((30,40,90))+noise(int(g.sum()),5),0,255); img[col>0]=np.clip(np.array((225,218,205))+noise(int(col.sum()),6),0,255); img=img.astype(np.uint8)
+m2=secondary(g,img); check("M two-tone garment inside frame (collar not touching border) kept", m2.sum()>=0.97*g.sum(), f"kept={m2.sum()/g.sum():.2f}")
 # I: gradient-less uniform bg, centered garment, refine stays close
 print("FAILED:",fails if fails else "none"); sys.exit(1 if fails else 0)
