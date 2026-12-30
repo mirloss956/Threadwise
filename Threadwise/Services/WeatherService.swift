@@ -115,16 +115,41 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
         }
     }
 
-    /// 反向地理編碼成「城市 區」；失敗時回傳 nil
+    /// 反向地理編碼成地點名稱；失敗時回傳 nil
+    /// 台灣：「縣市 區／鄉鎮市」（例：台北市 信義區、新竹縣 竹北市），不顯示里、村等過細層級
+    /// 海外：「城市, 州」（美國、澳洲、加拿大等）或「城市, 國家」
     private static func placeName(for coordinate: CLLocationCoordinate2D) async -> String? {
         let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
         guard let mark = try? await CLGeocoder().reverseGeocodeLocation(location).first else { return nil }
-        let city = mark.locality ?? mark.administrativeArea
-        var parts: [String] = []
-        if let city { parts.append(city) }
-        if let district = mark.subLocality, district != city { parts.append(district) }
-        if parts.isEmpty, let name = mark.name { parts.append(name) }
-        return parts.isEmpty ? nil : parts.joined(separator: " ")
+        return formatPlace(mark)
+    }
+
+    /// 由 placemark 組出顯示名稱（依欄位內容判斷層級，不依賴各欄位在台灣的固定對應）
+    static func formatPlace(_ mark: CLPlacemark) -> String? {
+        if mark.isoCountryCode == "TW" {
+            let candidates = [mark.administrativeArea, mark.subAdministrativeArea, mark.locality, mark.subLocality]
+                .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { !$0.isEmpty }
+            // 縣市：以「市／縣」結尾；區：以「區／鄉／鎮」結尾，或縣轄市（出現在縣市之後的「市」）
+            let county = candidates.first { $0.hasSuffix("市") || $0.hasSuffix("縣") }
+            let district = candidates.first {
+                $0 != county && ($0.hasSuffix("區") || $0.hasSuffix("鄉") || $0.hasSuffix("鎮") || $0.hasSuffix("市"))
+            }
+            let parts = [county, district].compactMap { $0 }
+            if !parts.isEmpty { return parts.joined(separator: " ") }
+        } else {
+            let city = mark.locality ?? mark.subAdministrativeArea ?? mark.administrativeArea
+            var region: String?
+            if let area = mark.administrativeArea, area != city,
+               ["US", "CA", "AU", "CN", "JP", "GB"].contains(mark.isoCountryCode ?? "") {
+                region = area
+            } else if let country = mark.country, country != city {
+                region = country
+            }
+            let parts = [city, region].compactMap { $0 }
+            if !parts.isEmpty { return parts.joined(separator: ", ") }
+        }
+        return mark.name
     }
 
     private struct Response: Decodable {

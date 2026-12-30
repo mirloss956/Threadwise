@@ -55,7 +55,7 @@ struct AddOutfitView: View {
                     }
                     TextField("氣溫地點（選填）", text: $location)
                     if locationIsDefault && location == autoLocation {
-                        Text("無法取得目前位置，暫以台北（預設）的氣溫為準。")
+                        Text("無法取得目前位置，暫以台北市（預設）的氣溫為準。")
                             .font(AppFonts.caption)
                             .foregroundStyle(AppColors.taupeText)
                     }
@@ -103,7 +103,7 @@ struct AddOutfitView: View {
             weatherCode = weather.code
         }
         if !locationEdited {
-            autoLocation = weather.isDefaultLocation ? String(localized: "台北") : (weather.locationName ?? "")
+            autoLocation = weather.isDefaultLocation ? String(localized: "台北市") : (weather.locationName ?? "")
             location = autoLocation
             locationIsDefault = weather.isDefaultLocation
         }

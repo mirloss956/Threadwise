@@ -61,7 +61,7 @@ final class OutfitRecommendationViewModel {
                 weatherCode = weather.code
             }
             if !locationEdited {
-                autoLocation = weather.isDefaultLocation ? String(localized: "台北") : (weather.locationName ?? "")
+                autoLocation = weather.isDefaultLocation ? String(localized: "台北市") : (weather.locationName ?? "")
                 location = autoLocation
                 locationIsDefault = weather.isDefaultLocation
             }
