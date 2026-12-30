@@ -4202,7 +4202,7 @@
         }
       }
     },
-    "台北" : {
+    "台北市" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -4214,12 +4214,12 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "台北"
+            "value" : "台北市"
           }
         }
       }
     },
-    "台北（預設）" : {
+    "台北市（預設）" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -4231,12 +4231,12 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "台北（預設）"
+            "value" : "台北市（預設）"
           }
         }
       }
     },
-    "無法取得目前位置，暫以台北（預設）的氣溫為準。" : {
+    "無法取得目前位置，暫以台北市（預設）的氣溫為準。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -4248,7 +4248,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無法取得目前位置，暫以台北（預設）的氣溫為準。"
+            "value" : "無法取得目前位置，暫以台北市（預設）的氣溫為準。"
           }
         }
       }
