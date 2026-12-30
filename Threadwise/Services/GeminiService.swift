@@ -3,36 +3,6 @@ import Foundation
 
 protocol FabricAIService {
     /// 依衣物照片、洗標照片（至少一張）判斷衣物類型、有無洗標與可能材質
-    // MARK: 衣物基本資料（Scan 與批次匯入共用）
-
-    /// 名稱、類別、顏色、季節的 schema，Scan 分析與批次匯入共用，避免兩套判斷不一致
-    static var basicInfoProperties: [String: Schema] { [
-        "name": .string(description: "簡短衣物名稱，語言跟回覆語言一致，例如「酒紅色長袖襯衫」；只有洗標、看不出款式時寫「洗標照片」之類的描述"),
-        "category": .enumeration(values: Constants.categories, description: "衣物類型，只有洗標照片、看不出款式時填「其他」"),
-        "color": .string(description: "主要顏色，語言跟回覆語言一致；看不出來就留空字串"),
-        "season": .enumeration(values: Constants.seasons),
-    ] }
-
-    static let basicInfoPrompt = """
-    name 請用「顏色＋款式＋衣物類型」的簡短描述。
-    season 請依衣物厚薄與款式推測，四季皆可穿或無法判斷時選「其他」。
-    """
-
-    /// 模型輸出視為不可信輸入：限制長度並驗證列舉值。
-    /// 無法辨識的名稱在 Scan 流程會留空（由使用者填寫），批次匯入則保留原字串以維持既有行為
-    static func cleanBasicInfo(
-        name: String, category: String, color: String, season: String, keepPlaceholderName: Bool = false
-    ) -> (name: String, category: String, color: String, season: String) {
-        var cleanName = Self.clip(name, 40)
-        if !keepPlaceholderName, ["無法辨識", "洗標照片", "Unknown", "Unrecognized"].contains(cleanName) { cleanName = "" }
-        return (
-            cleanName,
-            Constants.categories.contains(category) ? category : Constants.categories[0],
-            Self.clip(color, 20),
-            Constants.seasons.contains(season) ? season : Constants.seasons[0]
-        )
-    }
-
     func analyzeFabric(garmentImage: Data?, labelImage: Data?) async throws -> FabricAnalysisResult
 
     func generateCareGuide(
@@ -63,6 +33,37 @@ protocol FabricAIService {
 
     /// 依旅行天數與每日天氣，從衣櫃挑出要打包的衣物；只能從 wardrobe 中挑選
     func recommendPacking(trip: PackingTripContext, wardrobe: [RecommendationCandidate]) async throws -> PackingRecommendation
+}
+
+// MARK: 衣物基本資料（Scan 與批次匯入共用）
+extension FabricAIService {
+    /// 名稱、類別、顏色、季節的 schema，Scan 分析與批次匯入共用，避免兩套判斷不一致
+    static var basicInfoProperties: [String: Schema] { [
+        "name": .string(description: "簡短衣物名稱，語言跟回覆語言一致，例如「酒紅色長袖襯衫」；只有洗標、看不出款式時寫「洗標照片」之類的描述"),
+        "category": .enumeration(values: Constants.categories, description: "衣物類型，只有洗標照片、看不出款式時填「其他」"),
+        "color": .string(description: "主要顏色，語言跟回覆語言一致；看不出來就留空字串"),
+        "season": .enumeration(values: Constants.seasons),
+    ] }
+
+    static var basicInfoPrompt: String { """
+    name 請用「顏色＋款式＋衣物類型」的簡短描述。
+    season 請依衣物厚薄與款式推測，四季皆可穿或無法判斷時選「其他」。
+    """ }
+
+    /// 模型輸出視為不可信輸入：限制長度並驗證列舉值。
+    /// 無法辨識的名稱在 Scan 流程會留空（由使用者填寫），批次匯入則保留原字串以維持既有行為
+    static func cleanBasicInfo(
+        name: String, category: String, color: String, season: String, keepPlaceholderName: Bool = false
+    ) -> (name: String, category: String, color: String, season: String) {
+        var cleanName = clip(name, 40)
+        if !keepPlaceholderName, ["無法辨識", "洗標照片", "Unknown", "Unrecognized"].contains(cleanName) { cleanName = "" }
+        return (
+            cleanName,
+            Constants.categories.contains(category) ? category : Constants.categories[0],
+            clip(color, 20),
+            Constants.seasons.contains(season) ? season : Constants.seasons[0]
+        )
+    }
 }
 
 enum AIError: LocalizedError {
@@ -710,11 +711,8 @@ struct GeminiService: FabricAIService {
         return nsError.code == NSURLErrorTimedOut ? .timeout : .network
     }
 
-    private static func clip(_ text: String, _ limit: Int = Constants.maxAITextLength) -> String {
-        String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(limit))
-    }
+}
 
-    private func clip(_ text: String, _ limit: Int = Constants.maxAITextLength) -> String {
-        Self.clip(text, limit)
-    }
+private func clip(_ text: String, _ limit: Int = Constants.maxAITextLength) -> String {
+    String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(limit))
 }
