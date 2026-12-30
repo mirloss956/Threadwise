@@ -29,12 +29,15 @@ enum PhotoAutoFit {
         var originalPersonRect: CGRect?
     }
 
+    /// 演算法版本；變更後舊紀錄會重新處理
+    static let version = 2
+
     /// 顯示用比例（寬 / 高），與詳細頁一致
     static let targetAspect: CGFloat = 9.0 / 16.0
     /// 人物高度占比低於此值就放大
     static let minPersonHeightRatio: CGFloat = 0.6
     /// 人物框距離上下邊緣小於此比例，視為貼邊（被切頭或切腳）
-    static let edgeTolerance: CGFloat = 0.015
+    static let edgeTolerance: CGFloat = 0.05
     /// 裁切時人物周圍保留的邊距（相對人物框尺寸）
     static let margin: CGFloat = 0.1
 
@@ -56,7 +59,7 @@ enum PhotoAutoFit {
 
         let touchesTopOrBottom = box.minY < edgeTolerance || box.maxY > 1 - edgeTolerance
         if touchesTopOrBottom {
-            return render(.incomplete, pad: cgImage, person: original)
+            return render(.incomplete, pad: cgImage, person: original, inset: 0.9)
         }
 
         guard let window = cropWindow(for: person, imageSize: CGSize(width: width, height: height)) else {
@@ -142,7 +145,7 @@ enum PhotoAutoFit {
     // MARK: - 輸出
 
     /// 完整顯示：把整張照片以 aspect fit 放進 9:16 畫布，背景用同一張照片放大模糊填充
-    private static func render(_ status: Status, pad cgImage: CGImage, person: CGRect) -> Result {
+    private static func render(_ status: Status, pad cgImage: CGImage, person: CGRect, inset: CGFloat = 1) -> Result {
         let canvasHeight = Constants.maxImageDimension
         let canvas = CGSize(width: (canvasHeight * targetAspect).rounded(), height: canvasHeight)
         let image = UIImage(cgImage: cgImage)
@@ -160,10 +163,10 @@ enum PhotoAutoFit {
             UIColor.white.withAlphaComponent(0.25).setFill()
             context.fill(CGRect(origin: .zero, size: canvas))
             // 前景：完整照片
-            image.draw(in: Self.rect(of: image.size, fitting: canvas))
+            image.draw(in: Self.rect(of: image.size, fitting: canvas, inset: inset))
         }
         // 人物框換算到畫布內（前景照片所在的位置）
-        let fit = rect(of: image.size, fitting: canvas)
+        let fit = rect(of: image.size, fitting: canvas, inset: inset)
         let inCanvas = CGRect(
             x: (fit.minX + person.minX * fit.width) / canvas.width,
             y: (fit.minY + person.minY * fit.height) / canvas.height,
@@ -173,8 +176,8 @@ enum PhotoAutoFit {
         return Result(status: status, data: jpeg(from: rendered), personRect: inCanvas, originalPersonRect: person)
     }
 
-    private static func rect(of size: CGSize, fitting canvas: CGSize) -> CGRect {
-        let scale = min(canvas.width / size.width, canvas.height / size.height)
+    private static func rect(of size: CGSize, fitting canvas: CGSize, inset: CGFloat = 1) -> CGRect {
+        let scale = min(canvas.width / size.width, canvas.height / size.height) * inset
         let w = size.width * scale, h = size.height * scale
         return CGRect(x: (canvas.width - w) / 2, y: (canvas.height - h) / 2, width: w, height: h)
     }

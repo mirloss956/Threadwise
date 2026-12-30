@@ -61,7 +61,9 @@ final class OutfitViewModel {
         guard let photo = entry.photoData, entry.autoFitDisabled != true,
               !Self.fitting.contains(entry.id) else { return }
         let fingerprint = entry.currentPhotoFingerprint
-        guard entry.photoFitSourceFingerprint != fingerprint || entry.photoFitStatus == nil else { return }
+        // 演算法改版（PhotoAutoFit.version）後，舊紀錄的鍵不同，會自動重新偵測
+        let fitKey = fingerprint.map { "\($0)|v\(PhotoAutoFit.version)" }
+        guard entry.photoFitSourceFingerprint != fitKey || entry.photoFitStatus == nil else { return }
         let entryID = entry.id
         Self.fitting.insert(entryID)
         // 不用 .task：離開頁面時不要取消，結果仍會寫入
@@ -78,7 +80,7 @@ final class OutfitViewModel {
             entry.photoFitStatus = result.status.rawValue
             entry.photoPersonRect = result.originalPersonRect.map { [$0.minX, $0.minY, $0.width, $0.height] }
             entry.adjustedPersonRect = result.personRect.map { [$0.minX, $0.minY, $0.width, $0.height] }
-            entry.photoFitSourceFingerprint = fingerprint
+            entry.photoFitSourceFingerprint = fitKey
             try? context.save()
         }
     }
