@@ -128,7 +128,12 @@ private struct GarmentItem: View {
     var body: some View {
         Button(action: onTap) {
             VStack(spacing: 8) {
-                GarmentCutoutImage(data: garment.imageData, isEnlarged: isSelected)
+                GarmentCutoutImage(
+                    data: garment.imageData,
+                    isEnlarged: isSelected,
+                    strength: garment.resolvedCutoutStrength,
+                    useOriginal: garment.usesOriginalPhoto
+                )
                     .frame(width: itemWidth - 12, height: garmentHeight)
 
                 if !isSelected {
@@ -158,17 +163,26 @@ private struct GarmentItem: View {
     }
 }
 
-private struct GarmentCutoutImage: View {
+struct GarmentCutoutImage: View {
     let data: Data?
     let isEnlarged: Bool
+    var strength: Int = 0
+    var useOriginal: Bool = false
 
     @State private var cutoutImage: UIImage?
+    @State private var originalImage: UIImage?
     @State private var didAttemptCutout = false
+
+    private struct TaskKey: Equatable {
+        let data: Data?
+        let strength: Int
+        let useOriginal: Bool
+    }
 
     var body: some View {
         Group {
             if data != nil {
-                if let resolvedCutout {
+                if !useOriginal, let resolvedCutout {
                     Image(uiImage: resolvedCutout)
                         .resizable()
                         .scaledToFit()
@@ -179,6 +193,12 @@ private struct GarmentCutoutImage: View {
                             y: isEnlarged ? 10 : 5
                         )
                         .transition(.opacity)
+                } else if (useOriginal || didAttemptCutout), let originalImage {
+                    // 使用者選擇原圖，或去背失敗／結果可疑時降級顯示原圖
+                    Image(uiImage: originalImage)
+                        .resizable()
+                        .scaledToFit()
+                        .transition(.opacity)
                 } else {
                     cutoutPlaceholder
                 }
@@ -186,19 +206,28 @@ private struct GarmentCutoutImage: View {
                 cutoutPlaceholder
             }
         }
-        .task(id: data) {
+        .task(id: TaskKey(data: data, strength: strength, useOriginal: useOriginal)) {
             guard let data else {
                 cutoutImage = nil
+                originalImage = nil
                 didAttemptCutout = true
                 return
             }
-            if let cached = ImageService.cachedCutout(for: data) {
+            if originalImage == nil {
+                originalImage = UIImage(data: data)
+            }
+            if useOriginal {
+                didAttemptCutout = true
+                return
+            }
+            if let cached = ImageService.cachedCutout(for: data, strength: strength) {
                 cutoutImage = cached
                 didAttemptCutout = true
                 return
             }
             didAttemptCutout = false
-            let result = await ImageService.cutoutImage(for: data)
+            cutoutImage = nil
+            let result = await ImageService.cutoutImage(for: data, strength: strength)
             withAnimation(.easeInOut(duration: 0.22)) {
                 cutoutImage = result
                 didAttemptCutout = true
@@ -208,7 +237,7 @@ private struct GarmentCutoutImage: View {
 
     private var resolvedCutout: UIImage? {
         if let cutoutImage { return cutoutImage }
-        if let data { return ImageService.cachedCutout(for: data) }
+        if let data { return ImageService.cachedCutout(for: data, strength: strength) }
         return nil
     }
 

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B70000000000000000000002 /* U2Netp.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = B70000000000000000000001 /* U2Netp.mlpackage */; };
 		9B0000853CC7FB88D1E10000 /* CareLabelScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000F55D00ACDA09F10000 /* CareLabelScanner.swift */; };
 		9B00008960601FC99FCE0000 /* CareLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A00000C943A8280A5BF0000 /* CareLabel.swift */; };
 		4BB330D330D4D99D000F817D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4BB330B130D4D99D000F817D /* Assets.xcassets */; };
@@ -75,6 +76,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		B70000000000000000000001 /* U2Netp.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = U2Netp.mlpackage; sourceTree = "<group>"; };
 		9A0000F55D00ACDA09F10000 /* CareLabelScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareLabelScanner.swift; sourceTree = "<group>"; };
 		9A00000C943A8280A5BF0000 /* CareLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareLabel.swift; sourceTree = "<group>"; };
 		4BB330A130D4D99D000F817D /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
@@ -199,6 +201,7 @@
 			children = (
 				4BB3311330D9385D000F817D /* InfoPlist.xcstrings */,
 				4BB3311430D9385D000F817D /* Localizable.xcstrings */,
+				B70000000000000000000001 /* U2Netp.mlpackage */,
 				4BB330B130D4D99D000F817D /* Assets.xcassets */,
 			);
 			path = Resources;
@@ -443,6 +446,7 @@
 				4BB3310E30D8DA44000F8A03 /* RecommendOutfitView.swift in Sources */,
 				4BB330DD30D4D99D000F817D /* AppColors.swift in Sources */,
 				4BB330DE30D4D99D000F817D /* ImageService.swift in Sources */,
+				B70000000000000000000002 /* U2Netp.mlpackage in Sources */,
 				4BB330DE30D4D99D00AF1701 /* PhotoAutoFit.swift in Sources */,
 				4BB330FA30D50DDB000F817D /* WardrobeRackView.swift in Sources */,
 				4BB330DF30D4D99D000F817D /* GarmentCard.swift in Sources */,

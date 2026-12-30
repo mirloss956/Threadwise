@@ -1,5 +1,7 @@
 import CoreImage
 import CoreImage.CIFilterBuiltins
+import CoreML
+import CoreVideo
 import CryptoKit
 import ImageIO
 import PhotosUI
@@ -58,17 +60,18 @@ enum ImageService {
     private static let thumbnailCache = NSCache<NSString, NSData>()
 
     /// 讀取記憶體快取中的去背圖片，避免重複閃爍
-    static func cachedCutout(for data: Data) -> UIImage? {
-        cutoutMemoryCache.object(forKey: cacheKey(for: data) as NSString)
+    static func cachedCutout(for data: Data, strength: Int = 0) -> UIImage? {
+        cutoutMemoryCache.object(forKey: cacheKey(for: data, strength: strength) as NSString)
     }
 
-    /// 使用 Vision 移除衣物照片背景並裁切多餘透明邊界，失敗時回傳 nil 由呼叫端降級顯示原圖
-    static func cutoutImage(for data: Data) async -> UIImage? {
-        let key = cacheKey(for: data)
+    /// 使用 Vision 移除衣物照片背景並做遮罩後處理，失敗或結果可疑時回傳 nil，由呼叫端降級顯示原圖
+    /// strength：0 預設、1 嚴格、2 最嚴格，不同強度各自快取，原圖資料不會被改動
+    static func cutoutImage(for data: Data, strength: Int = 0) async -> UIImage? {
+        let key = cacheKey(for: data, strength: strength)
         if let cached = cutoutMemoryCache.object(forKey: key as NSString) {
             return cached
         }
-        let image = await GarmentCutoutCache.shared.cutout(for: data, key: key)
+        let image = await GarmentCutoutCache.shared.cutout(for: data, key: key, strength: strength)
         if let image {
             cutoutMemoryCache.setObject(image, forKey: key as NSString)
         }
@@ -77,9 +80,10 @@ enum ImageService {
 
     private static let cutoutMemoryCache = NSCache<NSString, UIImage>()
 
-    private static func cacheKey(for data: Data) -> String {
+    private static func cacheKey(for data: Data, strength: Int) -> String {
         let digest = SHA256.hash(data: data)
-        return "v3_" + digest.map { String(format: "%02x", $0) }.joined()
+        // v7：加入 Core ML 去背模型（舊版快取全部作廢）
+        return "v7_s\(max(0, min(2, strength)))_" + digest.map { String(format: "%02x", $0) }.joined()
     }
 }
 
@@ -95,7 +99,7 @@ private actor GarmentCutoutCache {
             .appendingPathComponent("GarmentCutouts", isDirectory: true)
     }
 
-    func cutout(for data: Data, key: String) async -> UIImage? {
+    func cutout(for data: Data, key: String, strength: Int) async -> UIImage? {
         if let diskImage = loadFromDisk(key: key) {
             return diskImage
         }
@@ -105,7 +109,7 @@ private actor GarmentCutoutCache {
         }
 
         let task = Task.detached(priority: .userInitiated) { [ciContext] () -> UIImage? in
-            Self.generateCutout(from: data, ciContext: ciContext)
+            Self.generateCutout(from: data, ciContext: ciContext, strength: strength)
         }
         inFlight[key] = task
         let result = await task.value
@@ -139,7 +143,9 @@ private actor GarmentCutoutCache {
         try? pngData.write(to: url, options: .atomic)
     }
 
-    private static func generateCutout(from data: Data, ciContext: CIContext) -> UIImage? {
+    /// 去背主流程：Vision 前景遮罩（失敗時改用背景色彩模型）→ 遮罩後處理 → 合成 → 裁切。
+    /// strength 越大代表越積極地削掉邊緣殘留（0 預設、1 嚴格、2 最嚴格）。
+    private static func generateCutout(from data: Data, ciContext: CIContext, strength: Int) -> UIImage? {
         guard let uiImage = UIImage(data: data),
               let rawCI = CIImage(image: uiImage) else {
             return nil
@@ -154,20 +160,27 @@ private actor GarmentCutoutCache {
             )
         )
 
-        // 控制去背處理的最大邊長為 900px，兼顧衣櫃顯示清晰度與效能
-        let maxWorkingDimension: CGFloat = 900
+        // 工作解析度上限（長邊），數值越大邊緣越細緻但越耗時
         let longest = max(normalizedCI.extent.width, normalizedCI.extent.height)
         guard longest > 0 else { return nil }
-        let scale = min(1, maxWorkingDimension / longest)
+        let scale = min(1, CutoutParameters.maxWorkingDimension / longest)
         let workingImage = scale < 1
             ? normalizedCI.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
             : normalizedCI
 
+        guard let workingCG = ciContext.createCGImage(workingImage, from: workingImage.extent) else {
+            return nil
+        }
+        let width = workingCG.width
+        let height = workingCG.height
+
+        var mask: [UInt8]?
+
         let foregroundRequest = VNGenerateForegroundInstanceMaskRequest()
         let faceRequest = VNDetectFaceRectanglesRequest()
         let poseRequest = VNDetectHumanBodyPoseRequest()
+        let handler = VNImageRequestHandler(cgImage: workingCG, options: [:])
 
-        let handler = VNImageRequestHandler(ciImage: workingImage, options: [:])
         if let _ = try? handler.perform([foregroundRequest]),
            let result = foregroundRequest.results?.first,
            !result.allInstances.isEmpty {
@@ -203,21 +216,57 @@ private actor GarmentCutoutCache {
                 blend.maskImage = alignedMask
                 if let outputImage = blend.outputImage,
                    let renderedCG = ciContext.createCGImage(outputImage, from: workingImage.extent) {
+                    // 人物穿搭照：先移除頭、手、鞋等非衣物區域
                     let cleaned = removeNonClothingParts(
                         from: renderedCG,
                         faces: faces,
                         pose: pose
                     ) ?? renderedCG
-                    return trimTransparentBounds(of: cleaned) ?? UIImage(cgImage: cleaned)
+                    // 若去除人物部位後面積驟降（超過一半），視為誤刪，改用未處理的遮罩
+                    let rawAlpha = CutoutRefiner.alphaChannel(of: renderedCG)
+                    let cleanedAlpha = cleaned.width == width && cleaned.height == height
+                        ? CutoutRefiner.alphaChannel(of: cleaned) : nil
+                    if let rawAlpha, let cleanedAlpha,
+                       CutoutRefiner.foregroundCount(cleanedAlpha) * 2
+                        >= CutoutRefiner.foregroundCount(rawAlpha) {
+                        mask = cleanedAlpha
+                    } else if let rawAlpha, rawAlpha.count == width * height {
+                        mask = rawAlpha
+                    }
                 }
             }
         }
 
-        // Simulator 或不支援 Vision 主體遮罩時，改用邊緣連通背景移除並只保留最大衣物連通區塊
-        guard let workingCG = ciContext.createCGImage(workingImage, from: workingImage.extent) else {
-            return nil
+        let parameters = CutoutParameters.forStrength(strength, shortSide: min(width, height))
+
+        /// 遮罩 → 保守後處理（含安全網）→ 合成 → 裁切；遮罩不可信時回傳 nil，換下一種方法
+        func finish(_ raw: [UInt8]) -> UIImage? {
+            guard let refined = CutoutRefiner.refine(
+                      mask: raw, width: width, height: height, parameters: parameters
+                  ),
+                  let composed = CutoutRefiner.compose(source: workingCG, alpha: refined) else {
+                return nil
+            }
+            return trimTransparentBounds(of: composed) ?? UIImage(cgImage: composed)
         }
-        return removeBorderBackgroundFallback(from: workingCG)
+
+        // 方法順序：1. Vision 前景遮罩（真機；模擬器上多半不可用，會靜默略過）
+        //          2. 內建 Core ML 顯著物件模型（U²-Netp，模擬器與真機皆可，離線）
+        //          3. 邊緣色彩規則（最後後援，容易殘留紋理背景）
+        //          皆失敗 → 回傳 nil，畫面顯示完整原圖
+        if let visionMask = mask {
+            let cleaned = CutoutRefiner.removeSecondaryBackground(mask: visionMask, source: workingCG, strength: strength)
+            if let image = finish(cleaned) { return image }
+        }
+        if let modelMask = CoreMLSaliency.mask(for: workingCG, width: width, height: height),
+           let image = finish(modelMask) {
+            return image
+        }
+        if let colorMask = CutoutRefiner.backgroundModelMask(from: workingCG, strength: strength) {
+            let cleaned = CutoutRefiner.removeSecondaryBackground(mask: colorMask, source: workingCG, strength: strength)
+            if let image = finish(cleaned) { return image }
+        }
+        return nil
     }
 
     /// 挑選最可能是主要衣物的實例，排除人臉獨立區塊與體積過小的旁物
@@ -496,169 +545,6 @@ private actor GarmentCutoutCache {
         }
     }
 
-    /// 由圖片四邊向外圍色彩連通填充透明遮罩，並僅保留最大連通衣物區塊以捨棄旁物
-    private static func removeBorderBackgroundFallback(from cgImage: CGImage) -> UIImage? {
-        let width = cgImage.width
-        let height = cgImage.height
-        let totalPixels = width * height
-        guard width > 16, height > 16 else { return nil }
-
-        var pixels = [UInt8](repeating: 0, count: totalPixels * 4)
-        let colorSpace = CGColorSpaceCreateDeviceRGB()
-        guard let context = CGContext(
-            data: &pixels,
-            width: width,
-            height: height,
-            bitsPerComponent: 8,
-            bytesPerRow: width * 4,
-            space: colorSpace,
-            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-        ) else {
-            return nil
-        }
-
-        context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
-
-        // 取四個角落小區塊的平均色作為參考背景色
-        func sampleAverage(xs: Range<Int>, ys: Range<Int>) -> (r: Int, g: Int, b: Int) {
-            var sr = 0, sg = 0, sb = 0, count = 0
-            for y in ys {
-                for x in xs {
-                    let i = (y * width + x) * 4
-                    sr += Int(pixels[i])
-                    sg += Int(pixels[i + 1])
-                    sb += Int(pixels[i + 2])
-                    count += 1
-                }
-            }
-            guard count > 0 else { return (255, 255, 255) }
-            return (sr / count, sg / count, sb / count)
-        }
-
-        let patch = max(4, min(12, min(width, height) / 20))
-        let corners = [
-            sampleAverage(xs: 0..<patch, ys: 0..<patch),
-            sampleAverage(xs: (width - patch)..<width, ys: 0..<patch),
-            sampleAverage(xs: 0..<patch, ys: (height - patch)..<height),
-            sampleAverage(xs: (width - patch)..<width, ys: (height - patch)..<height)
-        ]
-
-        func colorDistSq(_ a: (r: Int, g: Int, b: Int), _ b: (r: Int, g: Int, b: Int)) -> Int {
-            let dr = a.r - b.r
-            let dg = a.g - b.g
-            let db = a.b - b.b
-            return dr * dr + dg * dg + db * db
-        }
-
-        var bg = (
-            r: corners.map(\.r).reduce(0, +) / corners.count,
-            g: corners.map(\.g).reduce(0, +) / corners.count,
-            b: corners.map(\.b).reduce(0, +) / corners.count
-        )
-        let matchingCorners = corners.filter { colorDistSq($0, bg) <= 55 * 55 }
-        if matchingCorners.count >= 2 {
-            bg = (
-                r: matchingCorners.map(\.r).reduce(0, +) / matchingCorners.count,
-                g: matchingCorners.map(\.g).reduce(0, +) / matchingCorners.count,
-                b: matchingCorners.map(\.b).reduce(0, +) / matchingCorners.count
-            )
-        }
-
-        var isBackground = [Bool](repeating: false, count: totalPixels)
-        var queue = [Int]()
-        queue.reserveCapacity(totalPixels / 4)
-
-        let maxDistFromBgSq = 46 * 46
-        let maxNeighborStepSq = 24 * 24
-
-        @inline(__always)
-        func pixelRGB(_ idx: Int) -> (r: Int, g: Int, b: Int) {
-            let o = idx * 4
-            return (Int(pixels[o]), Int(pixels[o + 1]), Int(pixels[o + 2]))
-        }
-
-        func trySeed(_ idx: Int) {
-            guard !isBackground[idx] else { return }
-            let rgb = pixelRGB(idx)
-            if colorDistSq(rgb, bg) <= maxDistFromBgSq {
-                isBackground[idx] = true
-                queue.append(idx)
-            }
-        }
-
-        for x in 0..<width {
-            trySeed(x)
-            trySeed((height - 1) * width + x)
-        }
-        for y in 0..<height {
-            trySeed(y * width)
-            trySeed(y * width + (width - 1))
-        }
-
-        var head = 0
-        while head < queue.count {
-            let curr = queue[head]
-            head += 1
-            let currRGB = pixelRGB(curr)
-            let cx = curr % width
-            let cy = curr / width
-
-            let neighbors = [
-                cx > 0 ? curr - 1 : -1,
-                cx + 1 < width ? curr + 1 : -1,
-                cy > 0 ? curr - width : -1,
-                cy + 1 < height ? curr + width : -1
-            ]
-
-            for next in neighbors where next >= 0 && !isBackground[next] {
-                let nextRGB = pixelRGB(next)
-                if colorDistSq(nextRGB, bg) <= maxDistFromBgSq
-                    && colorDistSq(nextRGB, currRGB) <= maxNeighborStepSq {
-                    isBackground[next] = true
-                    queue.append(next)
-                }
-            }
-        }
-
-        let removedCount = queue.count
-        let remainingCount = totalPixels - removedCount
-        // 至少移除 4% 背景，且保留主體大於 3%，才視為有效去背
-        guard removedCount * 25 > totalPixels, remainingCount * 33 > totalPixels else {
-            return nil
-        }
-
-        // 邊緣羽化 1px，並將背景設為透明
-        for y in 0..<height {
-            for x in 0..<width {
-                let idx = y * width + x
-                let o = idx * 4
-                if isBackground[idx] {
-                    pixels[o] = 0
-                    pixels[o + 1] = 0
-                    pixels[o + 2] = 0
-                    pixels[o + 3] = 0
-                } else {
-                    let touchesBg = (x > 0 && isBackground[idx - 1])
-                        || (x + 1 < width && isBackground[idx + 1])
-                        || (y > 0 && isBackground[idx - width])
-                        || (y + 1 < height && isBackground[idx + width])
-                    if touchesBg {
-                        pixels[o] = UInt8(Int(pixels[o]) * 3 / 4)
-                        pixels[o + 1] = UInt8(Int(pixels[o + 1]) * 3 / 4)
-                        pixels[o + 2] = UInt8(Int(pixels[o + 2]) * 3 / 4)
-                        pixels[o + 3] = 190
-                    }
-                }
-            }
-        }
-
-        // 捨棄獨立於主衣物之外的非衣物小物
-        keepLargestForegroundComponent(in: &pixels, width: width, height: height)
-
-        guard let maskedCG = context.makeImage() else { return nil }
-        return trimTransparentBounds(of: maskedCG) ?? UIImage(cgImage: maskedCG)
-    }
-
     /// 裁掉去背後多餘的透明留白，讓衣物能貼齊衣架懸掛
     private static func trimTransparentBounds(of cgImage: CGImage) -> UIImage? {
         let width = cgImage.width
@@ -701,8 +587,8 @@ private actor GarmentCutoutCache {
             }
         }
 
-        // 若主體面積過小（小於原圖 0.5%），視為誤判並降級顯示原圖
-        guard minX <= maxX, minY <= maxY, opaqueCount * 200 > width * height else {
+        // 若主體面積過小（小於原圖 3%），視為誤判並降級顯示原圖
+        guard minX <= maxX, minY <= maxY, opaqueCount * 33 > width * height else {
             return nil
         }
 
@@ -741,6 +627,680 @@ private extension CGImagePropertyOrientation {
         case .right: self = .right
         case .rightMirrored: self = .rightMirrored
         @unknown default: self = .up
+        }
+    }
+}
+
+// MARK: - 去背參數與遮罩後處理
+
+/// 去背可調參數。想微調效果時只需改這裡的預設值。
+/// 所有半徑都以「圖片短邊的比例」表示，再換算成像素，避免高解析度圖半徑過大或過小。
+struct CutoutParameters {
+    /// 工作解析度（長邊像素）。越大邊緣越細，但越慢、越耗記憶體。
+    static let maxWorkingDimension: CGFloat = 1200
+
+    /// 形態學開運算半徑：先侵蝕再膨脹，移除與衣物相連的細碎殘渣
+    var openRadius: Int
+    /// 形態學閉運算半徑：先膨脹再侵蝕，補起衣物內部細縫
+    var closeRadius: Int
+    /// 最後再向內縮的像素數，用來吃掉邊緣殘留的背景色
+    var erodePixels: Int
+    /// 邊緣羽化半徑（像素）
+    var featherRadius: Int
+    /// 面積小於「最大連通區域 × 此比例」的區塊視為碎片丟棄（保守的小值，避免刪掉分離的衣物區塊）
+    var minComponentRatio: Double
+    /// 內部小洞（占主體面積比例低於此值）視為誤判並填滿；大洞（如包包提把、鏤空）保留
+    var maxHoleRatio: Double
+    /// 主體涵蓋率合理範圍，超出視為去背失敗（顯示原圖）
+    var minCoverage: Double
+    var maxCoverage: Double
+    /// 後處理後面積至少要保留原遮罩的這個比例，否則放棄後處理、退回原遮罩
+    var minAreaRetention: Double
+    /// 最大連通區域至少占主體的這個比例，否則視為遮罩破碎不可信
+    var minLargestShare: Double
+
+    /// 0 = 預設，1 = 嚴格，2 = 最嚴格（使用者按「重新去背」逐級提高）；shortSide 為圖片短邊像素
+    static func forStrength(_ strength: Int, shortSide: Int) -> CutoutParameters {
+        let s = Double(max(0, min(2, strength)))
+        func px(_ fraction: Double) -> Int { max(1, Int((Double(shortSide) * fraction).rounded())) }
+        return CutoutParameters(
+            openRadius: px(0.0015 * (1 + 0.5 * s)),
+            closeRadius: px(0.0015),
+            erodePixels: px(0.0008 * (1 + s)),
+            featherRadius: px(0.0008),
+            minComponentRatio: 0.05,
+            maxHoleRatio: 0.004,
+            minCoverage: 0.04,
+            maxCoverage: 0.93,
+            minAreaRetention: 0.7,
+            minLargestShare: 0.35
+        )
+    }
+}
+
+/// 對 8-bit 遮罩（0 / 255 為主）做形態學、連通區域、填洞與羽化。全部在背景執行緒、純陣列運算。
+enum CutoutRefiner {
+    static func alphaChannel(of cgImage: CGImage) -> [UInt8]? {
+        let w = cgImage.width, h = cgImage.height
+        guard w > 0, h > 0 else { return nil }
+        var pixels = [UInt8](repeating: 0, count: w * h * 4)
+        guard let ctx = CGContext(
+            data: &pixels, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return nil }
+        ctx.draw(cgImage, in: CGRect(x: 0, y: 0, width: w, height: h))
+        var alpha = [UInt8](repeating: 0, count: w * h)
+        for i in 0..<(w * h) { alpha[i] = pixels[i * 4 + 3] }
+        return alpha
+    }
+
+    /// 後處理主流程；回傳 nil 代表遮罩不可信，呼叫端應降級顯示原圖。
+    /// 安全網：後處理若讓面積掉太多或使遮罩破碎，就放棄後處理、退回處理前的遮罩。
+    static func refine(mask: [UInt8], width: Int, height: Int, parameters p: CutoutParameters) -> [UInt8]? {
+        let total = width * height
+        guard mask.count == total, total > 0 else { return nil }
+
+        let initial = mask.map { $0 > 127 ? UInt8(255) : UInt8(0) }
+        let initialFG = foregroundCount(initial)
+        guard initialFG > 0 else { return nil }
+        // 原遮罩本身就不可信（太小、幾乎整張圖、或非常破碎）→ 顯示原圖
+        guard isPlausible(initial, width, height, p) else { return nil }
+
+        var m = initial
+        if p.openRadius > 0 {
+            m = dilate(erode(m, width, height, p.openRadius), width, height, p.openRadius)
+        }
+        keepSignificantComponents(&m, width, height, ratio: p.minComponentRatio)
+        if p.closeRadius > 0 {
+            m = erode(dilate(m, width, height, p.closeRadius), width, height, p.closeRadius)
+        }
+        fillSmallHoles(&m, width, height, maxRatio: p.maxHoleRatio)
+        if p.erodePixels > 0 {
+            m = erode(m, width, height, p.erodePixels)
+        }
+        keepSignificantComponents(&m, width, height, ratio: p.minComponentRatio)
+
+        let finalFG = foregroundCount(m)
+        let lostTooMuch = Double(finalFG) < Double(initialFG) * p.minAreaRetention
+        if lostTooMuch || !isPlausible(m, width, height, p) {
+            m = initial
+        }
+
+        return p.featherRadius > 0 ? boxBlur(m, width, height, p.featherRadius) : m
+    }
+
+    static func foregroundCount(_ m: [UInt8]) -> Int {
+        m.reduce(0) { $0 + ($1 > 0 ? 1 : 0) }
+    }
+
+    /// 涵蓋率合理，且最大連通區域占主體夠大
+    static func isPlausible(_ m: [UInt8], _ w: Int, _ h: Int, _ p: CutoutParameters) -> Bool {
+        let fg = foregroundCount(m)
+        let coverage = Double(fg) / Double(max(1, w * h))
+        guard fg > 0, coverage >= p.minCoverage, coverage <= p.maxCoverage else { return false }
+        return largestComponentSize(m, w, h) * 100 >= Int(p.minLargestShare * 100) * fg
+    }
+
+    static func largestComponentSize(_ m: [UInt8], _ w: Int, _ h: Int) -> Int {
+        let n = w * h
+        var seen = [Bool](repeating: false, count: n)
+        var queue = [Int]()
+        var best = 0
+        for s in 0..<n where m[s] > 0 && !seen[s] {
+            seen[s] = true
+            queue.removeAll(keepingCapacity: true)
+            queue.append(s)
+            var head = 0
+            while head < queue.count {
+                let c = queue[head]; head += 1
+                let x = c % w, y = c / w
+                if x > 0, m[c - 1] > 0, !seen[c - 1] { seen[c - 1] = true; queue.append(c - 1) }
+                if x + 1 < w, m[c + 1] > 0, !seen[c + 1] { seen[c + 1] = true; queue.append(c + 1) }
+                if y > 0, m[c - w] > 0, !seen[c - w] { seen[c - w] = true; queue.append(c - w) }
+                if y + 1 < h, m[c + w] > 0, !seen[c + w] { seen[c + w] = true; queue.append(c + w) }
+            }
+            best = max(best, queue.count)
+        }
+        return best
+    }
+
+    /// 用原圖 RGB 搭配精修後的 alpha 合成（避免被擴張回來的像素變成黑邊）
+    static func compose(source: CGImage, alpha: [UInt8]) -> CGImage? {
+        let w = source.width, h = source.height
+        guard alpha.count == w * h else { return nil }
+        var pixels = [UInt8](repeating: 0, count: w * h * 4)
+        guard let ctx = CGContext(
+            data: &pixels, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return nil }
+        ctx.draw(source, in: CGRect(x: 0, y: 0, width: w, height: h))
+        for i in 0..<(w * h) {
+            let a = Int(alpha[i])
+            let o = i * 4
+            pixels[o] = UInt8(Int(pixels[o]) * a / 255)
+            pixels[o + 1] = UInt8(Int(pixels[o + 1]) * a / 255)
+            pixels[o + 2] = UInt8(Int(pixels[o + 2]) * a / 255)
+            pixels[o + 3] = UInt8(a)
+        }
+        return ctx.makeImage()
+    }
+
+    // MARK: 背景色彩模型（Vision 不可用時的備援）
+
+    /// 取圖片邊緣一圈像素做 k-means 得到數種「背景色」，再由邊緣向內填充相近色。
+    /// 保守設計：只有「同時出現在至少三條邊」的顏色才算背景（衣物貼邊只會出現在一兩條邊），
+    /// 容許色差偏小，且結果必須像一件位於畫面中央的衣物；抓不準就回傳 nil，由畫面顯示原圖。
+    /// 回傳前景遮罩（255 = 衣物）。
+    static func backgroundModelMask(from cgImage: CGImage, strength: Int) -> [UInt8]? {
+        let w = cgImage.width, h = cgImage.height
+        guard w > 32, h > 32 else { return nil }
+        var px = [UInt8](repeating: 0, count: w * h * 4)
+        guard let ctx = CGContext(
+            data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return nil }
+        ctx.draw(cgImage, in: CGRect(x: 0, y: 0, width: w, height: h))
+
+        let band = max(3, min(w, h) / 40)
+        var samples: [SIMD3<Float>] = []
+        var sides: [Int] = []   // 0 左 1 右 2 上 3 下（取最近的一邊）
+        for y in 0..<h {
+            for x in 0..<w where x < band || x >= w - band || y < band || y >= h - band {
+                guard (x + y) % 2 == 0 else { continue }
+                let o = (y * w + x) * 4
+                samples.append(SIMD3(Float(px[o]), Float(px[o + 1]), Float(px[o + 2])))
+                let dists = [x, w - 1 - x, y, h - 1 - y]
+                sides.append(dists.firstIndex(of: dists.min() ?? 0) ?? 0)
+            }
+        }
+        guard samples.count > 50 else { return nil }
+
+        let (clusters, assign) = kMeans(samples, k: 4, iterations: 8)
+        var sideTotals = [Int](repeating: 0, count: 4)
+        for sd in sides { sideTotals[sd] += 1 }
+
+        let boost = Float(1 + 0.15 * Double(max(0, min(2, strength))))
+        var models: [(center: SIMD3<Float>, tol: Float)] = []
+        for (ci, c) in clusters.enumerated() {
+            var perSide = [Int](repeating: 0, count: 4)
+            for (i, a) in assign.enumerated() where a == ci { perSide[sides[i]] += 1 }
+            let sidesCovered = (0..<4).filter {
+                sideTotals[$0] > 0 && Double(perSide[$0]) / Double(sideTotals[$0]) >= 0.15
+            }.count
+            guard sidesCovered >= 3 else { continue }
+            models.append((c.center, min(42, max(22, 1.8 * c.radius)) * boost))
+        }
+        guard !models.isEmpty else { return nil }
+
+        @inline(__always) func isBackgroundColor(_ i: Int) -> Bool {
+            let o = i * 4
+            let v = SIMD3<Float>(Float(px[o]), Float(px[o + 1]), Float(px[o + 2]))
+            for m in models {
+                let d = v - m.center
+                if (d * d).sum().squareRoot() <= m.tol { return true }
+            }
+            return false
+        }
+
+        var isBG = [Bool](repeating: false, count: w * h)
+        var queue = [Int]()
+        queue.reserveCapacity(w * h / 4)
+        func seed(_ i: Int) {
+            if !isBG[i], isBackgroundColor(i) { isBG[i] = true; queue.append(i) }
+        }
+        for x in 0..<w { seed(x); seed((h - 1) * w + x) }
+        for y in 0..<h { seed(y * w); seed(y * w + w - 1) }
+
+        // 相鄰像素色差上限：防止沿著緩慢漸層「滲漏」進衣物
+        let maxStep: Float = 30
+        var head = 0
+        while head < queue.count {
+            let cur = queue[head]; head += 1
+            let cx = cur % w, cy = cur / w
+            let co = cur * 4
+            let cv = SIMD3<Float>(Float(px[co]), Float(px[co + 1]), Float(px[co + 2]))
+            let neighbors = [
+                cx > 0 ? cur - 1 : -1, cx + 1 < w ? cur + 1 : -1,
+                cy > 0 ? cur - w : -1, cy + 1 < h ? cur + w : -1
+            ]
+            for n in neighbors where n >= 0 && !isBG[n] && isBackgroundColor(n) {
+                let no = n * 4
+                let nv = SIMD3<Float>(Float(px[no]), Float(px[no + 1]), Float(px[no + 2]))
+                let d = nv - cv
+                if (d * d).sum().squareRoot() <= maxStep {
+                    isBG[n] = true
+                    queue.append(n)
+                }
+            }
+        }
+
+        let mask = isBG.map { $0 ? UInt8(0) : UInt8(255) }
+        return plausibleGarmentMask(mask, w, h) ? mask : nil
+    }
+
+    /// 備援遮罩的合理性：涵蓋率適中、重心靠近畫面中央、最大區塊占多數，且主體在外框內不太空洞
+    static func plausibleGarmentMask(_ m: [UInt8], _ w: Int, _ h: Int) -> Bool {
+        var count = 0, sx = 0.0, sy = 0.0
+        var minX = w, maxX = -1, minY = h, maxY = -1
+        for y in 0..<h {
+            for x in 0..<w where m[y * w + x] > 0 {
+                count += 1
+                sx += Double(x); sy += Double(y)
+                minX = min(minX, x); maxX = max(maxX, x)
+                minY = min(minY, y); maxY = max(maxY, y)
+            }
+        }
+        guard count > 0 else { return false }
+        let coverage = Double(count) / Double(w * h)
+        guard coverage >= 0.08, coverage <= 0.85 else { return false }
+        let cx = sx / Double(count) / Double(w)
+        let cy = sy / Double(count) / Double(h)
+        guard (0.25...0.75).contains(cx), (0.25...0.75).contains(cy) else { return false }
+        let bboxArea = Double((maxX - minX + 1) * (maxY - minY + 1))
+        guard Double(count) / bboxArea >= 0.25 else { return false }
+        return largestComponentSize(m, w, h) * 100 >= 60 * count
+    }
+
+    private static func kMeans(
+        _ pts: [SIMD3<Float>], k: Int, iterations: Int
+    ) -> ([(center: SIMD3<Float>, radius: Float, count: Int)], [Int]) {
+        // farthest-point 初始化，結果穩定且不需亂數
+        var centers: [SIMD3<Float>] = [pts[0]]
+        while centers.count < k {
+            var best = pts[0], bestD: Float = -1
+            for p in pts {
+                let d = centers.map { c -> Float in let v = p - c; return (v * v).sum() }.min() ?? 0
+                if d > bestD { bestD = d; best = p }
+            }
+            centers.append(best)
+        }
+        var assign = [Int](repeating: 0, count: pts.count)
+        for _ in 0..<iterations {
+            var sums = [SIMD3<Float>](repeating: .zero, count: k)
+            var counts = [Int](repeating: 0, count: k)
+            for (i, p) in pts.enumerated() {
+                var bi = 0, bd = Float.greatestFiniteMagnitude
+                for (ci, c) in centers.enumerated() {
+                    let v = p - c
+                    let d = (v * v).sum()
+                    if d < bd { bd = d; bi = ci }
+                }
+                assign[i] = bi
+                sums[bi] += p
+                counts[bi] += 1
+            }
+            for ci in 0..<k where counts[ci] > 0 { centers[ci] = sums[ci] / Float(counts[ci]) }
+        }
+        var sq = [Float](repeating: 0, count: k)
+        var cnt = [Int](repeating: 0, count: k)
+        for (i, p) in pts.enumerated() {
+            let v = p - centers[assign[i]]
+            sq[assign[i]] += (v * v).sum()
+            cnt[assign[i]] += 1
+        }
+        let clusters = (0..<k).map { ci in
+            (center: centers[ci], radius: cnt[ci] > 0 ? (sq[ci] / Float(cnt[ci])).squareRoot() : Float(0), count: cnt[ci])
+        }
+        return (clusters, assign)
+    }
+
+    // MARK: 第二階段：殘留背景區塊清理
+
+    /// 遮罩內若仍有一大塊顏色與「邊緣背景色」相同、且貼著畫面邊緣的區域（例如鞋子底下的木地板、
+    /// 包包旁的毛皮地毯），而遮罩裡另有明顯不同色的主體，就把那塊區域去掉。
+    /// 保守條件：主體色（與邊緣背景色不同）至少占 15%；被移除的面積不得超過遮罩的 60%；
+    /// 若整件衣物都與邊緣色相近（例如衣物貼邊或與背景同色），不做任何事。
+    static func removeSecondaryBackground(mask: [UInt8], source: CGImage, strength: Int) -> [UInt8] {
+        let w = source.width, h = source.height
+        guard mask.count == w * h, w > 32, h > 32 else { return mask }
+        let fgTotal = foregroundCount(mask)
+        guard fgTotal > 0 else { return mask }
+
+        var px = [UInt8](repeating: 0, count: w * h * 4)
+        guard let ctx = CGContext(
+            data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return mask }
+        ctx.draw(source, in: CGRect(x: 0, y: 0, width: w, height: h))
+        @inline(__always) func rgb(_ i: Int) -> SIMD3<Float> {
+            SIMD3(Float(px[i * 4]), Float(px[i * 4 + 1]), Float(px[i * 4 + 2]))
+        }
+
+        // 邊緣背景色模型（任何占邊緣 3% 以上的顏色群；紋理背景會被分成多個相近的群）
+        let band = max(3, min(w, h) / 40)
+        var borderSamples: [SIMD3<Float>] = []
+        for y in 0..<h {
+            for x in 0..<w where x < band || x >= w - band || y < band || y >= h - band {
+                if (x + y) % 2 == 0 { borderSamples.append(rgb(y * w + x)) }
+            }
+        }
+        guard borderSamples.count > 50 else { return mask }
+        let boost = Float(1 + 0.15 * Double(max(0, min(2, strength))))
+        let borderModels = kMeans(borderSamples, k: 4, iterations: 8).0
+            .filter { Double($0.count) / Double(borderSamples.count) >= 0.03 }
+            .map { (center: $0.center, tol: min(45, max(24, 1.8 * $0.radius)) * boost) }
+        guard !borderModels.isEmpty else { return mask }
+
+        // 遮罩內像素分群，判斷哪些群與邊緣背景同色
+        var fgSamples: [SIMD3<Float>] = []
+        var counter = 0
+        for i in 0..<(w * h) where mask[i] > 127 {
+            counter += 1
+            if counter % 3 == 0 { fgSamples.append(rgb(i)) }
+        }
+        guard fgSamples.count > 100 else { return mask }
+        let fgClusters = kMeans(fgSamples, k: 4, iterations: 8).0
+        let matchesBorder: [Bool] = fgClusters.map { c in
+            borderModels.contains { m in
+                let d = c.center - m.center
+                return (d * d).sum().squareRoot() <= m.tol
+            }
+        }
+        let distinctShare = zip(fgClusters, matchesBorder)
+            .filter { !$0.1 }
+            .reduce(0) { $0 + $1.0.count }
+        guard Double(distinctShare) / Double(fgSamples.count) >= 0.15, matchesBorder.contains(true) else {
+            return mask
+        }
+
+        var candidate = [UInt8](repeating: 0, count: w * h)
+        for i in 0..<(w * h) where mask[i] > 127 {
+            let v = rgb(i)
+            var best = 0
+            var bestD = Float.greatestFiniteMagnitude
+            for (ci, c) in fgClusters.enumerated() {
+                let d = v - c.center
+                let dd = (d * d).sum()
+                if dd < bestD { bestD = dd; best = ci }
+            }
+            if matchesBorder[best] { candidate[i] = 255 }
+        }
+        let r = max(1, min(w, h) / 300)
+        let smoothed = dilate(erode(candidate, w, h, r), w, h, r)
+
+        let (labels, sizes) = labelComponents(smoothed, w, h)
+        let minContact = max(6, min(w, h) / 50)
+        var contact = [Int](repeating: 0, count: sizes.count)
+        for i in 0..<(w * h) where labels[i] >= 0 {
+            let x = i % w, y = i / w
+            if x == 0 || y == 0 || x == w - 1 || y == h - 1 { contact[Int(labels[i])] += 1 }
+        }
+        var flagged = [UInt8](repeating: 0, count: w * h)
+        for i in 0..<(w * h) where labels[i] >= 0 {
+            let id = Int(labels[i])
+            if sizes[id] * 100 >= fgTotal * 3 / 2 && contact[id] >= minContact { flagged[i] = 255 }
+        }
+        guard flagged.contains(where: { $0 > 0 }) else { return mask }
+
+        // 往外擴一點，吃掉被開運算縮掉的邊緣同色像素；只清除同色（candidate）像素
+        let grown = dilate(flagged, w, h, r + 2)
+        var out = mask
+        var removed = 0
+        for i in 0..<(w * h) where grown[i] > 0 && candidate[i] > 0 && out[i] > 127 {
+            out[i] = 0
+            removed += 1
+        }
+        // 安全網：移除超過 60% 的遮罩面積就不採用
+        return removed * 100 <= fgTotal * 60 ? out : mask
+    }
+
+    static func labelComponents(_ m: [UInt8], _ w: Int, _ h: Int) -> ([Int32], [Int]) {
+        let n = w * h
+        var label = [Int32](repeating: -1, count: n)
+        var sizes: [Int] = []
+        var queue = [Int]()
+        for s in 0..<n where m[s] > 0 && label[s] == -1 {
+            let id = Int32(sizes.count)
+            label[s] = id
+            queue.removeAll(keepingCapacity: true)
+            queue.append(s)
+            var head = 0
+            while head < queue.count {
+                let c = queue[head]; head += 1
+                let x = c % w, y = c / w
+                if x > 0, m[c - 1] > 0, label[c - 1] == -1 { label[c - 1] = id; queue.append(c - 1) }
+                if x + 1 < w, m[c + 1] > 0, label[c + 1] == -1 { label[c + 1] = id; queue.append(c + 1) }
+                if y > 0, m[c - w] > 0, label[c - w] == -1 { label[c - w] = id; queue.append(c - w) }
+                if y + 1 < h, m[c + w] > 0, label[c + w] == -1 { label[c + w] = id; queue.append(c + w) }
+            }
+            sizes.append(queue.count)
+        }
+        return (label, sizes)
+    }
+
+    // MARK: 形態學與連通區域
+
+    /// 方形結構元素侵蝕（可分離，視界外忽略以免吃掉貼邊的衣物）
+    static func erode(_ src: [UInt8], _ w: Int, _ h: Int, _ r: Int) -> [UInt8] {
+        slide(src, w, h, r, takeMin: true)
+    }
+
+    static func dilate(_ src: [UInt8], _ w: Int, _ h: Int, _ r: Int) -> [UInt8] {
+        slide(src, w, h, r, takeMin: false)
+    }
+
+    private static func slide(_ src: [UInt8], _ w: Int, _ h: Int, _ r: Int, takeMin: Bool) -> [UInt8] {
+        var tmp = src
+        for y in 0..<h {
+            let row = y * w
+            for x in 0..<w {
+                var v = src[row + x]
+                for dx in max(0, x - r)...min(w - 1, x + r) {
+                    let s = src[row + dx]
+                    v = takeMin ? min(v, s) : max(v, s)
+                }
+                tmp[row + x] = v
+            }
+        }
+        var out = tmp
+        for y in 0..<h {
+            for x in 0..<w {
+                var v = tmp[y * w + x]
+                for dy in max(0, y - r)...min(h - 1, y + r) {
+                    let s = tmp[dy * w + x]
+                    v = takeMin ? min(v, s) : max(v, s)
+                }
+                out[y * w + x] = v
+            }
+        }
+        return out
+    }
+
+    /// 連通區域標記：保留最大區域，以及面積達最大區域 ratio 以上者（例如分開的上下裝）
+    private static func keepSignificantComponents(_ m: inout [UInt8], _ w: Int, _ h: Int, ratio: Double) {
+        let n = w * h
+        var label = [Int32](repeating: -1, count: n)
+        var sizes: [Int] = []
+        var queue = [Int]()
+        queue.reserveCapacity(n / 8)
+        for s in 0..<n where m[s] > 0 && label[s] == -1 {
+            let id = Int32(sizes.count)
+            label[s] = id
+            queue.removeAll(keepingCapacity: true)
+            queue.append(s)
+            var head = 0
+            while head < queue.count {
+                let c = queue[head]; head += 1
+                let x = c % w, y = c / w
+                if x > 0, m[c - 1] > 0, label[c - 1] == -1 { label[c - 1] = id; queue.append(c - 1) }
+                if x + 1 < w, m[c + 1] > 0, label[c + 1] == -1 { label[c + 1] = id; queue.append(c + 1) }
+                if y > 0, m[c - w] > 0, label[c - w] == -1 { label[c - w] = id; queue.append(c - w) }
+                if y + 1 < h, m[c + w] > 0, label[c + w] == -1 { label[c + w] = id; queue.append(c + w) }
+            }
+            sizes.append(queue.count)
+        }
+        guard let largest = sizes.max() else { return }
+        let threshold = Double(largest) * ratio
+        for i in 0..<n where m[i] > 0 && Double(sizes[Int(label[i])]) < threshold {
+            m[i] = 0
+        }
+    }
+
+    /// 填補主體內部的小洞；與影像邊界相連的背景與大面積鏤空（提把、環狀設計）不動
+    private static func fillSmallHoles(_ m: inout [UInt8], _ w: Int, _ h: Int, maxRatio: Double) {
+        let n = w * h
+        let fg = m.reduce(0) { $0 + ($1 > 0 ? 1 : 0) }
+        let limit = max(8, Int(Double(fg) * maxRatio))
+        var seen = [Bool](repeating: false, count: n)
+        var queue = [Int]()
+        for s in 0..<n where m[s] == 0 && !seen[s] {
+            seen[s] = true
+            queue.removeAll(keepingCapacity: true)
+            queue.append(s)
+            var head = 0
+            var touchesBorder = false
+            while head < queue.count {
+                let c = queue[head]; head += 1
+                let x = c % w, y = c / w
+                if x == 0 || y == 0 || x == w - 1 || y == h - 1 { touchesBorder = true }
+                if x > 0, m[c - 1] == 0, !seen[c - 1] { seen[c - 1] = true; queue.append(c - 1) }
+                if x + 1 < w, m[c + 1] == 0, !seen[c + 1] { seen[c + 1] = true; queue.append(c + 1) }
+                if y > 0, m[c - w] == 0, !seen[c - w] { seen[c - w] = true; queue.append(c - w) }
+                if y + 1 < h, m[c + w] == 0, !seen[c + w] { seen[c + w] = true; queue.append(c + w) }
+            }
+            if !touchesBorder, queue.count <= limit {
+                for c in queue { m[c] = 255 }
+            }
+        }
+    }
+
+    /// 可分離方框模糊，用於邊緣羽化
+    private static func boxBlur(_ src: [UInt8], _ w: Int, _ h: Int, _ r: Int) -> [UInt8] {
+        var tmp = [Float](repeating: 0, count: w * h)
+        for y in 0..<h {
+            for x in 0..<w {
+                let lo = max(0, x - r), hi = min(w - 1, x + r)
+                var s = 0
+                for xx in lo...hi { s += Int(src[y * w + xx]) }
+                tmp[y * w + x] = Float(s) / Float(hi - lo + 1)
+            }
+        }
+        var out = [UInt8](repeating: 0, count: w * h)
+        for y in 0..<h {
+            let lo = max(0, y - r), hi = min(h - 1, y + r)
+            for x in 0..<w {
+                var s: Float = 0
+                for yy in lo...hi { s += tmp[yy * w + x] }
+                out[y * w + x] = UInt8(max(0, min(255, s / Float(hi - lo + 1))))
+            }
+        }
+        return out
+    }
+}
+
+// MARK: - Core ML 顯著物件分割（U²-Netp）
+
+/// 內建 U²-Netp（Apache-2.0）顯著物件分割模型，離線執行，模擬器與真機皆可。
+///
+/// - 模型：`U2Netp.mlpackage`，由 `Scripts/convert_u2netp_to_coreml.py` 轉出（約 2.5 MB，FP16）
+/// - 輸入：`image`，320×320 RGB（BGRA 像素緩衝，整張圖拉伸成 320×320；模型內做 ÷255 與 ImageNet 正規化）
+/// - 輸出：`mask`，1×1×320×320，0~1 的前景機率
+/// - 後處理：min-max 正規化 → 雙線性放大回工作解析度 → 以 0.5 為界二值化（放大的平滑邊界即天然的邊緣羽化基礎，
+///   之後仍由 CutoutRefiner 做開閉運算、填洞、內縮與羽化）
+/// - 若模型檔未加入 target（找不到 U2Netp.mlmodelc），或預測失敗，會靜默回傳 nil，由流程退到下一種方法。
+enum CoreMLSaliency {
+    static let inputSize = 320
+    private static let lock = NSLock()   // 同一時間只跑一個預測，限制記憶體與 CPU 峰值
+
+    private static let model: MLModel? = {
+        guard let url = Bundle.main.url(forResource: "U2Netp", withExtension: "mlmodelc") else { return nil }
+        let config = MLModelConfiguration()
+        #if targetEnvironment(simulator)
+        config.computeUnits = .cpuOnly
+        #else
+        config.computeUnits = .all
+        #endif
+        return try? MLModel(contentsOf: url, configuration: config)
+    }()
+
+    static var isAvailable: Bool { model != nil }
+
+    /// 回傳 width×height 的前景遮罩（0~255），無法判斷時回傳 nil
+    static func mask(for source: CGImage, width: Int, height: Int) -> [UInt8]? {
+        guard let model, width > 0, height > 0 else { return nil }
+        let size = inputSize
+
+        return autoreleasepool { () -> [UInt8]? in
+            var pixelBuffer: CVPixelBuffer?
+            let attrs: [CFString: Any] = [
+                kCVPixelBufferCGImageCompatibilityKey: true,
+                kCVPixelBufferCGBitmapContextCompatibilityKey: true
+            ]
+            guard CVPixelBufferCreate(
+                kCFAllocatorDefault, size, size, kCVPixelFormatType_32BGRA,
+                attrs as CFDictionary, &pixelBuffer
+            ) == kCVReturnSuccess, let buffer = pixelBuffer else { return nil }
+
+            CVPixelBufferLockBaseAddress(buffer, [])
+            let drawn: Bool = {
+                guard let base = CVPixelBufferGetBaseAddress(buffer),
+                      let ctx = CGContext(
+                          data: base, width: size, height: size, bitsPerComponent: 8,
+                          bytesPerRow: CVPixelBufferGetBytesPerRow(buffer),
+                          space: CGColorSpaceCreateDeviceRGB(),
+                          bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue
+                              | CGBitmapInfo.byteOrder32Little.rawValue
+                      ) else { return false }
+                ctx.interpolationQuality = .high
+                ctx.draw(source, in: CGRect(x: 0, y: 0, width: size, height: size))
+                return true
+            }()
+            CVPixelBufferUnlockBaseAddress(buffer, [])
+            guard drawn else { return nil }
+
+            lock.lock()
+            defer { lock.unlock() }
+            guard let input = try? MLDictionaryFeatureProvider(
+                      dictionary: ["image": MLFeatureValue(pixelBuffer: buffer)]
+                  ),
+                  let output = try? model.prediction(from: input),
+                  let array = output.featureValue(for: "mask")?.multiArrayValue,
+                  array.shape.count >= 2 else { return nil }
+
+            // 依 strides 讀取（FP16 輸出可能有對齊填充），並找出最小／最大值做正規化
+            let strides = array.strides.map { $0.intValue }
+            let rowStride = strides[strides.count - 2]
+            let colStride = strides[strides.count - 1]
+            var values = [Float](repeating: 0, count: size * size)
+            var lo = Float.greatestFiniteMagnitude
+            var hi = -Float.greatestFiniteMagnitude
+            for y in 0..<size {
+                for x in 0..<size {
+                    let v = array[y * rowStride + x * colStride].floatValue
+                    values[y * size + x] = v
+                    lo = min(lo, v)
+                    hi = max(hi, v)
+                }
+            }
+            // 動態範圍太小代表模型沒找到明確主體
+            guard hi - lo > 0.25 else { return nil }
+            let range = hi - lo
+            var small = [UInt8](repeating: 0, count: size * size)
+            for i in 0..<(size * size) {
+                small[i] = UInt8(max(0, min(255, (values[i] - lo) / range * 255)))
+            }
+
+            // 放大回工作解析度（雙線性）
+            guard let provider = CGDataProvider(data: Data(small) as CFData),
+                  let smallImage = CGImage(
+                      width: size, height: size, bitsPerComponent: 8, bitsPerPixel: 8,
+                      bytesPerRow: size, space: CGColorSpaceCreateDeviceGray(),
+                      bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue),
+                      provider: provider, decode: nil, shouldInterpolate: true,
+                      intent: .defaultIntent
+                  ) else { return nil }
+            var full = [UInt8](repeating: 0, count: width * height)
+            guard let gctx = CGContext(
+                data: &full, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width,
+                space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue
+            ) else { return nil }
+            gctx.interpolationQuality = .high
+            gctx.draw(smallImage, in: CGRect(x: 0, y: 0, width: width, height: height))
+            return full
         }
     }
 }

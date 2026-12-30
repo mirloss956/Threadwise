@@ -19,6 +19,10 @@ final class Garment {
     var notes: String?
     var createdAt: Date
     var updatedAt: Date
+    /// 去背顯示設定（可選值，舊資料為 nil = 自動去背）："original" 表示改用原圖
+    var cutoutMode: String?
+    /// 去背嚴格程度 0~2（nil = 0）。原圖永遠保留在 imageData，去背只是衍生的顯示圖
+    var cutoutStrength: Int?
 
     // 刪除衣物時一併刪除分析、指南與紀錄
     @Relationship(deleteRule: .cascade, inverse: \FabricAnalysis.garment)
@@ -61,6 +65,9 @@ final class Garment {
         self.createdAt = .now
         self.updatedAt = .now
     }
+
+    var usesOriginalPhoto: Bool { cutoutMode == "original" }
+    var resolvedCutoutStrength: Int { max(0, min(2, cutoutStrength ?? 0)) }
 
     var latestAnalysis: FabricAnalysis? { analyses.max { $0.analyzedAt < $1.analyzedAt } }
     var latestGuide: CareGuide? { guides.max { $0.createdAt < $1.createdAt } }
