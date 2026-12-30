@@ -34,9 +34,24 @@ struct WardrobeView: View {
                     VStack(alignment: .leading, spacing: 16) {
                         EditorialHeader(title: "我的衣櫃", kicker: "Wardrobe", subtitle: String(localized: "\(garments.count) 件衣物"))
                         if isSelecting {
-                            Text(checkedIDs.isEmpty ? "請先選取衣物" : "已選 \(checkedIDs.count) 件")
-                                .font(AppFonts.caption)
-                                .foregroundStyle(AppColors.taupeText)
+                            HStack(spacing: 12) {
+                                Text(checkedIDs.isEmpty ? "請先選取衣物" : "已選 \(checkedIDs.count) 件")
+                                    .font(AppFonts.caption)
+                                    .foregroundStyle(AppColors.taupeText)
+                                Spacer()
+                                Button(role: .destructive) {
+                                    isConfirmingBatchDelete = true
+                                } label: {
+                                    Label("刪除（\(checkedIDs.count)）", systemImage: "trash")
+                                        .font(AppFonts.headline)
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 10)
+                                        .foregroundStyle(.white)
+                                        .background(checkedIDs.isEmpty || isDeletingBatch ? Color.gray.opacity(0.5) : Color.red)
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(checkedIDs.isEmpty || isDeletingBatch)
+                            }
                         } else {
                             TipView(WardrobeRackTip())
                         }
@@ -113,16 +128,6 @@ struct WardrobeView: View {
                             }
                         }
                         .disabled(visible.isEmpty || isDeletingBatch)
-                    }
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button(role: .destructive) {
-                            isConfirmingBatchDelete = true
-                        } label: {
-                            Text("刪除（\(checkedIDs.count)）")
-                                .fontWeight(.semibold)
-                        }
-                        .tint(.red)
-                        .disabled(checkedIDs.isEmpty || isDeletingBatch)
                     }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("完成") { exitSelection() }
