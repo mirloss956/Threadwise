@@ -23,6 +23,12 @@ protocol FabricAIService {
 
     func scanCareLabel(imageData: Data) async throws -> CareLabelResult
 
+    /// 新增衣物前的重複確認：新衣物縮圖與本機規則挑出的衣櫃候選（含縮圖）視覺比對，
+    /// 回傳「很可能是同一件或幾乎一樣」的候選編號（候選清單中的位置）與信心分數
+    func confirmDuplicateGarments(
+        imageData: Data, name: String, category: String, color: String, candidates: [WardrobeEntry]
+    ) async throws -> [DuplicateConfirmation]
+
     /// 依天氣與衣櫃衣物推薦一套搭配；只能從 wardrobe 中挑選，並避開 avoiding 中已推薦過的組合
     func recommendOutfit(
         weather: OutfitWeatherContext,
@@ -89,6 +95,12 @@ struct WardrobeEntry {
     var material: String
     /// 小縮圖（JPEG，長邊約 320px）。nil 表示這件衣物沒有照片，只能靠文字比對
     var thumbnail: Data? = nil
+}
+
+/// AI 確認的重複候選：index 是送出的候選清單中的位置
+struct DuplicateConfirmation: Equatable {
+    var index: Int
+    var confidence: Int
 }
 
 /// 送給 AI 做穿搭推薦的天氣資訊
@@ -430,6 +442,29 @@ struct GeminiService: FabricAIService {
             try await model.generateContent([content])
         }
         return wrapper.results.map { ($0.garmentNumber, Self.validMatches($0.matches, in: range)) }
+    }
+
+    /// 新增衣物前的重複確認。只比對本機規則挑出的少數候選（呼叫端已限制數量），不會送出整個衣櫃。
+    func confirmDuplicateGarments(
+        imageData: Data, name: String, category: String, color: String, candidates: [WardrobeEntry]
+    ) async throws -> [DuplicateConfirmation] {
+        guard !candidates.isEmpty else { return [] }
+        let schema = Schema.object(properties: ["matches": Self.matchSchema])
+        let instruction = """
+        第一張圖是使用者正要新增到衣櫃的衣物，文字資料：名稱「\(clip(name.replacingOccurrences(of: "\n", with: " "), 40))」、類別「\(category)」、顏色「\(clip(color, 20))」。
+        下方是衣櫃中可能重複的候選衣物。請判斷哪些與這件是「同一件，或款式與顏色幾乎一樣」。
+        \(Self.visualMatchRules)
+        款式、顏色或花紋明顯不同（只是同類型或同色系）就不要列出。
+        """
+        var parts: [any Part] = [TextPart(instruction), InlineDataPart(data: imageData, mimeType: "image/jpeg")]
+        parts += wardrobeParts(candidates, range: 0..<candidates.count)
+        let content = ModelContent(role: "user", parts: parts)
+        struct Wrapper: Decodable { var matches: [MatchRef]? }
+        let wrapper: Wrapper = try await request(schema: schema) { model in
+            try await model.generateContent([content])
+        }
+        return Self.validMatches(wrapper.matches, in: 0..<candidates.count)
+            .map { DuplicateConfirmation(index: $0.index, confidence: $0.confidence) }
     }
 
     /// 新增衣物時依單件衣物照片快速推測基本資料，供表單自動帶入

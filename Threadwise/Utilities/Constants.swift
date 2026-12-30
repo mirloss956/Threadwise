@@ -15,6 +15,8 @@ enum Constants {
     static let wardrobeMatchConcurrency = 3
     /// 低於此信心分數（0–100）的比對結果不採用
     static let wardrobeMatchMinConfidence = 50
+    /// 新增衣物時的重複提醒：AI 視覺確認的信心分數低於此值就不提醒
+    static let duplicateMinConfidence = 70
 
     static let categories = ["上衣", "褲子", "外套", "裙子", "洋裝", "其他"]
     static let seasons = ["其他", "春", "夏", "秋", "冬"]

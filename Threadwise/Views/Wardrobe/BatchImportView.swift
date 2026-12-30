@@ -13,6 +13,8 @@ struct BatchImportView: View {
     @State private var pickerSelection: [PhotosPickerItem] = []
     @State private var editingID: UUID?
     @State private var confirmLeave = false
+    @State private var reviewMatches: [DuplicateMatch] = []
+    @State private var reviewItemID: UUID?
 
     init(uid: String) {
         self.uid = uid
@@ -52,6 +54,9 @@ struct BatchImportView: View {
             } message: {
                 Text("尚未儲存的照片與辨識結果會被捨棄。")
             }
+        }
+        .duplicateWarning(matches: $reviewMatches) {
+            if let id = reviewItemID { model.importAnyway(id) }
         }
         .interactiveDismissDisabled(model.hasUnsavedWork)
         .onDisappear { model.cancelAll() }
@@ -143,6 +148,9 @@ struct BatchImportView: View {
                 case .analyzing:
                     statusLine("AI 辨識中…", progress: true)
                 case .ready:
+                    if item.isCheckingSimilar {
+                        statusLine("檢查衣櫃是否已有類似的衣服…", progress: true)
+                    }
                     Text(item.name.isEmpty ? String(localized: "未命名") : item.name)
                         .font(AppFonts.headline)
                         .lineLimit(2)
@@ -164,10 +172,22 @@ struct BatchImportView: View {
                         .foregroundStyle(AppColors.taupeText)
                 case .duplicate(let kind):
                     Label(
-                        LocalizedStringKey(kind == .inWardrobe ? "衣櫃裡已有這張照片" : "這張照片與清單中的另一張重複"),
+                        LocalizedStringKey(duplicateMessage(kind)),
                         systemImage: "doc.on.doc"
                     )
                     .font(AppFonts.caption)
+                    if kind == .similar {
+                        Text(item.similar.map(\.garment.name).joined(separator: "、"))
+                            .font(AppFonts.caption)
+                            .foregroundStyle(AppColors.taupeText)
+                            .lineLimit(2)
+                        Button("查看類似的衣服") {
+                            reviewItemID = item.id
+                            reviewMatches = item.similar
+                        }
+                        .font(AppFonts.caption)
+                        .buttonStyle(.borderless)
+                    }
                     Text("預設不匯入")
                         .font(AppFonts.caption)
                         .foregroundStyle(AppColors.taupeText)
@@ -186,6 +206,14 @@ struct BatchImportView: View {
         .contentShape(Rectangle())
         .onTapGesture {
             if case .ready = item.status { editingID = item.id }
+        }
+    }
+
+    private func duplicateMessage(_ kind: BatchImportViewModel.DuplicateKind) -> String {
+        switch kind {
+        case .inWardrobe: "衣櫃裡已有這張照片"
+        case .inBatch: "這張照片與清單中的另一張重複"
+        case .similar: "衣櫃裡好像已有類似的衣服"
         }
     }
 
