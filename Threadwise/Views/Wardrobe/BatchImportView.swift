@@ -137,7 +137,7 @@ struct BatchImportView: View {
             VStack(alignment: .leading, spacing: 4) {
                 switch item.status {
                 case .loading:
-                    statusLine("讀取照片中…", progress: true)
+                    statusLine("正在讀取照片…", progress: true)
                 case .queued:
                     statusLine("等待辨識…", progress: true)
                 case .analyzing:

@@ -18,7 +18,9 @@
         }
       }
     },
-    "%@" : {},
+    "%@" : {
+
+    },
     "%@ · %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -87,6 +89,23 @@
         }
       }
     },
+    "%@：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@：%@"
+          }
+        }
+      }
+    },
     "%lld 件衣物" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -100,6 +119,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 件衣物"
+          }
+        }
+      }
+    },
+    "AI 判斷：%@・%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI detected: %@ · %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 判斷：%@・%@"
           }
         }
       }
@@ -155,6 +191,23 @@
         }
       }
     },
+    "AI 找到的對應衣物需要你確認後才會連結。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matches found by AI are only linked after you confirm them."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 找到的對應衣物需要你確認後才會連結。"
+          }
+        }
+      }
+    },
     "AI 服務暫時無法使用，請稍後重試。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -168,6 +221,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AI 服務暫時無法使用，請稍後重試。"
+          }
+        }
+      }
+    },
+    "AI 正在辨識衣物並比對衣櫃" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI is detecting garments and checking your wardrobe"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 正在辨識衣物並比對衣櫃"
+          }
+        }
+      }
+    },
+    "AI 辨識中…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI is analyzing…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 辨識中…"
+          }
+        }
+      }
+    },
+    "AI 辨識的材質只是依照片推測，請在每件衣物的編輯頁自行確認。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Materials from AI are only guesses from the photo. Confirm each one on its edit page."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 辨識的材質只是依照片推測，請在每件衣物的編輯頁自行確認。"
           }
         }
       }
@@ -274,6 +378,29 @@
         }
       }
     },
+    "Packing" : {
+
+    },
+    "Weather" : {
+
+    },
+    "一次匯入多件衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import many garments at once"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一次匯入多件衣物"
+          }
+        }
+      }
+    },
     "一般烘乾" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -308,6 +435,23 @@
         }
       }
     },
+    "上班" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Work"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上班"
+          }
+        }
+      }
+    },
     "上衣" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -321,6 +465,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上衣"
+          }
+        }
+      }
+    },
+    "上衣不足，建議再補充約 %lld 件，或安排在地洗衣" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough tops. Consider adding about %lld more, or plan to do laundry on the trip."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上衣不足，建議再補充約 %lld 件，或安排在地洗衣"
           }
         }
       }
@@ -427,6 +588,57 @@
         }
       }
     },
+    "仍要匯入" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import anyway"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仍要匯入"
+          }
+        }
+      }
+    },
+    "休閒" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casual"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休閒"
+          }
+        }
+      }
+    },
+    "估計" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimate"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "估計"
+          }
+        }
+      }
+    },
     "低溫烘乾" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -495,6 +707,23 @@
         }
       }
     },
+    "依目的地天氣與衣櫃，挑出要帶的衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick what to pack from your wardrobe based on the destination's weather"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依目的地天氣與衣櫃，挑出要帶的衣物"
+          }
+        }
+      }
+    },
     "依類型" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -508,6 +737,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "依類型"
+          }
+        }
+      }
+    },
+    "保留已確認的連結" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep confirmed links"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留已確認的連結"
           }
         }
       }
@@ -631,6 +877,40 @@
         }
       }
     },
+    "儲存 (%lld)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save (%lld)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存 (%lld)"
+          }
+        }
+      }
+    },
+    "儲存失敗，清單已保留，請重試。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save. Your list is kept — please try again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存失敗，清單已保留，請重試。"
+          }
+        }
+      }
+    },
     "儲存失敗，請重試。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -661,6 +941,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "儲存失敗，輸入內容已保留，請重試。"
+          }
+        }
+      }
+    },
+    "儲存後 AI 會辨識照片中的衣服，並比對你的衣櫃。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After saving, AI will detect the garments in the photo and match them against your wardrobe."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存後 AI 會辨識照片中的衣服，並比對你的衣櫃。"
+          }
+        }
+      }
+    },
+    "先拍一張布料近照" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start with a close-up of the fabric"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先拍一張布料近照"
           }
         }
       }
@@ -712,6 +1026,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "兩次輸入的密碼不一致。"
+          }
+        }
+      }
+    },
+    "共 %@ 天" : {
+
+    },
+    "共 %lld 天" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld days"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共 %lld 天"
           }
         }
       }
@@ -784,6 +1118,23 @@
         }
       }
     },
+    "再加入照片（還可加 %lld 張）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add more photos (%lld more allowed)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再加入照片（還可加 %lld 張）"
+          }
+        }
+      }
+    },
     "再點「查看詳情與照護指南」，就知道這件衣服該怎麼洗。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -814,6 +1165,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最低溫 °C"
+          }
+        }
+      }
+    },
+    "最多 %@ 張" : {
+
+    },
+    "最多 %lld 張" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to %lld photos"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最多 %lld 張"
           }
         }
       }
@@ -865,6 +1236,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "冬"
+          }
+        }
+      }
+    },
+    "出差" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出差"
+          }
+        }
+      }
+    },
+    "出發日期" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Departure"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出發日期"
           }
         }
       }
@@ -954,6 +1359,40 @@
         }
       }
     },
+    "刪除這份打包清單？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this packing list?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除這份打包清單？"
+          }
+        }
+      }
+    },
+    "刪除這份清單" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete This List"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除這份清單"
+          }
+        }
+      }
+    },
     "刪除這天的穿搭？" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -984,6 +1423,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "到衣物詳細頁新增第一筆照護紀錄。"
+          }
+        }
+      }
+    },
+    "原本的照片會保留，但已連結的衣物會改成這套推薦。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The existing photo is kept, but linked garments will be replaced by this suggestion."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原本的照片會保留，但已連結的衣物會改成這套推薦。"
           }
         }
       }
@@ -1022,6 +1478,23 @@
         }
       }
     },
+    "取消連結" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlink"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消連結"
+          }
+        }
+      }
+    },
     "只有你主動選擇的照片會傳送給 Google Gemini 分析。衣櫃資料保存在本機，目前沒有雲端同步。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1056,6 +1529,40 @@
         }
       }
     },
+    "台北市" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taipei"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台北市"
+          }
+        }
+      }
+    },
+    "台北市（預設）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taipei (default)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台北市（預設）"
+          }
+        }
+      }
+    },
     "名稱（必填）" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1069,6 +1576,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "名稱（必填）"
+          }
+        }
+      }
+    },
+    "否，不存了" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No, don't save"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "否，不存了"
           }
         }
       }
@@ -1124,6 +1648,57 @@
         }
       }
     },
+    "回程方式" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trip length"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回程方式"
+          }
+        }
+      }
+    },
+    "回程日期" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return date"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回程日期"
+          }
+        }
+      }
+    },
+    "回程日期不能早於出發日期。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The return date can't be before the departure date."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回程日期不能早於出發日期。"
+          }
+        }
+      }
+    },
     "基本資料" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1137,6 +1712,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "基本資料"
+          }
+        }
+      }
+    },
+    "場合" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Occasion"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場合"
+          }
+        }
+      }
+    },
+    "場合（選填，例如上班、休閒）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Occasion (optional, e.g. work, casual)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場合（選填，例如上班、休閒）"
           }
         }
       }
@@ -1175,6 +1784,40 @@
         }
       }
     },
+    "天氣偏涼或早晚溫差大，建議帶一件外套（衣櫃目前沒有外套）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It will be cool or the temperature swing is large, so bring a jacket (your wardrobe has none)."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天氣偏涼或早晚溫差大，建議帶一件外套（衣櫃目前沒有外套）"
+          }
+        }
+      }
+    },
+    "套用自動調整" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use auto-fit"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "套用自動調整"
+          }
+        }
+      }
+    },
     "存入衣櫃" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1188,6 +1831,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "存入衣櫃"
+          }
+        }
+      }
+    },
+    "存成 OOTD" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save as OOTD"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存成 OOTD"
           }
         }
       }
@@ -1209,6 +1869,23 @@
         }
       }
     },
+    "完成" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        }
+      }
+    },
     "密碼強度不足，請至少使用 6 個字元。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1222,6 +1899,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "密碼強度不足，請至少使用 6 個字元。"
+          }
+        }
+      }
+    },
+    "尚未儲存的照片與辨識結果會被捨棄。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos and results that haven't been saved will be discarded."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未儲存的照片與辨識結果會被捨棄。"
           }
         }
       }
@@ -1256,6 +1950,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "尚未設定 Firebase"
+          }
+        }
+      }
+    },
+    "尚無打包清單" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No packing lists yet"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚無打包清單"
           }
         }
       }
@@ -1295,6 +2006,23 @@
         }
       }
     },
+    "就是這件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This one"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "就是這件"
+          }
+        }
+      }
+    },
     "尼龍 Nylon" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1329,6 +2057,77 @@
         }
       }
     },
+    "已套用到洗標內容" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applied to care label"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已套用到洗標內容"
+          }
+        }
+      }
+    },
+    "已打包 %@ / %@ 件" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "已打包 %1$@ / %2$@ 件"
+          }
+        }
+      }
+    },
+    "已打包 %@ / %@ 件・%@ 天" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "已打包 %1$@ / %2$@ 件・%3$@ 天"
+          }
+        }
+      }
+    },
+    "已打包 %lld / %lld 件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld packed"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已打包 %lld / %lld 件"
+          }
+        }
+      }
+    },
+    "已打包 %lld / %lld 件・%lld 天" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld packed · %lld days"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已打包 %lld / %lld 件・%lld 天"
+          }
+        }
+      }
+    },
     "已放大，點選可縮小" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1359,6 +2158,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已確認"
+          }
+        }
+      }
+    },
+    "已連結衣櫃衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linked wardrobe item"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已連結衣櫃衣物"
+          }
+        }
+      }
+    },
+    "已選「有洗標」，請再拍或選洗標照片。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"Has care label\" is on. Take or choose the care label photo too."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已選「有洗標」，請再拍或選洗標照片。"
           }
         }
       }
@@ -1414,6 +2247,40 @@
         }
       }
     },
+    "建議補充" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested Additions"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建議補充"
+          }
+        }
+      }
+    },
+    "從匯入清單移除" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from import"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從匯入清單移除"
+          }
+        }
+      }
+    },
     "從相簿選擇" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1427,6 +2294,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "從相簿選擇"
+          }
+        }
+      }
+    },
+    "從相簿選擇照片" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose photos from library"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從相簿選擇照片"
           }
         }
       }
@@ -1465,6 +2349,23 @@
         }
       }
     },
+    "成分：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Composition: %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "成分：%@"
+          }
+        }
+      }
+    },
     "我已確認此材質" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1499,6 +2400,23 @@
         }
       }
     },
+    "戶外" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outdoors"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戶外"
+          }
+        }
+      }
+    },
     "手動輸入" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1529,6 +2447,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手洗"
+          }
+        }
+      }
+    },
+    "批次匯入" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batch import"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "批次匯入"
+          }
+        }
+      }
+    },
+    "找不到這個地點，換個名稱再試試。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place not found. Try a different name."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到這個地點，換個名稱再試試。"
+          }
+        }
+      }
+    },
+    "把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get close enough to show the weave. A shot of the whole garment makes the AI less sure."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。"
+          }
+        }
+      }
+    },
+    "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take or choose a close-up photo where the texture is clear. The photo is uploaded to AI (Google Gemini) for analysis."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。"
+          }
+        }
+      }
+    },
+    "拍一張或選一張衣物照片，衣物有洗標的話打開「有洗標」並補上洗標照片。洗標會綁定在這件衣物上。照片會上傳給 AI（Google Gemini）分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take or choose a garment photo. If it has a care label, turn on \"Has care label\" and add the label photo too. The label is bound to this garment. Photos are uploaded to AI (Google Gemini) for analysis."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍一張或選一張衣物照片，衣物有洗標的話打開「有洗標」並補上洗標照片。洗標會綁定在這件衣物上。照片會上傳給 AI（Google Gemini）分析。"
+          }
+        }
+      }
+    },
+    "拍下洗標，AI 會辨識文字與洗滌符號。照片會上傳給 AI（Google Gemini）分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photograph the care label and AI will read the text and washing symbols. The photo is uploaded to AI (Google Gemini)."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍下洗標，AI 會辨識文字與洗滌符號。照片會上傳給 AI（Google Gemini）分析。"
           }
         }
       }
@@ -1618,6 +2638,74 @@
         }
       }
     },
+    "掃描洗標" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan care label"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "掃描洗標"
+          }
+        }
+      }
+    },
+    "推薦今天的穿搭" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggest an outfit"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推薦今天的穿搭"
+          }
+        }
+      }
+    },
+    "推薦搭配" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested outfit"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推薦搭配"
+          }
+        }
+      }
+    },
+    "換一套" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try another"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "換一套"
+          }
+        }
+      }
+    },
     "換個篩選條件試試。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1635,6 +2723,57 @@
         }
       }
     },
+    "搜尋" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋"
+          }
+        }
+      }
+    },
+    "搜尋地點失敗，請檢查網路後重試。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place search failed. Check your connection and try again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋地點失敗，請檢查網路後重試。"
+          }
+        }
+      }
+    },
+    "搜尋城市或地名" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for a city or place"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋城市或地名"
+          }
+        }
+      }
+    },
     "操作失敗，請稍後再試。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1648,6 +2787,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "操作失敗，請稍後再試。"
+          }
+        }
+      }
+    },
+    "放棄並離開" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard and leave"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放棄並離開"
+          }
+        }
+      }
+    },
+    "放棄這次匯入？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard this import?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放棄這次匯入？"
+          }
+        }
+      }
+    },
+    "新增打包清單" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Packing List"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增打包清單"
           }
         }
       }
@@ -1720,6 +2910,142 @@
         }
       }
     },
+    "新照片會重新比對衣櫃。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new photo will be matched against your wardrobe again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新照片會重新比對衣櫃。"
+          }
+        }
+      }
+    },
+    "旅行天數" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Number of days"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行天數"
+          }
+        }
+      }
+    },
+    "旅行天數最多 %lld 天。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A trip can be at most %lld days."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行天數最多 %lld 天。"
+          }
+        }
+      }
+    },
+    "旅行天氣" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trip Weather"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行天氣"
+          }
+        }
+      }
+    },
+    "旅行性質" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type of trip"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行性質"
+          }
+        }
+      }
+    },
+    "旅行性質（選填，例如出差、休閒、戶外）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type of trip (optional, e.g. business, leisure, outdoors)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行性質（選填，例如出差、休閒、戶外）"
+          }
+        }
+      }
+    },
+    "旅行打包清單" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travel Packing List"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行打包清單"
+          }
+        }
+      }
+    },
+    "旅行日期超出預報範圍（約 2 週內），以下氣溫與天氣取自去年同期，僅供參考。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The trip dates are beyond the forecast range (about 2 weeks). Temperatures and weather below are from the same dates last year and are for reference only."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行日期超出預報範圍（約 2 週內），以下氣溫與天氣取自去年同期，僅供參考。"
+          }
+        }
+      }
+    },
     "日曬" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1788,6 +3114,23 @@
         }
       }
     },
+    "是，拍衣服照片一起存" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes, add a garment photo"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "是，拍衣服照片一起存"
+          }
+        }
+      }
+    },
     "晾乾／烘乾" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1822,6 +3165,23 @@
         }
       }
     },
+    "更換照片後，已確認的衣物連結要怎麼處理？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What should happen to confirmed garment links after changing the photo?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更換照片後，已確認的衣物連結要怎麼處理？"
+          }
+        }
+      }
+    },
     "有" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1852,6 +3212,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "有洗標"
+          }
+        }
+      }
+    },
+    "未命名" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untitled"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未命名"
           }
         }
       }
@@ -1920,6 +3297,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未提供 Email"
+          }
+        }
+      }
+    },
+    "未看到洗標" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No label seen"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未看到洗標"
           }
         }
       }
@@ -2026,6 +3420,23 @@
         }
       }
     },
+    "材質已確認" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Material confirmed"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "材質已確認"
+          }
+        }
+      }
+    },
     "材質已變更，這份指南是依舊材質產生的，請重新產生。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2039,6 +3450,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "材質已變更，這份指南是依舊材質產生的，請重新產生。"
+          }
+        }
+      }
+    },
+    "材質待確認" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Material not confirmed"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "材質待確認"
+          }
+        }
+      }
+    },
+    "材質由 AI 依照片推測，請確認後再勾選。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The material is an AI guess from the photo. Check it before ticking the box."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "材質由 AI 依照片推測，請確認後再勾選。"
           }
         }
       }
@@ -2196,6 +3641,40 @@
         }
       }
     },
+    "正在讀取照片…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading photo…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在讀取照片…"
+          }
+        }
+      }
+    },
+    "正式場合" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formal"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正式場合"
+          }
+        }
+      }
+    },
     "正確" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2226,6 +3705,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此帳號已停用。"
+          }
+        }
+      }
+    },
+    "每張照片只能是一件衣物。洗標請改用 Scan 單獨掃描並綁定衣服。AI 會自動辨識，你可以逐件確認後再一起存入衣櫃。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each photo must be one garment. To scan a care label, use Scan and bind it to a garment. AI identifies them automatically; review each one, then save them all to your wardrobe together."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每張照片只能是一件衣物。洗標請改用 Scan 單獨掃描並綁定衣服。AI 會自動辨識，你可以逐件確認後再一起存入衣櫃。"
+          }
+        }
+      }
+    },
+    "比對衣櫃" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match with wardrobe"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比對衣櫃"
+          }
+        }
+      }
+    },
+    "氣溫地點（選填）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperature location (optional)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "氣溫地點（選填）"
+          }
+        }
+      }
+    },
+    "沒有洗標只要衣物照片；有洗標要衣物與洗標照片都拍，洗標會綁定在這件衣物上。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without a label you only need the garment photo. With a label, take both photos; the label is bound to that garment."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有洗標只要衣物照片；有洗標要衣物與洗標照片都拍，洗標會綁定在這件衣物上。"
           }
         }
       }
@@ -2349,6 +3896,91 @@
         }
       }
     },
+    "洗標判斷結果（AI 推測）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care label result (AI estimate)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "洗標判斷結果（AI 推測）"
+          }
+        }
+      }
+    },
+    "洗標文字：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Label text: %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "洗標文字：%@"
+          }
+        }
+      }
+    },
+    "洗標照片" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care label photo"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "洗標照片"
+          }
+        }
+      }
+    },
+    "洗標照片，點兩下放大" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care label photo, double-tap to enlarge"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "洗標照片，點兩下放大"
+          }
+        }
+      }
+    },
+    "洗標照片已帶入，請再拍或選衣物照片，洗標會綁定在這件衣物上。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care label photo added. Now take or choose the garment photo; the label will be bound to that garment."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "洗標照片已帶入，請再拍或選衣物照片，洗標會綁定在這件衣物上。"
+          }
+        }
+      }
+    },
     "洗滌" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2383,6 +4015,40 @@
         }
       }
     },
+    "洗衣與照護提示" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laundry & Care Tips"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "洗衣與照護提示"
+          }
+        }
+      }
+    },
+    "海灘度假" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beach holiday"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "海灘度假"
+          }
+        }
+      }
+    },
     "混紡／成分不明 Blend" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2396,6 +4062,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "混紡／成分不明 Blend"
+          }
+        }
+      }
+    },
+    "清除所有連結" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear all links"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除所有連結"
+          }
+        }
+      }
+    },
+    "滑雪" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skiing"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滑雪"
           }
         }
       }
@@ -2451,6 +4151,23 @@
         }
       }
     },
+    "無法取得目前位置，暫以台北市（預設）的氣溫為準。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't get your location, so Taipei (default) is used for the temperature."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法取得目前位置，暫以台北市（預設）的氣溫為準。"
+          }
+        }
+      }
+    },
     "無法確認" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2481,6 +4198,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "照片"
+          }
+        }
+      }
+    },
+    "照片中的人物被切到頭或腳，已改為完整顯示。建議重拍全身照。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The person is cut off at the head or feet, so the full photo is shown. Consider retaking a full-body photo."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片中的人物被切到頭或腳，已改為完整顯示。建議重拍全身照。"
+          }
+        }
+      }
+    },
+    "照片推測與你提供的洗標資訊不一致，請以原始洗標為準。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The photo guess doesn't match the care label you gave. Follow the original label."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片推測與你提供的洗標資訊不一致，請以原始洗標為準。"
+          }
+        }
+      }
+    },
+    "照片推測與洗標上的成分不一致，請以原始洗標為準。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The photo guess doesn't match the composition on the care label. Follow the original label."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片推測與洗標上的成分不一致，請以原始洗標為準。"
           }
         }
       }
@@ -2570,6 +4338,40 @@
         }
       }
     },
+    "照護資料建議乾洗，旅途中不易清洗，建議少穿或排在最後穿。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care info recommends dry cleaning, which is hard on the road. Wear it sparingly or toward the end of the trip."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照護資料建議乾洗，旅途中不易清洗，建議少穿或排在最後穿。"
+          }
+        }
+      }
+    },
+    "照護資料建議手洗，可在住處用溫和洗劑手洗並晾乾。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care info recommends hand washing. You can hand wash it with mild detergent where you stay and hang it to dry."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照護資料建議手洗，可在住處用溫和洗劑手洗並晾乾。"
+          }
+        }
+      }
+    },
     "熨燙" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2604,6 +4406,23 @@
         }
       }
     },
+    "產生打包清單" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Packing List"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "產生打包清單"
+          }
+        }
+      }
+    },
     "產生照護指南" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2617,6 +4436,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "產生照護指南"
+          }
+        }
+      }
+    },
+    "用推薦取代衣物連結" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace linked garments with this suggestion"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用推薦取代衣物連結"
           }
         }
       }
@@ -2706,6 +4542,57 @@
         }
       }
     },
+    "目前取不到目的地的天氣，請稍後重試。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't get the destination's weather. Please try again later."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前取不到目的地的天氣，請稍後重試。"
+          }
+        }
+      }
+    },
+    "目前沒有網路，無法辨識。連線後可重試失敗的項目。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're offline, so photos can't be analyzed. Reconnect and retry the failed items."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前沒有網路，無法辨識。連線後可重試失敗的項目。"
+          }
+        }
+      }
+    },
+    "目前沒有網路連線，連上網路後請重試。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No internet connection. Connect and try again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前沒有網路連線，連上網路後請重試。"
+          }
+        }
+      }
+    },
     "目前無法產生完整建議，請重試。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2723,6 +4610,57 @@
         }
       }
     },
+    "目的地" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destination"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目的地"
+          }
+        }
+      }
+    },
+    "看不清楚洗標，請對準洗標、補足光線後重拍。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't read the care label. Aim at the label, add light and try again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看不清楚洗標，請對準洗標、補足光線後重拍。"
+          }
+        }
+      }
+    },
+    "看不清楚洗標內容，建議對準洗標、補足光線後重拍。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't read the label. Aim at the label with good light and retake."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看不清楚洗標內容，建議對準洗標、補足光線後重拍。"
+          }
+        }
+      }
+    },
     "看懂你的布料" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2736,6 +4674,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "看懂你的布料"
+          }
+        }
+      }
+    },
+    "確認並套用到洗標內容" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm and apply to care label"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認並套用到洗標內容"
           }
         }
       }
@@ -2774,6 +4729,23 @@
         }
       }
     },
+    "確認衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review garment"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認衣物"
+          }
+        }
+      }
+    },
     "秋" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2787,6 +4759,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "秋"
+          }
+        }
+      }
+    },
+    "移除照片" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove photo"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除照片"
+          }
+        }
+      }
+    },
+    "穿搭推薦" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outfit Suggestion"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "穿搭推薦"
           }
         }
       }
@@ -2808,6 +4814,40 @@
         }
       }
     },
+    "穿過的 OOTD" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Worn in OOTD"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "穿過的 OOTD"
+          }
+        }
+      }
+    },
+    "等待辨識…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting to analyze…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待辨識…"
+          }
+        }
+      }
+    },
     "篩選方式" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2825,6 +4865,23 @@
         }
       }
     },
+    "約會" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "約會"
+          }
+        }
+      }
+    },
     "絲 Silk" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2838,6 +4895,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "絲 Silk"
+          }
+        }
+      }
+    },
+    "絲質材質較脆弱，旅途中盡量少洗，必要時溫和手洗、不要擰乾。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silk is delicate: wash as little as possible while traveling, and hand wash gently without wringing if needed."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "絲質材質較脆弱，旅途中盡量少洗，必要時溫和手洗、不要擰乾。"
           }
         }
       }
@@ -2944,6 +5018,23 @@
         }
       }
     },
+    "繼續編輯" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep editing"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續編輯"
+          }
+        }
+      }
+    },
     "羊毛 Wool" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2957,6 +5048,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "羊毛 Wool"
+          }
+        }
+      }
+    },
+    "羊毛材質，旅途中避免機洗與烘乾，建議手洗後平放晾乾，或回家再處理。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wool: avoid machine washing and drying while traveling. Hand wash and dry flat, or wait until you're home."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "羊毛材質，旅途中避免機洗與烘乾，建議手洗後平放晾乾，或回家再處理。"
           }
         }
       }
@@ -2995,6 +5103,74 @@
         }
       }
     },
+    "行程 %lld 天，下列衣物可在旅途中就地清洗：%@。晚上洗好、隔天晾乾，可以少帶幾件。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For a %lld-day trip, these can be washed on the road: %@. Wash in the evening and dry overnight so you can pack fewer."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行程 %lld 天，下列衣物可在旅途中就地清洗：%@。晚上洗好、隔天晾乾，可以少帶幾件。"
+          }
+        }
+      }
+    },
+    "衣櫃中可能是這件，請確認：" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This might be it in your wardrobe. Please confirm:"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃中可能是這件，請確認："
+          }
+        }
+      }
+    },
+    "衣櫃中已找不到這件衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This garment is no longer in your wardrobe"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃中已找不到這件衣物"
+          }
+        }
+      }
+    },
+    "衣櫃中沒有對應的衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No matching garment in your wardrobe"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃中沒有對應的衣物"
+          }
+        }
+      }
+    },
     "衣櫃是空的" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3008,6 +5184,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "衣櫃是空的"
+          }
+        }
+      }
+    },
+    "衣櫃有新增或修改衣物，可以重新比對，結果會涵蓋最新的衣櫃。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wardrobe has changed. Match again to include the latest items."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃有新增或修改衣物，可以重新比對，結果會涵蓋最新的衣櫃。"
+          }
+        }
+      }
+    },
+    "衣櫃裡已有這張照片" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This photo is already in your wardrobe"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃裡已有這張照片"
+          }
+        }
+      }
+    },
+    "衣櫃裡沒有上衣，建議補充上衣" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wardrobe has no tops. Consider adding some."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃裡沒有上衣，建議補充上衣"
+          }
+        }
+      }
+    },
+    "衣櫃裡沒有褲子或裙子，建議補充" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wardrobe has no pants or skirts. Consider adding some."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃裡沒有褲子或裙子，建議補充"
+          }
+        }
+      }
+    },
+    "衣櫃裡的衣物還不夠搭出一套。至少需要一件上衣加一件褲子或裙子，或是一件洋裝。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wardrobe doesn't have enough pieces for an outfit yet. You need at least a top plus pants or a skirt, or a dress."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃裡的衣物還不夠搭出一套。至少需要一件上衣加一件褲子或裙子，或是一件洋裝。"
+          }
+        }
+      }
+    },
+    "衣櫃還沒有衣物，請先新增衣物再產生打包清單。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wardrobe is empty. Add some garments before creating a packing list."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃還沒有衣物，請先新增衣物再產生打包清單。"
           }
         }
       }
@@ -3042,6 +5320,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "衣物名稱（必填）"
+          }
+        }
+      }
+    },
+    "衣物有洗標就打開開關" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on the switch if the garment has a label"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣物有洗標就打開開關"
           }
         }
       }
@@ -3131,6 +5426,23 @@
         }
       }
     },
+    "補充資訊（品牌、已知成分等，可不填）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extra info (brand, known content, optional)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "補充資訊（品牌、已知成分等，可不填）"
+          }
+        }
+      }
+    },
     "褲子" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3144,6 +5456,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "褲子"
+          }
+        }
+      }
+    },
+    "褲子或裙子不足，建議再補充約 %lld 件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough pants or skirts. Consider adding about %lld more."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "褲子或裙子不足，建議再補充約 %lld 件"
+          }
+        }
+      }
+    },
+    "要帶的衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What to Pack"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要帶的衣物"
+          }
+        }
+      }
+    },
+    "要拍衣服照片一起存進衣櫃嗎？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a garment photo and save both to your wardrobe?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要拍衣服照片一起存進衣櫃嗎？"
           }
         }
       }
@@ -3195,6 +5558,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "註冊"
+          }
+        }
+      }
+    },
+    "請先取得或輸入氣溫。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get or enter the temperature first."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先取得或輸入氣溫。"
+          }
+        }
+      }
+    },
+    "請先拍或選衣物照片。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take or choose a garment photo first."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先拍或選衣物照片。"
+          }
+        }
+      }
+    },
+    "請先拍或選衣物照片與洗標照片，才能開始分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take or choose both the garment and care label photos to start analysis."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先拍或選衣物照片與洗標照片，才能開始分析。"
+          }
+        }
+      }
+    },
+    "請先搜尋並選擇目的地。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for and choose a destination first."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先搜尋並選擇目的地。"
           }
         }
       }
@@ -3369,6 +5800,40 @@
         }
       }
     },
+    "資訊不足，建議以保守方式照護，或補充洗標資訊後重新分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough information. Care for it conservatively, or add care label details and analyze again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "資訊不足，建議以保守方式照護，或補充洗標資訊後重新分析。"
+          }
+        }
+      }
+    },
+    "資訊不足，建議以保守方式照護，或補拍洗標後重新分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough information. Care for it conservatively, or add a care label photo and analyze again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "資訊不足，建議以保守方式照護，或補拍洗標後重新分析。"
+          }
+        }
+      }
+    },
     "輸入材質名稱" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3382,6 +5847,67 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "輸入材質名稱"
+          }
+        }
+      }
+    },
+    "輸入洗標上的材質或照護文字" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the material or care text on the label"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入洗標上的材質或照護文字"
+          }
+        }
+      }
+    },
+    "輸入目的地與日期，讓 AI 從衣櫃幫你挑衣服。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a destination and dates, and AI will pick clothes from your wardrobe."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入目的地與日期，讓 AI 從衣櫃幫你挑衣服。"
+          }
+        }
+      }
+    },
+    "辨識中 %@ / %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "辨識中 %1$@ / %2$@"
+          }
+        }
+      }
+    },
+    "辨識中 %lld / %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyzing %lld / %lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辨識中 %lld / %lld"
           }
         }
       }
@@ -3403,6 +5929,40 @@
         }
       }
     },
+    "辨識結果" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan result"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辨識結果"
+          }
+        }
+      }
+    },
+    "辨識結果可能有誤，請對照原始洗標確認後再套用。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The result may be wrong. Check it against the original label before applying."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辨識結果可能有誤，請對照原始洗標確認後再套用。"
+          }
+        }
+      }
+    },
     "返回登入" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3416,6 +5976,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "返回登入"
+          }
+        }
+      }
+    },
+    "這件衣物有洗標" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This garment has a care label"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這件衣物有洗標"
           }
         }
       }
@@ -3437,6 +6014,23 @@
         }
       }
     },
+    "這天已有穿搭紀錄" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This day already has an outfit entry"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這天已有穿搭紀錄"
+          }
+        }
+      }
+    },
     "這套穿搭的衣物" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3450,6 +6044,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這套穿搭的衣物"
+          }
+        }
+      }
+    },
+    "這張照片只有洗標。洗標不能單獨存進衣櫃，需要綁定在一件衣服上。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This photo shows only a care label. A label can't be saved on its own; it has to be bound to a garment."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這張照片只有洗標。洗標不能單獨存進衣櫃，需要綁定在一件衣服上。"
+          }
+        }
+      }
+    },
+    "這張照片與清單中的另一張重複" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This photo duplicates another one in the list"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這張照片與清單中的另一張重複"
           }
         }
       }
@@ -3471,6 +6099,23 @@
         }
       }
     },
+    "這是洗標，請單獨用 Scan 掃描並綁定衣服" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is a care label. Scan it on its own in Scan and bind it to a garment."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是洗標，請單獨用 Scan 掃描並綁定衣服"
+          }
+        }
+      }
+    },
     "通風晾曬" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3484,6 +6129,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "通風晾曬"
+          }
+        }
+      }
+    },
+    "連線逾時，請稍後重試。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The connection timed out. Please try again later."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連線逾時，請稍後重試。"
+          }
+        }
+      }
+    },
+    "運動" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workout"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動"
+          }
+        }
+      }
+    },
+    "選「否」會丟掉這張照片，不會存任何東西。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choosing No discards this photo and saves nothing."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選「否」會丟掉這張照片，不會存任何東西。"
           }
         }
       }
@@ -3522,6 +6218,91 @@
         }
       }
     },
+    "還沒有連結的 OOTD。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No linked OOTD yet."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還沒有連結的 OOTD。"
+          }
+        }
+      }
+    },
+    "部分日期取不到天氣資料。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weather data is unavailable for some dates."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分日期取不到天氣資料。"
+          }
+        }
+      }
+    },
+    "部分日期超出預報範圍，標示「估計」的日子取自去年同期的天氣，僅供參考。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some dates are beyond the forecast range. Days marked “Estimate” use last year's weather for the same dates and are for reference only."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分日期超出預報範圍，標示「估計」的日子取自去年同期的天氣，僅供參考。"
+          }
+        }
+      }
+    },
+    "都不是" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of these"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "都不是"
+          }
+        }
+      }
+    },
+    "重新比對衣櫃" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match again"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新比對衣櫃"
+          }
+        }
+      }
+    },
     "重新產生指南" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3535,6 +6316,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新產生指南"
+          }
+        }
+      }
+    },
+    "重試" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重試"
+          }
+        }
+      }
+    },
+    "重試全部失敗的項目（%lld）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry all failed items (%lld)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重試全部失敗的項目（%lld）"
           }
         }
       }
@@ -3590,6 +6405,23 @@
         }
       }
     },
+    "關閉" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
+          }
+        }
+      }
+    },
     "除毛球" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3603,6 +6435,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "除毛球"
+          }
+        }
+      }
+    },
+    "需特別照護：%@。旅途中避免機洗，建議少量攜帶或安排在行程尾段穿。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs special care: %@. Avoid machine washing on the road; pack few or wear them late in the trip."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需特別照護：%@。旅途中避免機洗，建議少量攜帶或安排在行程尾段穿。"
+          }
+        }
+      }
+    },
+    "預計有 %lld 天降雨或降雪，建議攜帶雨傘或輕便雨衣" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rain or snow is expected on %lld days. Bring an umbrella or a light rain jacket."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預計有 %lld 天降雨或降雪，建議攜帶雨傘或輕便雨衣"
+          }
+        }
+      }
+    },
+    "預設不匯入" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skipped by default"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預設不匯入"
           }
         }
       }
@@ -3654,6 +6537,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "類型"
+          }
+        }
+      }
+    },
+    "顯示原圖" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show original"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示原圖"
+          }
+        }
+      }
+    },
+    "點一下今天的格子，記錄第一套穿搭。AI 會比對照片中的衣服與你的衣櫃。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap today to log your first outfit. AI will match the garments in the photo with your wardrobe."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下今天的格子，記錄第一套穿搭。AI 會比對照片中的衣服與你的衣櫃。"
+          }
+        }
+      }
+    },
+    "點一下放大" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to enlarge"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下放大"
           }
         }
       }
@@ -3722,2896 +6656,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "點選衣物即可放大檢視"
-          }
-        }
-      }
-    },
-    "看不清楚洗標，請對準洗標、補足光線後重拍。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Can't read the care label. Aim at the label, add light and try again."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "看不清楚洗標，請對準洗標、補足光線後重拍。"
-          }
-        }
-      }
-    },
-    "掃描洗標" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scan care label"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "掃描洗標"
-          }
-        }
-      }
-    },
-    "拍下洗標，AI 會辨識文字與洗滌符號。照片會上傳給 AI（Google Gemini）分析。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photograph the care label and AI will read the text and washing symbols. The photo is uploaded to AI (Google Gemini)."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拍下洗標，AI 會辨識文字與洗滌符號。照片會上傳給 AI（Google Gemini）分析。"
-          }
-        }
-      }
-    },
-    "辨識結果" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scan result"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "辨識結果"
-          }
-        }
-      }
-    },
-    "成分：%@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Composition: %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "成分：%@"
-          }
-        }
-      }
-    },
-    "%@：%@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@: %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@：%@"
-          }
-        }
-      }
-    },
-    "辨識結果可能有誤，請對照原始洗標確認後再套用。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The result may be wrong. Check it against the original label before applying."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "辨識結果可能有誤，請對照原始洗標確認後再套用。"
-          }
-        }
-      }
-    },
-    "確認並套用到洗標內容" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Confirm and apply to care label"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確認並套用到洗標內容"
-          }
-        }
-      }
-    },
-    "已套用到洗標內容" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Applied to care label"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已套用到洗標內容"
-          }
-        }
-      }
-    },
-    "洗標文字：%@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Label text: %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "洗標文字：%@"
-          }
-        }
-      }
-    },
-    "AI 判斷：%@・%@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI detected: %@ · %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 判斷：%@・%@"
-          }
-        }
-      }
-    },
-    "未看到洗標" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No label seen"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未看到洗標"
-          }
-        }
-      }
-    },
-    "洗標照片" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Care label photo"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "洗標照片"
-          }
-        }
-      }
-    },
-    "照片推測與洗標上的成分不一致，請以原始洗標為準。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The photo guess doesn't match the composition on the care label. Follow the original label."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "照片推測與洗標上的成分不一致，請以原始洗標為準。"
-          }
-        }
-      }
-    },
-    "移除照片" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove photo"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "移除照片"
-          }
-        }
-      }
-    },
-    "資訊不足，建議以保守方式照護，或補拍洗標後重新分析。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not enough information. Care for it conservatively, or add a care label photo and analyze again."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "資訊不足，建議以保守方式照護，或補拍洗標後重新分析。"
-          }
-        }
-      }
-    },
-    "先拍一張布料近照" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start with a close-up of the fabric"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "先拍一張布料近照"
-          }
-        }
-      }
-    },
-    "把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get close enough to show the weave. A shot of the whole garment makes the AI less sure."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。"
-          }
-        }
-      }
-    },
-    "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Take or choose a close-up photo where the texture is clear. The photo is uploaded to AI (Google Gemini) for analysis."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。"
-          }
-        }
-      }
-    },
-    "照片推測與你提供的洗標資訊不一致，請以原始洗標為準。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The photo guess doesn't match the care label you gave. Follow the original label."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "照片推測與你提供的洗標資訊不一致，請以原始洗標為準。"
-          }
-        }
-      }
-    },
-    "補充資訊（品牌、已知成分等，可不填）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Extra info (brand, known content, optional)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "補充資訊（品牌、已知成分等，可不填）"
-          }
-        }
-      }
-    },
-    "資訊不足，建議以保守方式照護，或補充洗標資訊後重新分析。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not enough information. Care for it conservatively, or add care label details and analyze again."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "資訊不足，建議以保守方式照護，或補充洗標資訊後重新分析。"
-          }
-        }
-      }
-    },
-    "輸入洗標上的材質或照護文字" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter the material or care text on the label"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "輸入洗標上的材質或照護文字"
-          }
-        }
-      }
-    },
-    "這件衣物有洗標" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This garment has a care label"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這件衣物有洗標"
-          }
-        }
-      }
-    },
-    "氣溫地點（選填）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Temperature location (optional)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "氣溫地點（選填）"
-          }
-        }
-      }
-    },
-    "台北市" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taipei"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "台北市"
-          }
-        }
-      }
-    },
-    "台北市（預設）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taipei (default)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "台北市（預設）"
-          }
-        }
-      }
-    },
-    "無法取得目前位置，暫以台北市（預設）的氣溫為準。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't get your location, so Taipei (default) is used for the temperature."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法取得目前位置，暫以台北市（預設）的氣溫為準。"
-          }
-        }
-      }
-    },
-    "儲存後 AI 會辨識照片中的衣服，並比對你的衣櫃。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "After saving, AI will detect the garments in the photo and match them against your wardrobe."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存後 AI 會辨識照片中的衣服，並比對你的衣櫃。"
-          }
-        }
-      }
-    },
-    "點一下今天的格子，記錄第一套穿搭。AI 會比對照片中的衣服與你的衣櫃。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap today to log your first outfit. AI will match the garments in the photo with your wardrobe."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "點一下今天的格子，記錄第一套穿搭。AI 會比對照片中的衣服與你的衣櫃。"
-          }
-        }
-      }
-    },
-    "AI 正在辨識衣物並比對衣櫃" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI is detecting garments and checking your wardrobe"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 正在辨識衣物並比對衣櫃"
-          }
-        }
-      }
-    },
-    "AI 找到的對應衣物需要你確認後才會連結。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Matches found by AI are only linked after you confirm them."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 找到的對應衣物需要你確認後才會連結。"
-          }
-        }
-      }
-    },
-    "比對衣櫃" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Match with wardrobe"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "比對衣櫃"
-          }
-        }
-      }
-    },
-    "衣櫃有新增或修改衣物，可以重新比對，結果會涵蓋最新的衣櫃。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your wardrobe has changed. Match again to include the latest items."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣櫃有新增或修改衣物，可以重新比對，結果會涵蓋最新的衣櫃。"
-          }
-        }
-      }
-    },
-    "重新比對衣櫃" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Match again"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重新比對衣櫃"
-          }
-        }
-      }
-    },
-    "已連結衣櫃衣物" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Linked wardrobe item"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已連結衣櫃衣物"
-          }
-        }
-      }
-    },
-    "衣櫃中可能是這件，請確認：" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This might be it in your wardrobe. Please confirm:"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣櫃中可能是這件，請確認："
-          }
-        }
-      }
-    },
-    "就是這件" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This one"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "就是這件"
-          }
-        }
-      }
-    },
-    "都不是" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None of these"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "都不是"
-          }
-        }
-      }
-    },
-    "取消連結" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlink"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消連結"
-          }
-        }
-      }
-    },
-    "衣櫃中沒有對應的衣物" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No matching garment in your wardrobe"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣櫃中沒有對應的衣物"
-          }
-        }
-      }
-    },
-    "穿過的 OOTD" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Worn in OOTD"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "穿過的 OOTD"
-          }
-        }
-      }
-    },
-    "還沒有連結的 OOTD。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No linked OOTD yet."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "還沒有連結的 OOTD。"
-          }
-        }
-      }
-    },
-    "穿搭推薦" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outfit Suggestion"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "穿搭推薦"
-          }
-        }
-      }
-    },
-    "場合" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Occasion"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "場合"
-          }
-        }
-      }
-    },
-    "場合（選填，例如上班、休閒）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Occasion (optional, e.g. work, casual)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "場合（選填，例如上班、休閒）"
-          }
-        }
-      }
-    },
-    "上班" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Work"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上班"
-          }
-        }
-      }
-    },
-    "休閒" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Casual"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "休閒"
-          }
-        }
-      }
-    },
-    "約會" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "約會"
-          }
-        }
-      }
-    },
-    "運動" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Workout"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "運動"
-          }
-        }
-      }
-    },
-    "正式場合" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Formal"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正式場合"
-          }
-        }
-      }
-    },
-    "推薦今天的穿搭" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggest an outfit"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "推薦今天的穿搭"
-          }
-        }
-      }
-    },
-    "推薦搭配" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggested outfit"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "推薦搭配"
-          }
-        }
-      }
-    },
-    "存成 OOTD" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save as OOTD"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存成 OOTD"
-          }
-        }
-      }
-    },
-    "換一套" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try another"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "換一套"
-          }
-        }
-      }
-    },
-    "關閉" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "關閉"
-          }
-        }
-      }
-    },
-    "這天已有穿搭紀錄" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This day already has an outfit entry"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這天已有穿搭紀錄"
-          }
-        }
-      }
-    },
-    "用推薦取代衣物連結" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replace linked garments with this suggestion"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用推薦取代衣物連結"
-          }
-        }
-      }
-    },
-    "原本的照片會保留，但已連結的衣物會改成這套推薦。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The existing photo is kept, but linked garments will be replaced by this suggestion."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "原本的照片會保留，但已連結的衣物會改成這套推薦。"
-          }
-        }
-      }
-    },
-    "請先取得或輸入氣溫。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get or enter the temperature first."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請先取得或輸入氣溫。"
-          }
-        }
-      }
-    },
-    "衣櫃裡的衣物還不夠搭出一套。至少需要一件上衣加一件褲子或裙子，或是一件洋裝。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your wardrobe doesn't have enough pieces for an outfit yet. You need at least a top plus pants or a skirt, or a dress."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣櫃裡的衣物還不夠搭出一套。至少需要一件上衣加一件褲子或裙子，或是一件洋裝。"
-          }
-        }
-      }
-    },
-    "目前沒有網路連線，連上網路後請重試。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No internet connection. Connect and try again."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目前沒有網路連線，連上網路後請重試。"
-          }
-        }
-      }
-    },
-    "連線逾時，請稍後重試。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The connection timed out. Please try again later."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "連線逾時，請稍後重試。"
-          }
-        }
-      }
-    },
-    "重試" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retry"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試"
-          }
-        }
-      }
-    },
-    "更換照片後，已確認的衣物連結要怎麼處理？" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What should happen to confirmed garment links after changing the photo?"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "更換照片後，已確認的衣物連結要怎麼處理？"
-          }
-        }
-      }
-    },
-    "保留已確認的連結" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep confirmed links"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保留已確認的連結"
-          }
-        }
-      }
-    },
-    "清除所有連結" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear all links"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清除所有連結"
-          }
-        }
-      }
-    },
-    "新照片會重新比對衣櫃。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The new photo will be matched against your wardrobe again."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新照片會重新比對衣櫃。"
-          }
-        }
-      }
-    },
-    "照片中的人物被切到頭或腳，已改為完整顯示。建議重拍全身照。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The person is cut off at the head or feet, so the full photo is shown. Consider retaking a full-body photo."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "照片中的人物被切到頭或腳，已改為完整顯示。建議重拍全身照。"
-          }
-        }
-      }
-    },
-    "套用自動調整" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use auto-fit"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "套用自動調整"
-          }
-        }
-      }
-    },
-    "顯示原圖" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show original"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示原圖"
-          }
-        }
-      }
-    },
-    "旅行打包清單" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Travel Packing List"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "旅行打包清單"
-          }
-        }
-      }
-    },
-    "依目的地天氣與衣櫃，挑出要帶的衣物" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pick what to pack from your wardrobe based on the destination's weather"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "依目的地天氣與衣櫃，挑出要帶的衣物"
-          }
-        }
-      }
-    },
-    "新增打包清單" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New Packing List"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新增打包清單"
-          }
-        }
-      }
-    },
-    "尚無打包清單" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No packing lists yet"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "尚無打包清單"
-          }
-        }
-      }
-    },
-    "輸入目的地與日期，讓 AI 從衣櫃幫你挑衣服。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter a destination and dates, and AI will pick clothes from your wardrobe."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "輸入目的地與日期，讓 AI 從衣櫃幫你挑衣服。"
-          }
-        }
-      }
-    },
-    "刪除這份打包清單？" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete this packing list?"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "刪除這份打包清單？"
-          }
-        }
-      }
-    },
-    "已打包 %lld / %lld 件・%lld 天" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld of %lld packed · %lld days"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已打包 %lld / %lld 件・%lld 天"
-          }
-        }
-      }
-    },
-    "產生打包清單" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create Packing List"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "產生打包清單"
-          }
-        }
-      }
-    },
-    "衣櫃還沒有衣物，請先新增衣物再產生打包清單。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your wardrobe is empty. Add some garments before creating a packing list."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣櫃還沒有衣物，請先新增衣物再產生打包清單。"
-          }
-        }
-      }
-    },
-    "目的地" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destination"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目的地"
-          }
-        }
-      }
-    },
-    "搜尋城市或地名" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search for a city or place"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "搜尋城市或地名"
-          }
-        }
-      }
-    },
-    "搜尋" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "搜尋"
-          }
-        }
-      }
-    },
-    "出發日期" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Departure"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "出發日期"
-          }
-        }
-      }
-    },
-    "回程方式" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trip length"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "回程方式"
-          }
-        }
-      }
-    },
-    "回程日期" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Return date"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "回程日期"
-          }
-        }
-      }
-    },
-    "旅行天數" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Number of days"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "旅行天數"
-          }
-        }
-      }
-    },
-    "共 %lld 天" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld days"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "共 %lld 天"
-          }
-        }
-      }
-    },
-    "旅行性質" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type of trip"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "旅行性質"
-          }
-        }
-      }
-    },
-    "旅行性質（選填，例如出差、休閒、戶外）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type of trip (optional, e.g. business, leisure, outdoors)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "旅行性質（選填，例如出差、休閒、戶外）"
-          }
-        }
-      }
-    },
-    "出差" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Business"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "出差"
-          }
-        }
-      }
-    },
-    "戶外" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outdoors"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "戶外"
-          }
-        }
-      }
-    },
-    "海灘度假" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beach holiday"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "海灘度假"
-          }
-        }
-      }
-    },
-    "滑雪" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skiing"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑雪"
-          }
-        }
-      }
-    },
-    "旅行天氣" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trip Weather"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "旅行天氣"
-          }
-        }
-      }
-    },
-    "要帶的衣物" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What to Pack"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "要帶的衣物"
-          }
-        }
-      }
-    },
-    "已打包 %lld / %lld 件" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld of %lld packed"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已打包 %lld / %lld 件"
-          }
-        }
-      }
-    },
-    "估計" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimate"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "估計"
-          }
-        }
-      }
-    },
-    "建議補充" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggested Additions"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "建議補充"
-          }
-        }
-      }
-    },
-    "洗衣與照護提示" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Laundry & Care Tips"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "洗衣與照護提示"
-          }
-        }
-      }
-    },
-    "刪除這份清單" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete This List"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "刪除這份清單"
-          }
-        }
-      }
-    },
-    "衣櫃中已找不到這件衣物" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This garment is no longer in your wardrobe"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣櫃中已找不到這件衣物"
-          }
-        }
-      }
-    },
-    "回程日期不能早於出發日期。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The return date can't be before the departure date."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "回程日期不能早於出發日期。"
-          }
-        }
-      }
-    },
-    "旅行天數最多 %lld 天。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A trip can be at most %lld days."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "旅行天數最多 %lld 天。"
-          }
-        }
-      }
-    },
-    "找不到這個地點，換個名稱再試試。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Place not found. Try a different name."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "找不到這個地點，換個名稱再試試。"
-          }
-        }
-      }
-    },
-    "請先搜尋並選擇目的地。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search for and choose a destination first."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請先搜尋並選擇目的地。"
-          }
-        }
-      }
-    },
-    "搜尋地點失敗，請檢查網路後重試。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Place search failed. Check your connection and try again."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "搜尋地點失敗，請檢查網路後重試。"
-          }
-        }
-      }
-    },
-    "目前取不到目的地的天氣，請稍後重試。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't get the destination's weather. Please try again later."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目前取不到目的地的天氣，請稍後重試。"
-          }
-        }
-      }
-    },
-    "旅行日期超出預報範圍（約 2 週內），以下氣溫與天氣取自去年同期，僅供參考。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The trip dates are beyond the forecast range (about 2 weeks). Temperatures and weather below are from the same dates last year and are for reference only."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "旅行日期超出預報範圍（約 2 週內），以下氣溫與天氣取自去年同期，僅供參考。"
-          }
-        }
-      }
-    },
-    "部分日期超出預報範圍，標示「估計」的日子取自去年同期的天氣，僅供參考。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Some dates are beyond the forecast range. Days marked “Estimate” use last year's weather for the same dates and are for reference only."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "部分日期超出預報範圍，標示「估計」的日子取自去年同期的天氣，僅供參考。"
-          }
-        }
-      }
-    },
-    "部分日期取不到天氣資料。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weather data is unavailable for some dates."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "部分日期取不到天氣資料。"
-          }
-        }
-      }
-    },
-    "衣櫃裡沒有上衣，建議補充上衣" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your wardrobe has no tops. Consider adding some."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣櫃裡沒有上衣，建議補充上衣"
-          }
-        }
-      }
-    },
-    "上衣不足，建議再補充約 %lld 件，或安排在地洗衣" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not enough tops. Consider adding about %lld more, or plan to do laundry on the trip."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上衣不足，建議再補充約 %lld 件，或安排在地洗衣"
-          }
-        }
-      }
-    },
-    "衣櫃裡沒有褲子或裙子，建議補充" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your wardrobe has no pants or skirts. Consider adding some."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣櫃裡沒有褲子或裙子，建議補充"
-          }
-        }
-      }
-    },
-    "褲子或裙子不足，建議再補充約 %lld 件" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not enough pants or skirts. Consider adding about %lld more."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "褲子或裙子不足，建議再補充約 %lld 件"
-          }
-        }
-      }
-    },
-    "天氣偏涼或早晚溫差大，建議帶一件外套（衣櫃目前沒有外套）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It will be cool or the temperature swing is large, so bring a jacket (your wardrobe has none)."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "天氣偏涼或早晚溫差大，建議帶一件外套（衣櫃目前沒有外套）"
-          }
-        }
-      }
-    },
-    "預計有 %lld 天降雨或降雪，建議攜帶雨傘或輕便雨衣" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rain or snow is expected on %lld days. Bring an umbrella or a light rain jacket."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "預計有 %lld 天降雨或降雪，建議攜帶雨傘或輕便雨衣"
-          }
-        }
-      }
-    },
-    "照護資料建議乾洗，旅途中不易清洗，建議少穿或排在最後穿。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Care info recommends dry cleaning, which is hard on the road. Wear it sparingly or toward the end of the trip."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "照護資料建議乾洗，旅途中不易清洗，建議少穿或排在最後穿。"
-          }
-        }
-      }
-    },
-    "羊毛材質，旅途中避免機洗與烘乾，建議手洗後平放晾乾，或回家再處理。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wool: avoid machine washing and drying while traveling. Hand wash and dry flat, or wait until you're home."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "羊毛材質，旅途中避免機洗與烘乾，建議手洗後平放晾乾，或回家再處理。"
-          }
-        }
-      }
-    },
-    "絲質材質較脆弱，旅途中盡量少洗，必要時溫和手洗、不要擰乾。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Silk is delicate: wash as little as possible while traveling, and hand wash gently without wringing if needed."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "絲質材質較脆弱，旅途中盡量少洗，必要時溫和手洗、不要擰乾。"
-          }
-        }
-      }
-    },
-    "照護資料建議手洗，可在住處用溫和洗劑手洗並晾乾。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Care info recommends hand washing. You can hand wash it with mild detergent where you stay and hang it to dry."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "照護資料建議手洗，可在住處用溫和洗劑手洗並晾乾。"
-          }
-        }
-      }
-    },
-    "行程 %lld 天，下列衣物可在旅途中就地清洗：%@。晚上洗好、隔天晾乾，可以少帶幾件。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For a %lld-day trip, these can be washed on the road: %@. Wash in the evening and dry overnight so you can pack fewer."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "行程 %lld 天，下列衣物可在旅途中就地清洗：%@。晚上洗好、隔天晾乾，可以少帶幾件。"
-          }
-        }
-      }
-    },
-    "需特別照護：%@。旅途中避免機洗，建議少量攜帶或安排在行程尾段穿。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Needs special care: %@. Avoid machine washing on the road; pack few or wear them late in the trip."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需特別照護：%@。旅途中避免機洗，建議少量攜帶或安排在行程尾段穿。"
-          }
-        }
-      }
-    },
-    "批次匯入" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Batch import"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "批次匯入"
-          }
-        }
-      }
-    },
-    "一次匯入多件衣物" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import many garments at once"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一次匯入多件衣物"
-          }
-        }
-      }
-    },
-    "從相簿選擇照片" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose photos from library"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "從相簿選擇照片"
-          }
-        }
-      }
-    },
-    "最多 %lld 張" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Up to %lld photos"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最多 %lld 張"
-          }
-        }
-      }
-    },
-    "儲存 (%lld)" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save (%lld)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存 (%lld)"
-          }
-        }
-      }
-    },
-    "放棄這次匯入？" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discard this import?"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "放棄這次匯入？"
-          }
-        }
-      }
-    },
-    "放棄並離開" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discard and leave"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "放棄並離開"
-          }
-        }
-      }
-    },
-    "繼續編輯" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep editing"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "繼續編輯"
-          }
-        }
-      }
-    },
-    "尚未儲存的照片與辨識結果會被捨棄。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photos and results that haven't been saved will be discarded."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "尚未儲存的照片與辨識結果會被捨棄。"
-          }
-        }
-      }
-    },
-    "目前沒有網路，無法辨識。連線後可重試失敗的項目。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You're offline, so photos can't be analyzed. Reconnect and retry the failed items."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目前沒有網路，無法辨識。連線後可重試失敗的項目。"
-          }
-        }
-      }
-    },
-    "辨識中 %lld / %lld" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Analyzing %lld / %lld"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "辨識中 %lld / %lld"
-          }
-        }
-      }
-    },
-    "重試全部失敗的項目（%lld）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retry all failed items (%lld)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重試全部失敗的項目（%lld）"
-          }
-        }
-      }
-    },
-    "AI 辨識的材質只是依照片推測，請在每件衣物的編輯頁自行確認。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Materials from AI are only guesses from the photo. Confirm each one on its edit page."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 辨識的材質只是依照片推測，請在每件衣物的編輯頁自行確認。"
-          }
-        }
-      }
-    },
-    "再加入照片（還可加 %lld 張）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add more photos (%lld more allowed)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再加入照片（還可加 %lld 張）"
-          }
-        }
-      }
-    },
-    "讀取照片中…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loading photo…"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "讀取照片中…"
-          }
-        }
-      }
-    },
-    "等待辨識…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting to analyze…"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "等待辨識…"
-          }
-        }
-      }
-    },
-    "AI 辨識中…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI is analyzing…"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 辨識中…"
-          }
-        }
-      }
-    },
-    "未命名" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Untitled"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未命名"
-          }
-        }
-      }
-    },
-    "衣櫃裡已有這張照片" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This photo is already in your wardrobe"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣櫃裡已有這張照片"
-          }
-        }
-      }
-    },
-    "這張照片與清單中的另一張重複" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This photo duplicates another one in the list"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這張照片與清單中的另一張重複"
-          }
-        }
-      }
-    },
-    "預設不匯入" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skipped by default"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "預設不匯入"
-          }
-        }
-      }
-    },
-    "仍要匯入" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import anyway"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仍要匯入"
-          }
-        }
-      }
-    },
-    "材質已確認" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Material confirmed"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "材質已確認"
-          }
-        }
-      }
-    },
-    "材質待確認" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Material not confirmed"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "材質待確認"
-          }
-        }
-      }
-    },
-    "確認衣物" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Review garment"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確認衣物"
-          }
-        }
-      }
-    },
-    "從匯入清單移除" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove from import"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "從匯入清單移除"
-          }
-        }
-      }
-    },
-    "材質由 AI 依照片推測，請確認後再勾選。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The material is an AI guess from the photo. Check it before ticking the box."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "材質由 AI 依照片推測，請確認後再勾選。"
-          }
-        }
-      }
-    },
-    "儲存失敗，清單已保留，請重試。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't save. Your list is kept — please try again."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存失敗，清單已保留，請重試。"
-          }
-        }
-      }
-    },
-    "完成" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "完成"
-          }
-        }
-      }
-    },
-    "拍一張或選一張衣物照片，衣物有洗標的話打開「有洗標」並補上洗標照片。洗標會綁定在這件衣物上。照片會上傳給 AI（Google Gemini）分析。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Take or choose a garment photo. If it has a care label, turn on \"Has care label\" and add the label photo too. The label is bound to this garment. Photos are uploaded to AI (Google Gemini) for analysis."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拍一張或選一張衣物照片，衣物有洗標的話打開「有洗標」並補上洗標照片。洗標會綁定在這件衣物上。照片會上傳給 AI（Google Gemini）分析。"
-          }
-        }
-      }
-    },
-    "衣物有洗標就打開開關" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn on the switch if the garment has a label"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "衣物有洗標就打開開關"
-          }
-        }
-      }
-    },
-    "沒有洗標只要衣物照片；有洗標要衣物與洗標照片都拍，洗標會綁定在這件衣物上。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Without a label you only need the garment photo. With a label, take both photos; the label is bound to that garment."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "沒有洗標只要衣物照片；有洗標要衣物與洗標照片都拍，洗標會綁定在這件衣物上。"
-          }
-        }
-      }
-    },
-    "洗標照片已帶入，請再拍或選衣物照片，洗標會綁定在這件衣物上。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Care label photo added. Now take or choose the garment photo; the label will be bound to that garment."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "洗標照片已帶入，請再拍或選衣物照片，洗標會綁定在這件衣物上。"
-          }
-        }
-      }
-    },
-    "請先拍或選衣物照片與洗標照片，才能開始分析。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Take or choose both the garment and care label photos to start analysis."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請先拍或選衣物照片與洗標照片，才能開始分析。"
-          }
-        }
-      }
-    },
-    "請先拍或選衣物照片。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Take or choose a garment photo first."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請先拍或選衣物照片。"
-          }
-        }
-      }
-    },
-    "已選「有洗標」，請再拍或選洗標照片。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "\"Has care label\" is on. Take or choose the care label photo too."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已選「有洗標」，請再拍或選洗標照片。"
-          }
-        }
-      }
-    },
-    "洗標判斷結果（AI 推測）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Care label result (AI estimate)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "洗標判斷結果（AI 推測）"
-          }
-        }
-      }
-    },
-    "這張照片只有洗標。洗標不能單獨存進衣櫃，需要綁定在一件衣服上。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This photo shows only a care label. A label can't be saved on its own; it has to be bound to a garment."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這張照片只有洗標。洗標不能單獨存進衣櫃，需要綁定在一件衣服上。"
-          }
-        }
-      }
-    },
-    "看不清楚洗標內容，建議對準洗標、補足光線後重拍。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Can't read the label. Aim at the label with good light and retake."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "看不清楚洗標內容，建議對準洗標、補足光線後重拍。"
-          }
-        }
-      }
-    },
-    "要拍衣服照片一起存進衣櫃嗎？" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a garment photo and save both to your wardrobe?"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "要拍衣服照片一起存進衣櫃嗎？"
-          }
-        }
-      }
-    },
-    "選「否」會丟掉這張照片，不會存任何東西。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choosing No discards this photo and saves nothing."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選「否」會丟掉這張照片，不會存任何東西。"
-          }
-        }
-      }
-    },
-    "是，拍衣服照片一起存" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yes, add a garment photo"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "是，拍衣服照片一起存"
-          }
-        }
-      }
-    },
-    "否，不存了" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No, don't save"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "否，不存了"
-          }
-        }
-      }
-    },
-    "洗標照片，點兩下放大" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Care label photo, double-tap to enlarge"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "洗標照片，點兩下放大"
-          }
-        }
-      }
-    },
-    "點一下放大" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap to enlarge"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "點一下放大"
-          }
-        }
-      }
-    },
-    "每張照片只能是一件衣物。洗標請改用 Scan 單獨掃描並綁定衣服。AI 會自動辨識，你可以逐件確認後再一起存入衣櫃。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Each photo must be one garment. To scan a care label, use Scan and bind it to a garment. AI identifies them automatically; review each one, then save them all to your wardrobe together."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每張照片只能是一件衣物。洗標請改用 Scan 單獨掃描並綁定衣服。AI 會自動辨識，你可以逐件確認後再一起存入衣櫃。"
-          }
-        }
-      }
-    },
-    "這是洗標，請單獨用 Scan 掃描並綁定衣服" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This is a care label. Scan it on its own in Scan and bind it to a garment."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這是洗標，請單獨用 Scan 掃描並綁定衣服"
           }
         }
       }
