@@ -190,12 +190,10 @@ struct GarmentDetailView: View {
 
     private func delete() {
         isDeleted = true
-        context.delete(garment)
         do {
-            try context.save()
+            try GarmentDeletion.delete([garment], in: context)
             dismiss()
         } catch {
-            context.rollback()
             isDeleted = false
             model.errorMessage = String(localized: "刪除失敗，請重試。")
         }
