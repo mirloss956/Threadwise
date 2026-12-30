@@ -21,7 +21,7 @@ struct ThreadwiseApp: App {
                 .tint(AppColors.charcoal)
                 .preferredColorScheme(.light)
         }
-        .modelContainer(for: [Garment.self, FabricAnalysis.self, CareGuide.self, CareRecord.self, OutfitEntry.self])
+        .modelContainer(for: [Garment.self, FabricAnalysis.self, CareGuide.self, CareRecord.self, OutfitEntry.self, TravelPackingList.self])
     }
 }
 

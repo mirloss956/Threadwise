@@ -63,6 +63,12 @@
 		A10000000000000000000002 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000002 /* FirebaseAuth */; };
 		A10000000000000000000003 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000003 /* FirebaseAILogic */; };
 		A10000000000000000000004 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000004 /* FirebaseAppCheck */; };
+		4BB3321130D8DA44000F8B02 /* TravelPackingList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3320130D8DA44000F8B01 /* TravelPackingList.swift */; };
+		4BB3321230D8DA44000F8B02 /* TravelService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3320230D8DA44000F8B01 /* TravelService.swift */; };
+		4BB3321330D8DA44000F8B02 /* TravelPackingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3320330D8DA44000F8B01 /* TravelPackingViewModel.swift */; };
+		4BB3321430D8DA44000F8B02 /* TravelPackingHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3320430D8DA44000F8B01 /* TravelPackingHomeView.swift */; };
+		4BB3321530D8DA44000F8B02 /* NewTravelPackingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3320530D8DA44000F8B01 /* NewTravelPackingView.swift */; };
+		4BB3321630D8DA44000F8B02 /* TravelPackingDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3320630D8DA44000F8B01 /* TravelPackingDetailView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -119,6 +125,12 @@
 		4BB3311330D9385D000F817D /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		4BB3311430D9385D000F817D /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		A20000000000000000000001 /* Threadwise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Threadwise.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4BB3320130D8DA44000F8B01 /* TravelPackingList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelPackingList.swift; sourceTree = "<group>"; };
+		4BB3320230D8DA44000F8B01 /* TravelService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelService.swift; sourceTree = "<group>"; };
+		4BB3320330D8DA44000F8B01 /* TravelPackingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelPackingViewModel.swift; sourceTree = "<group>"; };
+		4BB3320430D8DA44000F8B01 /* TravelPackingHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelPackingHomeView.swift; sourceTree = "<group>"; };
+		4BB3320530D8DA44000F8B01 /* NewTravelPackingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewTravelPackingView.swift; sourceTree = "<group>"; };
+		4BB3320630D8DA44000F8B01 /* TravelPackingDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelPackingDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -171,6 +183,7 @@
 				4BB330AE30D4D99D000F817D /* FabricAnalysis.swift */,
 				4BB330AF30D4D99D000F817D /* Garment.swift */,
 				4BB330FC30D8D8BD000F817D /* OutfitEntry.swift */,
+				4BB3320130D8DA44000F8B01 /* TravelPackingList.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -192,6 +205,7 @@
 				4BB330B430D4D99D000F817D /* GeminiService.swift */,
 				4BB330B530D4D99D000F817D /* ImageService.swift */,
 				4BB330FE30D8D8CA000F817D /* WeatherService.swift */,
+				4BB3320230D8DA44000F8B01 /* TravelService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -216,6 +230,7 @@
 				4BB330BE30D4D99D000F817D /* WardrobeViewModel.swift */,
 				4BB3310030D8D8D2000F817D /* OutfitViewModel.swift */,
 				4BB3310F30D8DA44000F8A02 /* OutfitRecommendationViewModel.swift */,
+				4BB3320330D8DA44000F8B01 /* TravelPackingViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -268,6 +283,7 @@
 				4BB330CB30D4D99D000F817D /* Scan */,
 				4BB330D030D4D99D000F817D /* Wardrobe */,
 				4BB3310630D8DA10000F817D /* Outfit */,
+				4BB3322B30D8DA10000F8B03 /* Travel */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -313,6 +329,16 @@
 				A20000000000000000000001 /* Threadwise.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		4BB3322B30D8DA10000F8B03 /* Travel */ = {
+			isa = PBXGroup;
+			children = (
+				4BB3320430D8DA44000F8B01 /* TravelPackingHomeView.swift */,
+				4BB3320530D8DA44000F8B01 /* NewTravelPackingView.swift */,
+				4BB3320630D8DA44000F8B01 /* TravelPackingDetailView.swift */,
+			);
+			path = Travel;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -440,6 +466,12 @@
 				4BB330FD30D8D8BD000F817D /* OutfitEntry.swift in Sources */,
 				4BB3311030D9325B000F817D /* Localization.swift in Sources */,
 				4BB330F630D4D99D000F817D /* CareRecord.swift in Sources */,
+				4BB3321130D8DA44000F8B02 /* TravelPackingList.swift in Sources */,
+				4BB3321230D8DA44000F8B02 /* TravelService.swift in Sources */,
+				4BB3321330D8DA44000F8B02 /* TravelPackingViewModel.swift in Sources */,
+				4BB3321430D8DA44000F8B02 /* TravelPackingHomeView.swift in Sources */,
+				4BB3321530D8DA44000F8B02 /* NewTravelPackingView.swift in Sources */,
+				4BB3321630D8DA44000F8B02 /* TravelPackingDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

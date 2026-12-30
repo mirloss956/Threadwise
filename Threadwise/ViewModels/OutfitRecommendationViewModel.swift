@@ -142,7 +142,7 @@ final class OutfitRecommendationViewModel {
         Constants.categories.firstIndex(of: category) ?? Constants.categories.count
     }
 
-    private static func candidate(_ garment: Garment) -> RecommendationCandidate {
+    static func candidate(_ garment: Garment) -> RecommendationCandidate {
         // 資料中沒有「待洗」旗標，改用「自上次清洗後穿過幾次」提示 AI 避開穿太多次的衣物
         let washedAt = garment.latestWashRecord?.date ?? .distantPast
         let wears = garment.sortedOutfits.filter { $0.date > washedAt }.count
