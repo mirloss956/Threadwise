@@ -3,11 +3,18 @@ import SwiftUI
 import TipKit
 
 struct WardrobeView: View {
+    @Environment(\.modelContext) private var context
     let uid: String
     @Query private var garments: [Garment]
     @State private var model = WardrobeViewModel()
     @State private var isAdding = false
     @State private var isBatchImporting = false
+    @State private var isSelecting = false
+    @State private var checkedIDs: Set<UUID> = []
+    @State private var isConfirmingBatchDelete = false
+    @State private var isDeletingBatch = false
+    @State private var deleteError: String?
+    @State private var deletedCount: Int?
 
     init(uid: String) {
         self.uid = uid
@@ -79,7 +86,9 @@ struct WardrobeView: View {
                     } else {
                         WardrobeRackView(
                             garments: visible,
-                            selectedGarmentID: $model.selectedGarmentID
+                            selectedGarmentID: $model.selectedGarmentID,
+                            isSelecting: isSelecting,
+                            checkedIDs: $checkedIDs
                         )
                         .padding(.bottom, 24)
                     }
@@ -87,21 +96,115 @@ struct WardrobeView: View {
             }
             .editorialBackground()
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("新增衣物", systemImage: "plus") { isAdding = true }
+                if isSelecting {
+                    ToolbarItem(placement: .topBarLeading) {
+                        let allChecked = !visible.isEmpty && visible.allSatisfy { checkedIDs.contains($0.id) }
+                        Button(allChecked ? "取消全選" : "全選") {
+                            if allChecked {
+                                checkedIDs.subtract(visible.map(\.id))
+                            } else {
+                                checkedIDs.formUnion(visible.map(\.id))
+                            }
+                        }
+                        .disabled(visible.isEmpty || isDeletingBatch)
+                    }
+                    ToolbarItem(placement: .principal) {
+                        Text("已選 \(checkedIDs.count) 件")
+                            .font(AppFonts.headline)
+                    }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("完成") { exitSelection() }
+                            .disabled(isDeletingBatch)
+                    }
+                } else {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("新增衣物", systemImage: "plus") { isAdding = true }
+                    }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Menu {
+                            Button("批次匯入", systemImage: "photo.stack") { isBatchImporting = true }
+                            Button("選取", systemImage: "checkmark.circle") {
+                                model.selectedGarmentID = nil
+                                isSelecting = true
+                            }
+                            .disabled(garments.isEmpty)
+                        } label: {
+                            Label("更多", systemImage: "ellipsis.circle")
+                        }
+                    }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("批次匯入", systemImage: "photo.stack") { isBatchImporting = true }
+                if isSelecting {
+                    ToolbarItem(placement: .bottomBar) {
+                        Button("刪除", systemImage: "trash", role: .destructive) {
+                            isConfirmingBatchDelete = true
+                        }
+                        .disabled(checkedIDs.isEmpty || isDeletingBatch)
+                    }
                 }
             }
             .sheet(isPresented: $isAdding) { AddGarmentView(uid: uid) }
             .sheet(isPresented: $isBatchImporting) { BatchImportView(uid: uid) }
+            .confirmationDialog(
+                "刪除 \(checkedIDs.count) 件衣物？",
+                isPresented: $isConfirmingBatchDelete,
+                titleVisibility: .visible
+            ) {
+                Button("刪除衣物與所有紀錄", role: .destructive) { deleteChecked() }
+            } message: {
+                Text("這些衣物的照護指南、照護紀錄、洗標照片，以及與 OOTD 的連結都會一併刪除，且無法復原。")
+            }
+            .alert("刪除失敗，請重試。", isPresented: Binding(
+                get: { deleteError != nil }, set: { if !$0 { deleteError = nil } }
+            )) {
+                Button("好") { deleteError = nil }
+            }
+            .overlay(alignment: .bottom) {
+                if let deletedCount {
+                    Text("已刪除 \(deletedCount) 件衣物")
+                        .font(AppFonts.caption)
+                        .foregroundStyle(AppColors.white)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(AppColors.charcoal)
+                        .padding(.bottom, 24)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                        .accessibilityAddTraits(.updatesFrequently)
+                }
+            }
+            .onChange(of: garments.map(\.id)) { _, allIDs in
+                checkedIDs.formIntersection(allIDs)
+                if garments.isEmpty { isSelecting = false }
+            }
             .onChange(of: visible.map(\.id)) { _, visibleIDs in
                 if let selectedID = model.selectedGarmentID, !visibleIDs.contains(selectedID) {
                     model.selectedGarmentID = nil
                 }
             }
         }
+    }
+
+    private func exitSelection() {
+        isSelecting = false
+        checkedIDs = []
+    }
+
+    private func deleteChecked() {
+        let targets = garments.filter { checkedIDs.contains($0.id) }
+        guard !targets.isEmpty else { return }
+        isDeletingBatch = true
+        do {
+            try GarmentDeletion.delete(targets, in: context)
+            model.selectedGarmentID = nil
+            withAnimation { deletedCount = targets.count }
+            exitSelection()
+            Task {
+                try? await Task.sleep(for: .seconds(2.5))
+                withAnimation { deletedCount = nil }
+            }
+        } catch {
+            deleteError = String(localized: "刪除失敗，請重試。")
+        }
+        isDeletingBatch = false
     }
 
     private func filterButton(_ title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
