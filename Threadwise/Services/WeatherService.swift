@@ -5,6 +5,10 @@ struct DayWeather: Equatable {
     var tempMax: Double
     var tempMin: Double
     var code: Int
+    /// 反向地理編碼出的城市／區名；定位失敗改用預設地點時為 nil
+    var locationName: String? = nil
+    /// 定位失敗，使用預設地點（台北）
+    var isDefaultLocation = false
 }
 
 enum WeatherError: LocalizedError {
@@ -19,7 +23,7 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
     static let shared = WeatherService()
 
     private let manager = CLLocationManager()
-    private var continuation: CheckedContinuation<CLLocationCoordinate2D, Never>?
+    private var continuation: CheckedContinuation<(CLLocationCoordinate2D, Bool), Never>?
     private let fallback = CLLocationCoordinate2D(latitude: 25.033, longitude: 121.565)
 
     override private init() {
@@ -29,7 +33,8 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
     }
 
     func weather(on date: Date) async throws -> DayWeather {
-        let coordinate = await currentCoordinate()
+        let (coordinate, isDefault) = await currentCoordinate()
+        let locationName = isDefault ? nil : await Self.placeName(for: coordinate)
         let day = Self.formatter.string(from: date)
         var components = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!
         components.queryItems = [
@@ -51,22 +56,24 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
                   let low = decoded.daily.temperature_2m_min.first.flatMap({ $0 }) else {
                 throw WeatherError.unavailable
             }
-            return DayWeather(tempMax: high, tempMin: low, code: decoded.daily.weather_code.first.flatMap { $0 } ?? 0)
+            return DayWeather(tempMax: high, tempMin: low, code: decoded.daily.weather_code.first.flatMap { $0 } ?? 0,
+                              locationName: locationName, isDefaultLocation: isDefault)
         } catch {
             throw WeatherError.unavailable
         }
     }
 
-    private func currentCoordinate() async -> CLLocationCoordinate2D {
+    /// 回傳座標與是否為預設地點（台北）
+    private func currentCoordinate() async -> (CLLocationCoordinate2D, Bool) {
         switch manager.authorizationStatus {
         case .denied, .restricted:
-            return fallback
+            return (fallback, true)
         case .notDetermined:
             manager.requestWhenInUseAuthorization()
         default:
             break
         }
-        guard continuation == nil else { return fallback }
+        guard continuation == nil else { return (fallback, true) }
         return await withCheckedContinuation { continuation in
             self.continuation = continuation
             manager.requestLocation()
@@ -81,7 +88,11 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
     private func finish(_ coordinate: CLLocationCoordinate2D?) {
         guard let continuation else { return }
         self.continuation = nil
-        continuation.resume(returning: coordinate ?? fallback)
+        if let coordinate {
+            continuation.resume(returning: (coordinate, false))
+        } else {
+            continuation.resume(returning: (fallback, true))
+        }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
@@ -102,6 +113,18 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
         default:
             break
         }
+    }
+
+    /// 反向地理編碼成「城市 區」；失敗時回傳 nil
+    private static func placeName(for coordinate: CLLocationCoordinate2D) async -> String? {
+        let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        guard let mark = try? await CLGeocoder().reverseGeocodeLocation(location).first else { return nil }
+        let city = mark.locality ?? mark.administrativeArea
+        var parts: [String] = []
+        if let city { parts.append(city) }
+        if let district = mark.subLocality, district != city { parts.append(district) }
+        if parts.isEmpty, let name = mark.name { parts.append(name) }
+        return parts.isEmpty ? nil : parts.joined(separator: " ")
     }
 
     private struct Response: Decodable {

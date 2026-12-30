@@ -18,9 +18,7 @@
         }
       }
     },
-    "%@" : {
-
-    },
+    "%@" : {},
     "%@ · %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4149,6 +4147,210 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "資訊不足，建議以保守方式照護，或補拍洗標後重新分析。"
+          }
+        }
+      }
+    },
+    "先拍一張布料近照" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start with a close-up of the fabric"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先拍一張布料近照"
+          }
+        }
+      }
+    },
+    "把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get close enough to show the weave. A shot of the whole garment makes the AI less sure."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。"
+          }
+        }
+      }
+    },
+    "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take or choose a close-up photo where the texture is clear. The photo is uploaded to AI (Google Gemini) for analysis."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。"
+          }
+        }
+      }
+    },
+    "照片推測與你提供的洗標資訊不一致，請以原始洗標為準。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The photo guess doesn't match the care label you gave. Follow the original label."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片推測與你提供的洗標資訊不一致，請以原始洗標為準。"
+          }
+        }
+      }
+    },
+    "補充資訊（品牌、已知成分等，可不填）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extra info (brand, known content, optional)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "補充資訊（品牌、已知成分等，可不填）"
+          }
+        }
+      }
+    },
+    "資訊不足，建議以保守方式照護，或補充洗標資訊後重新分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough information. Care for it conservatively, or add care label details and analyze again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "資訊不足，建議以保守方式照護，或補充洗標資訊後重新分析。"
+          }
+        }
+      }
+    },
+    "輸入洗標上的材質或照護文字" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the material or care text on the label"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入洗標上的材質或照護文字"
+          }
+        }
+      }
+    },
+    "這件衣物有洗標" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This garment has a care label"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這件衣物有洗標"
+          }
+        }
+      }
+    },
+    "氣溫地點（選填）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperature location (optional)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "氣溫地點（選填）"
+          }
+        }
+      }
+    },
+    "台北" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taipei"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台北"
+          }
+        }
+      }
+    },
+    "台北（預設）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taipei (default)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台北（預設）"
+          }
+        }
+      }
+    },
+    "無法取得目前位置，暫以台北（預設）的氣溫為準。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't get your location, so Taipei (default) is used for the temperature."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法取得目前位置，暫以台北（預設）的氣溫為準。"
           }
         }
       }

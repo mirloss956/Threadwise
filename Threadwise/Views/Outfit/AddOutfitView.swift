@@ -15,6 +15,9 @@ struct AddOutfitView: View {
     @State private var autoMax = ""
     @State private var autoMin = ""
     @State private var weatherCode: Int?
+    @State private var location = ""
+    @State private var autoLocation = ""
+    @State private var locationIsDefault = false
     @State private var model = OutfitViewModel()
     @State private var errorMessage: String?
     @State private var isLoadingPhoto = false
@@ -50,6 +53,12 @@ struct AddOutfitView: View {
                         TextField("最高溫 °C", text: $tempMax).keyboardType(.numbersAndPunctuation)
                         TextField("最低溫 °C", text: $tempMin).keyboardType(.numbersAndPunctuation)
                     }
+                    TextField("氣溫地點（選填）", text: $location)
+                    if locationIsDefault && location == autoLocation {
+                        Text("無法取得目前位置，暫以台北（預設）的氣溫為準。")
+                            .font(AppFonts.caption)
+                            .foregroundStyle(AppColors.taupeText)
+                    }
                     Button {
                         Task { await autoFillWeather() }
                     } label: {
@@ -84,12 +93,20 @@ struct AddOutfitView: View {
 
     /// 使用者手動改過的氣溫，不會被自動結果覆蓋
     private func autoFillWeather() async {
-        guard !manualEdited, let weather = await model.fetchWeather(for: date) else { return }
-        autoMax = String(Int(weather.tempMax.rounded()))
-        autoMin = String(Int(weather.tempMin.rounded()))
-        tempMax = autoMax
-        tempMin = autoMin
-        weatherCode = weather.code
+        let locationEdited = location != autoLocation
+        guard !(manualEdited && locationEdited), let weather = await model.fetchWeather(for: date) else { return }
+        if !manualEdited {
+            autoMax = String(Int(weather.tempMax.rounded()))
+            autoMin = String(Int(weather.tempMin.rounded()))
+            tempMax = autoMax
+            tempMin = autoMin
+            weatherCode = weather.code
+        }
+        if !locationEdited {
+            autoLocation = weather.isDefaultLocation ? String(localized: "台北") : (weather.locationName ?? "")
+            location = autoLocation
+            locationIsDefault = weather.isDefaultLocation
+        }
     }
 
     /// 欄位內容和最後一次自動結果不同，就是使用者手動改過
@@ -103,6 +120,12 @@ struct AddOutfitView: View {
         entry.tempMin = Double(tempMin.trimmingCharacters(in: .whitespaces))
         entry.weatherCode = weatherCode
         entry.weatherIsManual = manualEdited
+        let trimmedLocation = location.trimmingCharacters(in: .whitespacesAndNewlines)
+        if locationIsDefault && location == autoLocation {
+            entry.locationIsDefault = true
+        } else if !trimmedLocation.isEmpty {
+            entry.locationName = trimmedLocation
+        }
 
         // 一天一筆：同一天再記錄就覆蓋舊的照片與設定，衣物關聯重新分析
         let day = entry.date

@@ -16,6 +16,10 @@ final class OutfitEntry {
     var weatherCode: Int?
     /// 氣溫是自動取得還是手動輸入
     var weatherIsManual: Bool
+    /// 取得氣溫的地點（城市／區名）。皆為可選值，舊資料升級後為 nil
+    var locationName: String?
+    /// 定位失敗而改用預設地點（台北）；此時 locationName 為 nil
+    var locationIsDefault: Bool?
     /// notStarted / analyzing / done / failed
     var analysisStatus: String
     var createdAt: Date
@@ -48,6 +52,13 @@ final class OutfitEntry {
         case let (low?, nil): "\(Int(low.rounded()))°"
         default: nil
         }
+    }
+
+    /// 顯示用地點：預設地點會標示「（預設）」；沒有紀錄時為 nil
+    var locationText: String? {
+        if locationIsDefault == true { return String(localized: "台北（預設）") }
+        guard let name = locationName?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else { return nil }
+        return name
     }
 
     /// 月曆格子用的短版：只顯示最高溫
