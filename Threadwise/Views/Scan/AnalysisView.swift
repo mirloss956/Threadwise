@@ -86,3 +86,44 @@ struct AnalysisView: View {
         }
     }
 }
+
+/// 只拍了洗標：一次性判斷結果。洗標不會單獨存進衣櫃，要不要補拍衣服由使用者決定
+struct LabelOnlyResultView: View {
+    @Bindable var model: ScanViewModel
+
+    var body: some View {
+        ScrollView {
+            if let result = model.analysis {
+                VStack(alignment: .leading, spacing: 20) {
+                    GarmentImage(data: model.previewImage).frame(height: 240)
+                    EditorialHeader(
+                        title: MaterialType.displayName(for: result.predictedMaterial),
+                        kicker: "洗標判斷結果（AI 推測）"
+                    )
+                    Text("這張照片只有洗標。洗標不能單獨存進衣櫃，需要綁定在一件衣服上。")
+                        .font(AppFonts.caption)
+                        .foregroundStyle(AppColors.taupeText)
+                    if result.hasCareLabel {
+                        CareInfoSection(kicker: "Care Label", title: "洗標內容", text: result.careLabelText)
+                    } else {
+                        ErrorText(message: "看不清楚洗標內容，建議對準洗標、補足光線後重拍。")
+                    }
+                    CareInfoSection(kicker: "Evidence", title: "辨識依據", text: result.visualEvidence)
+
+                    SectionDivider()
+                    Text("要拍衣服照片一起存進衣櫃嗎？").font(AppFonts.title)
+                    Text("選「否」會丟掉這張照片，不會存任何東西。")
+                        .font(AppFonts.caption)
+                        .foregroundStyle(AppColors.taupeText)
+                    PrimaryButton(title: "是，拍衣服照片一起存") { model.continueWithGarment() }
+                    Button("否，不存了") { model.reset() }
+                        .buttonStyle(SecondaryButtonStyle())
+                }
+                .padding(24)
+            }
+        }
+        .editorialBackground()
+        .navigationTitle("Care Label")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}

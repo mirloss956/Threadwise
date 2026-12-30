@@ -14,6 +14,7 @@
 		4BB330D430D4D99D000F817D /* ThreadwiseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330A330D4D99D000F817D /* ThreadwiseApp.swift */; };
 		4BB330D530D4D99D000F817D /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330C030D4D99D000F817D /* LoginView.swift */; };
 		4BB330D630D4D99D000F817D /* WardrobeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330CF30D4D99D000F817D /* WardrobeView.swift */; };
+		42AC3D18A6FAF0C34574B6CE /* BatchImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A4F150E41EEF926E011EFD6 /* BatchImportView.swift */; };
 		4BB330D730D4D99D000F817D /* ScanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330BD30D4D99D000F817D /* ScanViewModel.swift */; };
 		4BB330D830D4D99D000F817D /* FabricAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330AE30D4D99D000F817D /* FabricAnalysis.swift */; };
 		4BB330D930D4D99D000F817D /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330C130D4D99D000F817D /* RegisterView.swift */; };
@@ -25,6 +26,7 @@
 		4BB330DE30D4D99D00AF1701 /* PhotoAutoFit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330B530D4D99D00AF1702 /* PhotoAutoFit.swift */; };
 		4BB330DF30D4D99D000F817D /* GarmentCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330A830D4D99D000F817D /* GarmentCard.swift */; };
 		4BB330E030D4D99D000F817D /* WardrobeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330BE30D4D99D000F817D /* WardrobeViewModel.swift */; };
+		A328A080BBCA2B48B03925DC /* BatchImportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AA7111AAA2CFB63E6383448 /* BatchImportViewModel.swift */; };
 		4BB330E130D4D99D000F817D /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330A230D4D99D000F817D /* AppState.swift */; };
 		4BB330E230D4D99D000F817D /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330C630D4D99D000F817D /* ProfileView.swift */; };
 		4BB330E330D4D99D000F817D /* CareGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330C930D4D99D000F817D /* CareGuideView.swift */; };
@@ -102,6 +104,7 @@
 		4BB330BC30D4D99D000F817D /* GarmentDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentDetailViewModel.swift; sourceTree = "<group>"; };
 		4BB330BD30D4D99D000F817D /* ScanViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanViewModel.swift; sourceTree = "<group>"; };
 		4BB330BE30D4D99D000F817D /* WardrobeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WardrobeViewModel.swift; sourceTree = "<group>"; };
+		4AA7111AAA2CFB63E6383448 /* BatchImportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchImportViewModel.swift; sourceTree = "<group>"; };
 		4BB330C030D4D99D000F817D /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		4BB330C130D4D99D000F817D /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
 		4BB330C530D4D99D000F817D /* CareHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareHistoryView.swift; sourceTree = "<group>"; };
@@ -113,6 +116,7 @@
 		4BB330CD30D4D99D000F817D /* EditGarmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditGarmentView.swift; sourceTree = "<group>"; };
 		4BB330CE30D4D99D000F817D /* GarmentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentDetailView.swift; sourceTree = "<group>"; };
 		4BB330CF30D4D99D000F817D /* WardrobeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WardrobeView.swift; sourceTree = "<group>"; };
+		8A4F150E41EEF926E011EFD6 /* BatchImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchImportView.swift; sourceTree = "<group>"; };
 		4BB330F730D4E1EB000F817D /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		4BB330F930D50DDB000F817D /* WardrobeRackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WardrobeRackView.swift; sourceTree = "<group>"; };
 		4BB330FC30D8D8BD000F817D /* OutfitEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitEntry.swift; sourceTree = "<group>"; };
@@ -234,6 +238,7 @@
 				4BB330BC30D4D99D000F817D /* GarmentDetailViewModel.swift */,
 				4BB330BD30D4D99D000F817D /* ScanViewModel.swift */,
 				4BB330BE30D4D99D000F817D /* WardrobeViewModel.swift */,
+				4AA7111AAA2CFB63E6383448 /* BatchImportViewModel.swift */,
 				4BB3310030D8D8D2000F817D /* OutfitViewModel.swift */,
 				4BB3310F30D8DA44000F8A02 /* OutfitRecommendationViewModel.swift */,
 				4BB3320330D8DA44000F8B01 /* TravelPackingViewModel.swift */,
@@ -276,6 +281,7 @@
 				4BB330CD30D4D99D000F817D /* EditGarmentView.swift */,
 				4BB330CE30D4D99D000F817D /* GarmentDetailView.swift */,
 				4BB330CF30D4D99D000F817D /* WardrobeView.swift */,
+				8A4F150E41EEF926E011EFD6 /* BatchImportView.swift */,
 				4BB330F930D50DDB000F817D /* WardrobeRackView.swift */,
 			);
 			path = Wardrobe;
@@ -427,6 +433,7 @@
 				4BB330D430D4D99D000F817D /* ThreadwiseApp.swift in Sources */,
 				4BB330D530D4D99D000F817D /* LoginView.swift in Sources */,
 				4BB330D630D4D99D000F817D /* WardrobeView.swift in Sources */,
+				42AC3D18A6FAF0C34574B6CE /* BatchImportView.swift in Sources */,
 				4BB330D730D4D99D000F817D /* ScanViewModel.swift in Sources */,
 				4BB330D830D4D99D000F817D /* FabricAnalysis.swift in Sources */,
 				4BB330D930D4D99D000F817D /* RegisterView.swift in Sources */,
@@ -444,6 +451,7 @@
 				4BB330FA30D50DDB000F817D /* WardrobeRackView.swift in Sources */,
 				4BB330DF30D4D99D000F817D /* GarmentCard.swift in Sources */,
 				4BB330E030D4D99D000F817D /* WardrobeViewModel.swift in Sources */,
+				A328A080BBCA2B48B03925DC /* BatchImportViewModel.swift in Sources */,
 				4BB330E130D4D99D000F817D /* AppState.swift in Sources */,
 				4BB330E230D4D99D000F817D /* ProfileView.swift in Sources */,
 				4BB330E330D4D99D000F817D /* CareGuideView.swift in Sources */,

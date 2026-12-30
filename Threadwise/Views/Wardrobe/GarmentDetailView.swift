@@ -12,6 +12,7 @@ struct GarmentDetailView: View {
     @State private var isAddingRecord = false
     @State private var isConfirmingDelete = false
     @State private var isDeleted = false
+    @State private var isShowingLabelPhoto = false
 
     var body: some View {
         ScrollView {
@@ -28,6 +29,11 @@ struct GarmentDetailView: View {
         }
         .sheet(isPresented: $isEditing) { EditGarmentView(garment: garment) }
         .sheet(isPresented: $isAddingRecord) { AddCareRecordView(garment: garment) }
+        .fullScreenCover(isPresented: $isShowingLabelPhoto) {
+            if let data = garment.careLabelImageData {
+                CareLabelPhotoViewer(data: data)
+            }
+        }
         .confirmationDialog("刪除這件衣物？", isPresented: $isConfirmingDelete, titleVisibility: .visible) {
             Button("刪除衣物與所有紀錄", role: .destructive, action: delete)
         }
@@ -91,6 +97,20 @@ struct GarmentDetailView: View {
             }
             if let label = garment.careLabelText {
                 CareInfoSection(kicker: "Care Label", title: "洗標內容（優先參考）", text: label)
+            }
+            if let labelData = garment.careLabelImageData {
+                VStack(alignment: .leading, spacing: 8) {
+                    SectionDivider()
+                    Text("洗標照片").font(AppFonts.headline)
+                    Button { isShowingLabelPhoto = true } label: {
+                        GarmentImage(data: labelData)
+                            .frame(height: 160)
+                            .clipShape(RoundedRectangle(cornerRadius: 4))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("洗標照片，點兩下放大")
+                    Text("點一下放大").font(AppFonts.caption).foregroundStyle(AppColors.taupeText)
+                }
             }
             if let notes = garment.notes {
                 CareInfoSection(kicker: "Notes", title: "備註", text: notes)
@@ -296,6 +316,40 @@ struct AddCareRecordView: View {
         } catch {
             context.rollback()
             errorMessage = String(localized: "儲存失敗，請重試。")
+        }
+    }
+}
+
+/// 洗標照片全螢幕檢視：可雙指縮放，點「關閉」返回
+private struct CareLabelPhotoViewer: View {
+    @Environment(\.dismiss) private var dismiss
+    let data: Data
+    @State private var scale: CGFloat = 1
+    @State private var baseScale: CGFloat = 1
+
+    var body: some View {
+        ZStack(alignment: .topTrailing) {
+            Color.black.ignoresSafeArea()
+            if let image = UIImage(data: data) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .scaleEffect(scale)
+                    .gesture(
+                        MagnifyGesture()
+                            .onChanged { scale = max(1, min(baseScale * $0.magnification, 5)) }
+                            .onEnded { _ in baseScale = scale }
+                    )
+                    .onTapGesture(count: 2) {
+                        scale = 1
+                        baseScale = 1
+                    }
+                    .accessibilityLabel("洗標照片")
+            }
+            Button("關閉") { dismiss() }
+                .padding(12)
+                .background(.ultraThinMaterial, in: Capsule())
+                .padding()
         }
     }
 }
