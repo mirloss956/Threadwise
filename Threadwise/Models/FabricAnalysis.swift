@@ -36,4 +36,10 @@ struct FabricAnalysisResult: Decodable, Hashable {
     var limitations: [String]
     var needsMoreInfo: Bool
     var conflictsWithLabel: Bool?
+    /// AI 由照片判斷的衣物類型（Constants.categories 其中之一）
+    var category: String
+    /// AI 判斷照片中是否有可讀的洗標
+    var hasCareLabel: Bool
+    /// AI 從洗標照片抄錄的內容，沒有洗標為空字串
+    var careLabelText: String
 }

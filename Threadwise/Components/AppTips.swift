@@ -5,8 +5,8 @@ import TipKit
 /// 想重看的話，刪除 App 重新安裝即可。
 
 struct ScanPhotoTip: Tip {
-    var title: Text { Text("先拍一張布料近照") }
-    var message: Text? { Text("把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。") }
+    var title: Text { Text("拍衣物或洗標都可以") }
+    var message: Text? { Text("只拍衣物、只拍洗標或兩者都拍都行，有洗標的話 AI 會看得更準。") }
     var image: Image? { Image(systemName: "viewfinder") }
 }
 

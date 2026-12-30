@@ -14,53 +14,35 @@ struct ScanView: View {
                     EditorialHeader(
                         title: "看懂你的布料",
                         kicker: "Scan",
-                        subtitle: "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。"
+                        subtitle: "拍一張或選一張衣物或洗標的照片，也可以兩者都給。AI 會自己判斷類型與有沒有洗標。照片會上傳給 AI（Google Gemini）分析。"
                     )
                     TipView(ScanPhotoTip())
 
-                    PhotoSourcePicker(onImageData: { data in
-                        model.setImage(data)
-                    }) {
-                        ZStack {
-                            GarmentImage(data: model.imageData)
-                                .frame(height: 260)
-                            Text(LocalizedStringKey(model.imageData == nil ? "拍照或從相簿選擇照片" : "更換照片"))
-                                .font(AppFonts.headline)
-                                .padding(12)
-                                .background(AppColors.ivory)
-                        }
-                    }
-                    .buttonStyle(.plain)
-
-                    HStack {
-                        Text("衣物類型")
-                        Spacer()
-                        Picker("衣物類型", selection: $model.category) {
-                            ForEach(Constants.categories, id: \.self) { Text($0.localized) }
-                        }
-                    }
-                    SectionDivider()
-                    Toggle("這件衣物有洗標", isOn: $model.hasCareLabel)
-                    if model.hasCareLabel {
-                        TextField("輸入洗標上的材質或照護文字", text: $model.careLabelText, axis: .vertical)
-                            .textFieldStyle(.roundedBorder)
-                    }
-                    CareLabelScanner { result in
-                        model.applyCareLabel(result)
-                    }
-                    TextField("補充資訊（品牌、已知成分等，可不填）", text: $model.notes, axis: .vertical)
-                        .textFieldStyle(.roundedBorder)
+                    ScanPhotoSlot(
+                        title: "衣物照片",
+                        data: model.garmentImage,
+                        onImageData: { model.setGarmentImage($0) },
+                        onRemove: { model.removeGarmentImage() }
+                    )
+                    ScanPhotoSlot(
+                        title: "洗標照片",
+                        data: model.labelImage,
+                        onImageData: { model.setLabelImage($0) },
+                        onRemove: { model.removeLabelImage() }
+                    )
 
                     if let message = model.errorMessage { ErrorText(message: message) }
                     if model.isAnalyzing {
                         LoadingView(message: "正在分析布料，請稍候")
                     }
                     PrimaryButton(
-                        title: model.errorMessage != nil && model.imageData != nil ? "重試分析" : "Analyze Fabric",
+                        title: model.errorMessage != nil && model.canAnalyze ? "重試分析" : "Analyze Fabric",
                         isLoading: model.isAnalyzing
                     ) {
                         Task { await model.analyze() }
                     }
+                    .opacity(model.canAnalyze ? 1 : 0.4)
+                    .disabled(!model.canAnalyze)
                     if model.analysis != nil {
                         Button("回到上次分析結果") { model.path = [.analysis] }
                             .buttonStyle(SecondaryButtonStyle())
@@ -79,6 +61,38 @@ struct ScanView: View {
                     CareGuideView(model: model, uid: uid, onSaved: onSaved)
                 }
             }
+        }
+    }
+}
+
+/// 一個可選的照片欄位：拍照或選照片，已選時可更換或移除
+private struct ScanPhotoSlot: View {
+    let title: LocalizedStringKey
+    let data: Data?
+    let onImageData: (Data) -> Void
+    let onRemove: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(title).font(AppFonts.headline)
+                Spacer()
+                if data != nil {
+                    Button("移除照片", action: onRemove)
+                        .font(AppFonts.caption)
+                }
+            }
+            PhotoSourcePicker(onImageData: { onImageData($0) }) {
+                ZStack {
+                    GarmentImage(data: data)
+                        .frame(height: data == nil ? 120 : 220)
+                    Text(LocalizedStringKey(data == nil ? "拍照或從相簿選擇照片" : "更換照片"))
+                        .font(AppFonts.headline)
+                        .padding(12)
+                        .background(AppColors.ivory)
+                }
+            }
+            .buttonStyle(.plain)
         }
     }
 }
