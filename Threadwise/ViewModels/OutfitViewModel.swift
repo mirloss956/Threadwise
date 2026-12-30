@@ -9,6 +9,9 @@ final class OutfitViewModel {
     var isFetchingWeather = false
     var weatherMessage: String?
 
+    /// 正在比對中的穿搭 id。離開頁面後比對仍在背景進行，重新進入時靠它避免重複觸發
+    private static var running = Set<UUID>()
+
     private let service: FabricAIService
 
     init(service: FabricAIService = AppContainer.aiService) {
@@ -27,12 +30,40 @@ final class OutfitViewModel {
         }
     }
 
+    /// 進入穿搭頁時呼叫：需要時才自動比對。
+    /// 已有結果且照片沒換、或上次失敗（等使用者按重試）、或正在比對中，都不會重複呼叫 AI。
+    func startIfNeeded(_ entry: OutfitEntry, in context: ModelContext) {
+        guard entry.photoData != nil, !Self.running.contains(entry.id) else { return }
+        switch entry.status {
+        case .notStarted, .analyzing:
+            // analyzing 但不在 running 中：上次比對被中斷（例如 app 被關閉），重跑
+            break
+        case .failed:
+            return
+        case .done:
+            // 舊資料沒有指紋時視為有效，補上目前指紋，不重跑
+            if entry.analyzedPhotoFingerprint == nil {
+                entry.analyzedPhotoFingerprint = entry.currentPhotoFingerprint
+                try? context.save()
+                return
+            }
+            guard entry.analyzedPhotoFingerprint != entry.currentPhotoFingerprint else { return }
+        }
+        // 不用 .task：離開頁面時不要取消請求，結果仍會寫入
+        Task { await analyze(entry, in: context) }
+    }
+
     /// 辨識照片中的衣物，並在使用者的衣櫃中找出可能對應的衣物。
     /// 只產生候選，不會自動連結；要使用者確認後才建立連結。
     /// 失敗時保留穿搭紀錄，狀態設為 failed，之後可重新比對。
     func analyze(_ entry: OutfitEntry, in context: ModelContext) async {
-        guard let photo = entry.photoData else { return }
+        guard let photo = entry.photoData, !Self.running.contains(entry.id) else { return }
+        let entryID = entry.id
+        Self.running.insert(entryID)
+        defer { Self.running.remove(entryID) }
+        let fingerprint = entry.currentPhotoFingerprint
         entry.status = .analyzing
+        entry.analysisError = nil
         try? context.save()
         let uid = entry.ownerUID
         let wardrobe = Array(((try? context.fetch(FetchDescriptor<Garment>(
@@ -62,12 +93,31 @@ final class OutfitViewModel {
                     candidateIDs: (item.matchIndexes ?? []).map { wardrobe[$0].id }.filter { !keptIDs.contains($0) }
                 )
             }
+            // 比對期間紀錄被刪除就不再寫入
+            guard entry.modelContext != nil, !entry.isDeleted else { return }
             entry.outfitItems = kept + fresh
+            entry.analyzedPhotoFingerprint = fingerprint
+            entry.analyzedAt = .now
             entry.status = .done
         } catch {
+            guard entry.modelContext != nil, !entry.isDeleted else { return }
+            entry.analysisError = Self.message(for: error)
             entry.status = .failed
         }
         try? context.save()
+    }
+
+    private static func message(for error: Error) -> String {
+        if let urlError = error as? URLError {
+            switch urlError.code {
+            case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed:
+                return String(localized: "目前沒有網路連線，連上網路後請重試。")
+            case .timedOut:
+                return String(localized: "連線逾時，請稍後重試。")
+            default: break
+            }
+        }
+        return String(localized: "衣物辨識失敗，穿搭紀錄已保留。")
     }
 
     /// 使用者確認：把這件衣物與穿搭雙向連結
