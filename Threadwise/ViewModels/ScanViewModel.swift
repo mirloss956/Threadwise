@@ -70,14 +70,14 @@ final class ScanViewModel {
 
     var garmentSlotHint: String? {
         if hasLabelPhoto && garmentImage == nil {
-            return String(localized: "已選「有洗標」，還需要衣物照片，才能分析。")
+            return String(localized: "已選「有洗標」，還需要衣物照片。")
         }
         return nil
     }
 
     var labelSlotHint: String? {
         if hasLabelPhoto && labelImage == nil {
-            return String(localized: "已選「有洗標」，還需要洗標照片，才能分析。")
+            return String(localized: "已選「有洗標」，還需要洗標照片。")
         }
         if isLabelOnlyInput {
             return String(localized: "只有洗標：可以分析，但只是一次性判斷，不會被儲存。要存進衣櫃請再補衣物照片。")

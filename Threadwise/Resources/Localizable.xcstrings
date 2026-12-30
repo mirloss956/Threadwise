@@ -6616,36 +6616,36 @@
         }
       }
     },
-    "已選「有洗標」，還需要衣物照片，才能分析。" : {
+    "已選「有洗標」，還需要衣物照片。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"Has care label\" is on. A garment photo is also needed to analyze."
+            "value" : "\"Has care label\" is on. A garment photo is also needed."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已選「有洗標」，還需要衣物照片，才能分析。"
+            "value" : "已選「有洗標」，還需要衣物照片。"
           }
         }
       }
     },
-    "已選「有洗標」，還需要洗標照片，才能分析。" : {
+    "已選「有洗標」，還需要洗標照片。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"Has care label\" is on. A care label photo is also needed to analyze."
+            "value" : "\"Has care label\" is on. A care label photo is also needed."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已選「有洗標」，還需要洗標照片，才能分析。"
+            "value" : "已選「有洗標」，還需要洗標照片。"
           }
         }
       }
