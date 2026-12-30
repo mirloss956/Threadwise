@@ -80,8 +80,8 @@ enum ImageService {
 
     private static func cacheKey(for data: Data, strength: Int) -> String {
         let digest = SHA256.hash(data: data)
-        // v4：新版去背演算法，舊版（v3）快取不再沿用
-        return "v4_s\(max(0, min(2, strength)))_" + digest.map { String(format: "%02x", $0) }.joined()
+        // v5：修正去背回歸（v4 會把貼邊衣物誤判成背景），舊版快取全部作廢
+        return "v5_s\(max(0, min(2, strength)))_" + digest.map { String(format: "%02x", $0) }.joined()
     }
 }
 
@@ -220,8 +220,16 @@ private actor GarmentCutoutCache {
                         faces: faces,
                         pose: pose
                     ) ?? renderedCG
-                    if cleaned.width == width, cleaned.height == height {
-                        mask = CutoutRefiner.alphaChannel(of: cleaned)
+                    // 若去除人物部位後面積驟降（超過一半），視為誤刪，改用未處理的遮罩
+                    let rawAlpha = CutoutRefiner.alphaChannel(of: renderedCG)
+                    let cleanedAlpha = cleaned.width == width && cleaned.height == height
+                        ? CutoutRefiner.alphaChannel(of: cleaned) : nil
+                    if let rawAlpha, let cleanedAlpha,
+                       CutoutRefiner.foregroundCount(cleanedAlpha) * 2
+                        >= CutoutRefiner.foregroundCount(rawAlpha) {
+                        mask = cleanedAlpha
+                    } else if let rawAlpha, rawAlpha.count == width * height {
+                        mask = rawAlpha
                     }
                 }
             }
@@ -236,7 +244,7 @@ private actor GarmentCutoutCache {
                   mask: initialMask,
                   width: width,
                   height: height,
-                  parameters: CutoutParameters.forStrength(strength)
+                  parameters: CutoutParameters.forStrength(strength, shortSide: min(width, height))
               ),
               let composed = CutoutRefiner.compose(source: workingCG, alpha: refined) else {
             // 遮罩不可信（涵蓋率異常）時回傳 nil，由畫面降級顯示原圖
@@ -563,8 +571,8 @@ private actor GarmentCutoutCache {
             }
         }
 
-        // 若主體面積過小（小於原圖 0.5%），視為誤判並降級顯示原圖
-        guard minX <= maxX, minY <= maxY, opaqueCount * 200 > width * height else {
+        // 若主體面積過小（小於原圖 3%），視為誤判並降級顯示原圖
+        guard minX <= maxX, minY <= maxY, opaqueCount * 33 > width * height else {
             return nil
         }
 
@@ -610,11 +618,12 @@ private extension CGImagePropertyOrientation {
 // MARK: - 去背參數與遮罩後處理
 
 /// 去背可調參數。想微調效果時只需改這裡的預設值。
+/// 所有半徑都以「圖片短邊的比例」表示，再換算成像素，避免高解析度圖半徑過大或過小。
 struct CutoutParameters {
     /// 工作解析度（長邊像素）。越大邊緣越細，但越慢、越耗記憶體。
     static let maxWorkingDimension: CGFloat = 1200
 
-    /// 形態學開運算半徑：先侵蝕再膨脹，切斷並移除與衣物相連的細碎殘渣
+    /// 形態學開運算半徑：先侵蝕再膨脹，移除與衣物相連的細碎殘渣
     var openRadius: Int
     /// 形態學閉運算半徑：先膨脹再侵蝕，補起衣物內部細縫
     var closeRadius: Int
@@ -622,27 +631,34 @@ struct CutoutParameters {
     var erodePixels: Int
     /// 邊緣羽化半徑（像素）
     var featherRadius: Int
-    /// 面積小於「最大連通區域 × 此比例」的區塊視為碎片丟棄
+    /// 面積小於「最大連通區域 × 此比例」的區塊視為碎片丟棄（保守的小值，避免刪掉分離的衣物區塊）
     var minComponentRatio: Double
     /// 內部小洞（占主體面積比例低於此值）視為誤判並填滿；大洞（如包包提把、鏤空）保留
     var maxHoleRatio: Double
-    /// 主體涵蓋率合理範圍，超出視為去背失敗
+    /// 主體涵蓋率合理範圍，超出視為去背失敗（顯示原圖）
     var minCoverage: Double
     var maxCoverage: Double
+    /// 後處理後面積至少要保留原遮罩的這個比例，否則放棄後處理、退回原遮罩
+    var minAreaRetention: Double
+    /// 最大連通區域至少占主體的這個比例，否則視為遮罩破碎不可信
+    var minLargestShare: Double
 
-    static let standard = CutoutParameters(
-        openRadius: 2, closeRadius: 2, erodePixels: 1, featherRadius: 1,
-        minComponentRatio: 0.12, maxHoleRatio: 0.004, minCoverage: 0.02, maxCoverage: 0.97
-    )
-
-    /// 0 = 預設，1 = 嚴格，2 = 最嚴格（使用者按「重新去背」逐級提高）
-    static func forStrength(_ strength: Int) -> CutoutParameters {
-        var p = standard
-        let s = max(0, min(2, strength))
-        p.openRadius += s * 2
-        p.erodePixels += s * 2
-        p.featherRadius += s > 0 ? 1 : 0
-        return p
+    /// 0 = 預設，1 = 嚴格，2 = 最嚴格（使用者按「重新去背」逐級提高）；shortSide 為圖片短邊像素
+    static func forStrength(_ strength: Int, shortSide: Int) -> CutoutParameters {
+        let s = Double(max(0, min(2, strength)))
+        func px(_ fraction: Double) -> Int { max(1, Int((Double(shortSide) * fraction).rounded())) }
+        return CutoutParameters(
+            openRadius: px(0.0015 * (1 + 0.5 * s)),
+            closeRadius: px(0.0015),
+            erodePixels: px(0.0008 * (1 + s)),
+            featherRadius: px(0.0008),
+            minComponentRatio: 0.05,
+            maxHoleRatio: 0.004,
+            minCoverage: 0.04,
+            maxCoverage: 0.93,
+            minAreaRetention: 0.7,
+            minLargestShare: 0.35
+        )
     }
 }
 
@@ -663,12 +679,19 @@ enum CutoutRefiner {
         return alpha
     }
 
-    /// 後處理主流程；回傳 nil 代表遮罩不可信，呼叫端應降級顯示原圖
+    /// 後處理主流程；回傳 nil 代表遮罩不可信，呼叫端應降級顯示原圖。
+    /// 安全網：後處理若讓面積掉太多或使遮罩破碎，就放棄後處理、退回處理前的遮罩。
     static func refine(mask: [UInt8], width: Int, height: Int, parameters p: CutoutParameters) -> [UInt8]? {
         let total = width * height
         guard mask.count == total, total > 0 else { return nil }
 
-        var m = mask.map { $0 > 127 ? UInt8(255) : UInt8(0) }
+        let initial = mask.map { $0 > 127 ? UInt8(255) : UInt8(0) }
+        let initialFG = foregroundCount(initial)
+        guard initialFG > 0 else { return nil }
+        // 原遮罩本身就不可信（太小、幾乎整張圖、或非常破碎）→ 顯示原圖
+        guard isPlausible(initial, width, height, p) else { return nil }
+
+        var m = initial
         if p.openRadius > 0 {
             m = dilate(erode(m, width, height, p.openRadius), width, height, p.openRadius)
         }
@@ -680,14 +703,50 @@ enum CutoutRefiner {
         if p.erodePixels > 0 {
             m = erode(m, width, height, p.erodePixels)
         }
-        // 侵蝕後可能又分裂出碎片，再清一次
         keepSignificantComponents(&m, width, height, ratio: p.minComponentRatio)
 
-        let fg = m.reduce(0) { $0 + ($1 > 0 ? 1 : 0) }
-        let coverage = Double(fg) / Double(total)
-        guard coverage >= p.minCoverage, coverage <= p.maxCoverage else { return nil }
+        let finalFG = foregroundCount(m)
+        let lostTooMuch = Double(finalFG) < Double(initialFG) * p.minAreaRetention
+        if lostTooMuch || !isPlausible(m, width, height, p) {
+            m = initial
+        }
 
         return p.featherRadius > 0 ? boxBlur(m, width, height, p.featherRadius) : m
+    }
+
+    static func foregroundCount(_ m: [UInt8]) -> Int {
+        m.reduce(0) { $0 + ($1 > 0 ? 1 : 0) }
+    }
+
+    /// 涵蓋率合理，且最大連通區域占主體夠大
+    static func isPlausible(_ m: [UInt8], _ w: Int, _ h: Int, _ p: CutoutParameters) -> Bool {
+        let fg = foregroundCount(m)
+        let coverage = Double(fg) / Double(max(1, w * h))
+        guard fg > 0, coverage >= p.minCoverage, coverage <= p.maxCoverage else { return false }
+        return largestComponentSize(m, w, h) * 100 >= Int(p.minLargestShare * 100) * fg
+    }
+
+    static func largestComponentSize(_ m: [UInt8], _ w: Int, _ h: Int) -> Int {
+        let n = w * h
+        var seen = [Bool](repeating: false, count: n)
+        var queue = [Int]()
+        var best = 0
+        for s in 0..<n where m[s] > 0 && !seen[s] {
+            seen[s] = true
+            queue.removeAll(keepingCapacity: true)
+            queue.append(s)
+            var head = 0
+            while head < queue.count {
+                let c = queue[head]; head += 1
+                let x = c % w, y = c / w
+                if x > 0, m[c - 1] > 0, !seen[c - 1] { seen[c - 1] = true; queue.append(c - 1) }
+                if x + 1 < w, m[c + 1] > 0, !seen[c + 1] { seen[c + 1] = true; queue.append(c + 1) }
+                if y > 0, m[c - w] > 0, !seen[c - w] { seen[c - w] = true; queue.append(c - w) }
+                if y + 1 < h, m[c + w] > 0, !seen[c + w] { seen[c + w] = true; queue.append(c + w) }
+            }
+            best = max(best, queue.count)
+        }
+        return best
     }
 
     /// 用原圖 RGB 搭配精修後的 alpha 合成（避免被擴張回來的像素變成黑邊）
@@ -715,7 +774,9 @@ enum CutoutRefiner {
     // MARK: 背景色彩模型（Vision 不可用時的備援）
 
     /// 取圖片邊緣一圈像素做 k-means 得到數種「背景色」，再由邊緣向內填充相近色。
-    /// 比單一角落色更能處理木地板、布料紋理等不均勻背景。回傳前景遮罩（255 = 衣物）。
+    /// 保守設計：只有「同時出現在至少三條邊」的顏色才算背景（衣物貼邊只會出現在一兩條邊），
+    /// 容許色差偏小，且結果必須像一件位於畫面中央的衣物；抓不準就回傳 nil，由畫面顯示原圖。
+    /// 回傳前景遮罩（255 = 衣物）。
     static func backgroundModelMask(from cgImage: CGImage, strength: Int) -> [UInt8]? {
         let w = cgImage.width, h = cgImage.height
         guard w > 32, h > 32 else { return nil }
@@ -729,23 +790,32 @@ enum CutoutRefiner {
 
         let band = max(3, min(w, h) / 40)
         var samples: [SIMD3<Float>] = []
+        var sides: [Int] = []   // 0 左 1 右 2 上 3 下（取最近的一邊）
         for y in 0..<h {
             for x in 0..<w where x < band || x >= w - band || y < band || y >= h - band {
-                if (x + y) % 2 == 0 {
-                    let o = (y * w + x) * 4
-                    samples.append(SIMD3(Float(px[o]), Float(px[o + 1]), Float(px[o + 2])))
-                }
+                guard (x + y) % 2 == 0 else { continue }
+                let o = (y * w + x) * 4
+                samples.append(SIMD3(Float(px[o]), Float(px[o + 1]), Float(px[o + 2])))
+                let dists = [x, w - 1 - x, y, h - 1 - y]
+                sides.append(dists.firstIndex(of: dists.min() ?? 0) ?? 0)
             }
         }
         guard samples.count > 50 else { return nil }
 
-        let clusters = kMeans(samples, k: 4, iterations: 8)
-        // 至少占邊緣 6% 才視為背景色，避免衣物貼邊的少數像素被當成背景
-        let strengthBoost = 1 + 0.25 * Float(max(0, min(2, strength)))
-        let models: [(center: SIMD3<Float>, tol: Float)] = clusters.compactMap { c in
-            guard Float(c.count) / Float(samples.count) >= 0.06 else { return nil }
-            let tol = min(75, max(30, 2.2 * c.radius)) * strengthBoost
-            return (c.center, tol)
+        let (clusters, assign) = kMeans(samples, k: 4, iterations: 8)
+        var sideTotals = [Int](repeating: 0, count: 4)
+        for sd in sides { sideTotals[sd] += 1 }
+
+        let boost = Float(1 + 0.15 * Double(max(0, min(2, strength))))
+        var models: [(center: SIMD3<Float>, tol: Float)] = []
+        for (ci, c) in clusters.enumerated() {
+            var perSide = [Int](repeating: 0, count: 4)
+            for (i, a) in assign.enumerated() where a == ci { perSide[sides[i]] += 1 }
+            let sidesCovered = (0..<4).filter {
+                sideTotals[$0] > 0 && Double(perSide[$0]) / Double(sideTotals[$0]) >= 0.15
+            }.count
+            guard sidesCovered >= 3 else { continue }
+            models.append((c.center, min(42, max(22, 1.8 * c.radius)) * boost))
         }
         guard !models.isEmpty else { return nil }
 
@@ -769,7 +839,7 @@ enum CutoutRefiner {
         for y in 0..<h { seed(y * w); seed(y * w + w - 1) }
 
         // 相鄰像素色差上限：防止沿著緩慢漸層「滲漏」進衣物
-        let maxStep: Float = 38
+        let maxStep: Float = 30
         var head = 0
         while head < queue.count {
             let cur = queue[head]; head += 1
@@ -791,14 +861,36 @@ enum CutoutRefiner {
             }
         }
 
-        let bgRatio = Double(queue.count) / Double(w * h)
-        guard bgRatio > 0.08, bgRatio < 0.95 else { return nil }
-        return isBG.map { $0 ? UInt8(0) : UInt8(255) }
+        let mask = isBG.map { $0 ? UInt8(0) : UInt8(255) }
+        return plausibleGarmentMask(mask, w, h) ? mask : nil
+    }
+
+    /// 備援遮罩的合理性：涵蓋率適中、重心靠近畫面中央、最大區塊占多數，且主體在外框內不太空洞
+    static func plausibleGarmentMask(_ m: [UInt8], _ w: Int, _ h: Int) -> Bool {
+        var count = 0, sx = 0.0, sy = 0.0
+        var minX = w, maxX = -1, minY = h, maxY = -1
+        for y in 0..<h {
+            for x in 0..<w where m[y * w + x] > 0 {
+                count += 1
+                sx += Double(x); sy += Double(y)
+                minX = min(minX, x); maxX = max(maxX, x)
+                minY = min(minY, y); maxY = max(maxY, y)
+            }
+        }
+        guard count > 0 else { return false }
+        let coverage = Double(count) / Double(w * h)
+        guard coverage >= 0.08, coverage <= 0.85 else { return false }
+        let cx = sx / Double(count) / Double(w)
+        let cy = sy / Double(count) / Double(h)
+        guard (0.25...0.75).contains(cx), (0.25...0.75).contains(cy) else { return false }
+        let bboxArea = Double((maxX - minX + 1) * (maxY - minY + 1))
+        guard Double(count) / bboxArea >= 0.25 else { return false }
+        return largestComponentSize(m, w, h) * 100 >= 60 * count
     }
 
     private static func kMeans(
         _ pts: [SIMD3<Float>], k: Int, iterations: Int
-    ) -> [(center: SIMD3<Float>, radius: Float, count: Int)] {
+    ) -> ([(center: SIMD3<Float>, radius: Float, count: Int)], [Int]) {
         // farthest-point 初始化，結果穩定且不需亂數
         var centers: [SIMD3<Float>] = [pts[0]]
         while centers.count < k {
@@ -833,9 +925,10 @@ enum CutoutRefiner {
             sq[assign[i]] += (v * v).sum()
             cnt[assign[i]] += 1
         }
-        return (0..<k).map { ci in
-            (centers[ci], cnt[ci] > 0 ? (sq[ci] / Float(cnt[ci])).squareRoot() : 0, cnt[ci])
+        let clusters = (0..<k).map { ci in
+            (center: centers[ci], radius: cnt[ci] > 0 ? (sq[ci] / Float(cnt[ci])).squareRoot() : Float(0), count: cnt[ci])
         }
+        return (clusters, assign)
     }
 
     // MARK: 形態學與連通區域
