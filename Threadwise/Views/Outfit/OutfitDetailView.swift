@@ -54,6 +54,11 @@ struct OutfitDetailView: View {
                 Button("修改氣溫") { isEditingTemp = true }
                     .font(AppFonts.caption)
             }
+            if let place = entry.locationText {
+                Label(place, systemImage: "mappin.and.ellipse")
+                    .font(AppFonts.caption)
+                    .foregroundStyle(AppColors.taupeText)
+            }
             if let note = entry.note { Text(note).font(AppFonts.body) }
 
             SectionDivider()
@@ -112,11 +117,13 @@ private struct EditTemperatureView: View {
     let entry: OutfitEntry
     @State private var high: String
     @State private var low: String
+    @State private var place: String
 
     init(entry: OutfitEntry) {
         self.entry = entry
         _high = State(initialValue: entry.tempMax.map { String(Int($0.rounded())) } ?? "")
         _low = State(initialValue: entry.tempMin.map { String(Int($0.rounded())) } ?? "")
+        _place = State(initialValue: entry.locationText ?? "")
     }
 
     var body: some View {
@@ -124,6 +131,7 @@ private struct EditTemperatureView: View {
             Form {
                 TextField("最高溫 °C", text: $high).keyboardType(.numbersAndPunctuation)
                 TextField("最低溫 °C", text: $low).keyboardType(.numbersAndPunctuation)
+                TextField("氣溫地點（選填）", text: $place)
             }
             .navigationTitle("修改氣溫")
             .navigationBarTitleDisplayMode(.inline)
@@ -134,6 +142,12 @@ private struct EditTemperatureView: View {
                         entry.tempMax = Double(high.trimmingCharacters(in: .whitespaces))
                         entry.tempMin = Double(low.trimmingCharacters(in: .whitespaces))
                         entry.weatherIsManual = true
+                        let trimmed = place.trimmingCharacters(in: .whitespacesAndNewlines)
+                        // 沒改動預設地點就維持預設標記，否則視為手動輸入
+                        if !(entry.locationIsDefault == true && trimmed == entry.locationText) {
+                            entry.locationName = trimmed.isEmpty ? nil : trimmed
+                            entry.locationIsDefault = nil
+                        }
                         try? context.save()
                         dismiss()
                     }

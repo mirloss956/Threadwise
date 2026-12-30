@@ -18,9 +18,7 @@
         }
       }
     },
-    "%@" : {
-
-    },
+    "%@" : {},
     "%@ · %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3962,6 +3960,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "點選衣物即可放大檢視"
+          }
+        }
+      }
+    },
+    "氣溫地點（選填）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperature location (optional)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "氣溫地點（選填）"
+          }
+        }
+      }
+    },
+    "台北" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taipei"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台北"
+          }
+        }
+      }
+    },
+    "台北（預設）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taipei (default)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台北（預設）"
+          }
+        }
+      }
+    },
+    "無法取得目前位置，暫以台北（預設）的氣溫為準。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't get your location, so Taipei (default) is used for the temperature."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法取得目前位置，暫以台北（預設）的氣溫為準。"
           }
         }
       }
