@@ -43,11 +43,12 @@ struct WardrobeView: View {
                                     isConfirmingBatchDelete = true
                                 } label: {
                                     Label("刪除（\(checkedIDs.count)）", systemImage: "trash")
-                                        .font(AppFonts.headline)
+                                        .font(.system(.subheadline, weight: .semibold))
+                                        .tracking(1)
                                         .padding(.horizontal, 16)
                                         .padding(.vertical, 10)
-                                        .foregroundStyle(.white)
-                                        .background(checkedIDs.isEmpty || isDeletingBatch ? Color.gray.opacity(0.5) : Color.red)
+                                        .foregroundStyle(AppColors.white)
+                                        .background(checkedIDs.isEmpty || isDeletingBatch ? AppColors.stone : AppColors.rust)
                                 }
                                 .buttonStyle(.plain)
                                 .disabled(checkedIDs.isEmpty || isDeletingBatch)

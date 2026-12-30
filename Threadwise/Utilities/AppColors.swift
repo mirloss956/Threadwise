@@ -8,6 +8,8 @@ enum AppColors {
     static let white = Color(hex: 0xFFFFFF)
     /// 次要文字用。Taupe 在 Ivory 上對比不足，小字改用較深的同色系
     static let taupeText = Color(hex: 0x6B6359)
+    /// 破壞性操作（如刪除）用的低飽和磚紅色，呼應整體 editorial 色調
+    static let rust = Color(hex: 0xA6523D)
 }
 
 extension Color {
