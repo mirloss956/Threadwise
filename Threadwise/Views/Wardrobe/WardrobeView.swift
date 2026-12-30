@@ -88,12 +88,10 @@ struct WardrobeView: View {
             .editorialBackground()
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Button("新增衣物", systemImage: "plus") { isAdding = true }
-                        Button("批次匯入", systemImage: "photo.stack") { isBatchImporting = true }
-                    } label: {
-                        Label("新增衣物", systemImage: "plus")
-                    }
+                    Button("新增衣物", systemImage: "plus") { isAdding = true }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("批次匯入", systemImage: "photo.stack") { isBatchImporting = true }
                 }
             }
             .sheet(isPresented: $isAdding) { AddGarmentView(uid: uid) }
