@@ -4932,6 +4932,57 @@
           }
         }
       }
+    },
+    "照片中的人物被切到頭或腳，已改為完整顯示。建議重拍全身照。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The person is cut off at the head or feet, so the full photo is shown. Consider retaking a full-body photo."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片中的人物被切到頭或腳，已改為完整顯示。建議重拍全身照。"
+          }
+        }
+      }
+    },
+    "套用自動調整" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use auto-fit"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "套用自動調整"
+          }
+        }
+      }
+    },
+    "顯示原圖" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show original"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示原圖"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

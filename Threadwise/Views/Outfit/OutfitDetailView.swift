@@ -48,8 +48,14 @@ struct OutfitDetailView: View {
         } message: {
             Text("新照片會重新比對衣櫃。")
         }
-        .onAppear { model.startIfNeeded(entry, in: context) }
-        .onChange(of: entry.photoData) { model.startIfNeeded(entry, in: context) }
+        .onAppear {
+            model.startIfNeeded(entry, in: context)
+            model.autoFitIfNeeded(entry, in: context)
+        }
+        .onChange(of: entry.photoData) {
+            model.startIfNeeded(entry, in: context)
+            model.autoFitIfNeeded(entry, in: context)
+        }
     }
 
     private var content: some View {
@@ -59,8 +65,9 @@ struct OutfitDetailView: View {
                 kicker: entry.date.formatted(.dateTime.year())
             )
             if entry.photoData != nil {
-                GarmentImage(data: entry.photoData)
+                GarmentImage(data: entry.displayPhotoData)
                     .aspectRatio(9 / 16, contentMode: .fit)
+                photoFitNotice
             }
 
             PhotoSourcePicker(isLoading: $isLoadingPhoto, onImageData: { data in
@@ -101,6 +108,23 @@ struct OutfitDetailView: View {
             SectionDivider()
             Text("這套穿搭的衣物").font(AppFonts.title)
             garmentsSection
+        }
+    }
+
+    /// 自動調整的提示與切換：人物不完整時提醒重拍；有調整版時可切換回原圖
+    @ViewBuilder
+    private var photoFitNotice: some View {
+        let disabled = entry.autoFitDisabled == true
+        if entry.isPersonIncomplete && !disabled {
+            Label("照片中的人物被切到頭或腳，已改為完整顯示。建議重拍全身照。", systemImage: "exclamationmark.triangle")
+                .font(AppFonts.caption)
+                .foregroundStyle(AppColors.taupeText)
+        }
+        if entry.adjustedPhotoData != nil || disabled {
+            Button(disabled ? "套用自動調整" : "顯示原圖") {
+                model.setAutoFitDisabled(!disabled, for: entry, in: context)
+            }
+            .font(AppFonts.caption)
         }
     }
 

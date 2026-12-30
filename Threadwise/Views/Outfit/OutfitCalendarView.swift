@@ -144,7 +144,7 @@ struct OutfitCalendarView: View {
     private func cell(number: Int, entry: OutfitEntry?, isToday: Bool) -> some View {
         VStack(spacing: 2) {
             ZStack(alignment: .topLeading) {
-                if let entry, let image = entry.photoData ?? entry.linkedGarments?.first(where: { $0.imageData != nil })?.imageData {
+                if let entry, let image = entry.displayPhotoData ?? entry.linkedGarments?.first(where: { $0.imageData != nil })?.imageData {
                     GarmentImage(data: image)
                 } else {
                     Rectangle().fill(AppColors.white)

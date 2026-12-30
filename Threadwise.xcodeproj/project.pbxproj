@@ -21,6 +21,7 @@
 		4BB330DC30D4D99D000F817D /* EditorialHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330A630D4D99D000F817D /* EditorialHeader.swift */; };
 		4BB330DD30D4D99D000F817D /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330B730D4D99D000F817D /* AppColors.swift */; };
 		4BB330DE30D4D99D000F817D /* ImageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330B530D4D99D000F817D /* ImageService.swift */; };
+		4BB330DE30D4D99D00AF1701 /* PhotoAutoFit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330B530D4D99D00AF1702 /* PhotoAutoFit.swift */; };
 		4BB330DF30D4D99D000F817D /* GarmentCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330A830D4D99D000F817D /* GarmentCard.swift */; };
 		4BB330E030D4D99D000F817D /* WardrobeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330BE30D4D99D000F817D /* WardrobeViewModel.swift */; };
 		4BB330E130D4D99D000F817D /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB330A230D4D99D000F817D /* AppState.swift */; };
@@ -85,6 +86,7 @@
 		4BB330B330D4D99D000F817D /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
 		4BB330B430D4D99D000F817D /* GeminiService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiService.swift; sourceTree = "<group>"; };
 		4BB330B530D4D99D000F817D /* ImageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageService.swift; sourceTree = "<group>"; };
+		4BB330B530D4D99D00AF1702 /* PhotoAutoFit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAutoFit.swift; sourceTree = "<group>"; };
 		4BB330B730D4D99D000F817D /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
 		4BB330B830D4D99D000F817D /* AppFonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFonts.swift; sourceTree = "<group>"; };
 		4BB330B930D4D99D000F817D /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
@@ -191,6 +193,7 @@
 				4BB330B330D4D99D000F817D /* AuthService.swift */,
 				4BB330B430D4D99D000F817D /* GeminiService.swift */,
 				4BB330B530D4D99D000F817D /* ImageService.swift */,
+				4BB330B530D4D99D00AF1702 /* PhotoAutoFit.swift */,
 				4BB330FE30D8D8CA000F817D /* WeatherService.swift */,
 			);
 			path = Services;
@@ -407,6 +410,7 @@
 				4BB3310E30D8DA44000F8A03 /* RecommendOutfitView.swift in Sources */,
 				4BB330DD30D4D99D000F817D /* AppColors.swift in Sources */,
 				4BB330DE30D4D99D000F817D /* ImageService.swift in Sources */,
+				4BB330DE30D4D99D00AF1701 /* PhotoAutoFit.swift in Sources */,
 				4BB330FA30D50DDB000F817D /* WardrobeRackView.swift in Sources */,
 				4BB330DF30D4D99D000F817D /* GarmentCard.swift in Sources */,
 				4BB330E030D4D99D000F817D /* WardrobeViewModel.swift in Sources */,

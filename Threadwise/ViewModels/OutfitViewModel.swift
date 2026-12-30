@@ -12,6 +12,7 @@ final class OutfitViewModel {
 
     /// 正在比對中的穿搭 id。離開頁面後比對仍在背景進行，重新進入時靠它避免重複觸發
     private static var running = Set<UUID>()
+    private static var fitting = Set<UUID>()
 
     private let service: FabricAIService
 
@@ -52,6 +53,39 @@ final class OutfitViewModel {
         }
         // 不用 .task：離開頁面時不要取消請求，結果仍會寫入
         Task { await analyze(entry, in: context) }
+    }
+
+    /// 自動調整照片：背景偵測人物並產生顯示版，不動原圖。
+    /// 已處理過同一張照片、使用者取消自動調整、或正在處理中時不會重跑；偵測失敗則維持原圖。
+    func autoFitIfNeeded(_ entry: OutfitEntry, in context: ModelContext) {
+        guard let photo = entry.photoData, entry.autoFitDisabled != true,
+              !Self.fitting.contains(entry.id) else { return }
+        let fingerprint = entry.currentPhotoFingerprint
+        guard entry.photoFitSourceFingerprint != fingerprint || entry.photoFitStatus == nil else { return }
+        let entryID = entry.id
+        Self.fitting.insert(entryID)
+        // 不用 .task：離開頁面時不要取消，結果仍會寫入
+        Task {
+            let result = await Task.detached(priority: .userInitiated) { PhotoAutoFit.process(photo) }.value
+            Self.fitting.remove(entryID)
+            guard entry.modelContext != nil, !entry.isDeleted else { return }
+            // 處理期間照片被更換：結果屬於舊照片，丟掉並重跑
+            guard entry.currentPhotoFingerprint == fingerprint else {
+                autoFitIfNeeded(entry, in: context)
+                return
+            }
+            entry.adjustedPhotoData = result.data
+            entry.photoFitStatus = result.status.rawValue
+            entry.photoFitSourceFingerprint = fingerprint
+            try? context.save()
+        }
+    }
+
+    /// 使用者切換：true 顯示原圖（取消自動調整），false 重新啟用
+    func setAutoFitDisabled(_ disabled: Bool, for entry: OutfitEntry, in context: ModelContext) {
+        entry.autoFitDisabled = disabled
+        try? context.save()
+        if !disabled { autoFitIfNeeded(entry, in: context) }
     }
 
     /// 辨識照片中的衣物，並在使用者的衣櫃中找出可能對應的衣物。
@@ -170,6 +204,11 @@ final class OutfitViewModel {
     func replacePhoto(of entry: OutfitEntry, with data: Data, keepLinks: Bool, in context: ModelContext) {
         // 比對進行中換照片：舊請求結果以指紋判斷已過期，這裡直接重設狀態
         entry.photoData = data
+        // 新照片重新自動調整；調整版與使用者的取消選擇都屬於舊照片
+        entry.adjustedPhotoData = nil
+        entry.photoFitStatus = nil
+        entry.photoFitSourceFingerprint = nil
+        entry.autoFitDisabled = nil
         entry.analyzedPhotoFingerprint = nil
         entry.analyzedAt = nil
         entry.analysisError = nil
@@ -186,6 +225,7 @@ final class OutfitViewModel {
             entry.linkedGarments = []
         }
         try? context.save()
+        autoFitIfNeeded(entry, in: context)
         Task { await analyze(entry, in: context) }
     }
 

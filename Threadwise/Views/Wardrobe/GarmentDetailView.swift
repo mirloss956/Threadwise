@@ -83,7 +83,7 @@ struct GarmentDetailView: View {
                                 OutfitDetailView(entry: outfit)
                             } label: {
                                 VStack(alignment: .leading, spacing: 6) {
-                                    GarmentImage(data: outfit.photoData)
+                                    GarmentImage(data: outfit.displayPhotoData)
                                         .frame(width: 96, height: 128)
                                     Text(outfit.date.formatted(.dateTime.month().day()))
                                         .font(AppFonts.caption)
