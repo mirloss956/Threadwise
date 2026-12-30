@@ -34,6 +34,12 @@ final class ScanViewModel {
     var selectedMaterial: MaterialType = .unknown
     var customMaterial = ""
 
+    // 存入衣櫃前可編輯的基本資料：分析後由 AI 推測值預填，使用者確認後才會寫入
+    var name = ""
+    var color = ""
+    var season = Constants.seasons[0]
+    var category = Constants.categories[0]
+
     // 照護指南
     var isGenerating = false
     var guide: CareGuideResult?
@@ -45,7 +51,6 @@ final class ScanViewModel {
         self.service = service
     }
 
-    var category: String { analysis?.category ?? Constants.categories[0] }
     private var hasCareLabel: Bool { analysis?.hasCareLabel ?? false }
 
     /// 預覽用：優先顯示衣物照片，洗標單獨辨識時顯示洗標
@@ -160,10 +165,19 @@ final class ScanViewModel {
             analysis = result
             selectedMaterial = MaterialType.classify(result.predictedMaterial)
             customMaterial = selectedMaterial == .other ? result.predictedMaterial : ""
+            prefillBasicInfo(from: result)
             path = [.analysis]
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    /// 以 AI 推測值預填基本資料；AI 無法判斷的欄位留空（顏色空白、季節「其他」都視為未填）。材質不在此處理，仍須人工確認
+    private func prefillBasicInfo(from result: FabricAnalysisResult) {
+        name = result.name ?? ""
+        category = result.category
+        color = result.color ?? ""
+        season = Constants.seasons.contains(result.season ?? "") ? (result.season ?? Constants.seasons[0]) : Constants.seasons[0]
     }
 
     func generateGuide() async {
@@ -200,16 +214,17 @@ final class ScanViewModel {
     }
 
     /// 使用者按下儲存後才寫入 SwiftData
-    func save(name: String, color: String, season: String, uid: String, context: ModelContext) throws {
+    func save(uid: String, context: ModelContext) throws {
         guard let analysis, let guide, !isLabelOnlyResult, garmentImage != nil else { return }
+        let trimmedColor = color.trimmingCharacters(in: .whitespacesAndNewlines)
         let garment = Garment(
             ownerUID: uid,
-            name: name,
+            name: name.trimmingCharacters(in: .whitespacesAndNewlines),
             category: category,
             imageData: garmentImage,
             material: finalMaterial,
             materialConfirmed: isMaterialConfirmed,
-            color: color.isEmpty ? nil : color,
+            color: trimmedColor.isEmpty ? nil : trimmedColor,
             season: season == Constants.seasons[0] ? nil : season,
             hasCareLabel: hasCareLabel || labelImage != nil,
             careLabelText: labelText,
@@ -244,6 +259,10 @@ final class ScanViewModel {
     }
 
     private func clearResults() {
+        name = ""
+        color = ""
+        season = Constants.seasons[0]
+        category = Constants.categories[0]
         analysis = nil
         choice = nil
         guide = nil

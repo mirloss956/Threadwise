@@ -35,6 +35,37 @@ protocol FabricAIService {
     func recommendPacking(trip: PackingTripContext, wardrobe: [RecommendationCandidate]) async throws -> PackingRecommendation
 }
 
+// MARK: 衣物基本資料（Scan 與批次匯入共用）
+extension FabricAIService {
+    /// 名稱、類別、顏色、季節的 schema，Scan 分析與批次匯入共用，避免兩套判斷不一致
+    static var basicInfoProperties: [String: Schema] { [
+        "name": .string(description: "簡短衣物名稱，語言跟回覆語言一致，例如「酒紅色長袖襯衫」；只有洗標、看不出款式時寫「洗標照片」之類的描述"),
+        "category": .enumeration(values: Constants.categories, description: "衣物類型，只有洗標照片、看不出款式時填「其他」"),
+        "color": .string(description: "主要顏色，語言跟回覆語言一致；看不出來就留空字串"),
+        "season": .enumeration(values: Constants.seasons),
+    ] }
+
+    static var basicInfoPrompt: String { """
+    name 請用「顏色＋款式＋衣物類型」的簡短描述。
+    season 請依衣物厚薄與款式推測，四季皆可穿或無法判斷時選「其他」。
+    """ }
+
+    /// 模型輸出視為不可信輸入：限制長度並驗證列舉值。
+    /// 無法辨識的名稱在 Scan 流程會留空（由使用者填寫），批次匯入則保留原字串以維持既有行為
+    static func cleanBasicInfo(
+        name: String, category: String, color: String, season: String, keepPlaceholderName: Bool = false
+    ) -> (name: String, category: String, color: String, season: String) {
+        var cleanName = clip(name, 40)
+        if !keepPlaceholderName, ["無法辨識", "洗標照片", "Unknown", "Unrecognized"].contains(cleanName) { cleanName = "" }
+        return (
+            cleanName,
+            Constants.categories.contains(category) ? category : Constants.categories[0],
+            clip(color, 20),
+            Constants.seasons.contains(season) ? season : Constants.seasons[0]
+        )
+    }
+}
+
 enum AIError: LocalizedError {
     case network, timeout, invalidResponse, unsafePrecision, service, labelUnreadable
 
@@ -109,11 +140,10 @@ struct GeminiService: FabricAIService {
             "limitations": .array(items: .string()),
             "needsMoreInfo": .boolean(),
             "conflictsWithLabel": .boolean(description: "洗標上的成分是否與衣物照片外觀明顯衝突；只有一張照片時填 false"),
-            "category": .enumeration(values: Constants.categories, description: "衣物類型，只有洗標照片、看不出款式時填「其他」"),
             "hasCareLabel": .boolean(description: "照片中是否真的看得到可讀的洗標"),
             "careLabelText": .string(description: "洗標上實際讀到的成分、洗滌符號意義與文字，每項一行；沒有洗標或讀不到就留空字串"),
             "isLabelOnly": .boolean(description: "只有一張照片、內容是洗標、完全看不到衣物本體時為 true；其他情況一律 false"),
-        ])
+        ].merging(Self.basicInfoProperties) { current, _ in current })
         var parts: [any PartsRepresentable] = []
         var intro = ""
         if let garmentImage {
@@ -131,6 +161,7 @@ struct GeminiService: FabricAIService {
         只有衣物照片時，材質只能依外觀推測。
         只有一張照片且內容是洗標、看不到衣物本體時，isLabelOnly 填 true；有提供衣物照片時一律填 false。
         如果照片既不是衣物也不是洗標或看不清楚，回傳 Unknown 與 low。
+        \(Self.basicInfoPrompt)
         """)
         var result: FabricAnalysisResult = try await request(schema: schema) { model in
             try await model.generateContent([ModelContent(role: "user", parts: parts)])
@@ -141,7 +172,14 @@ struct GeminiService: FabricAIService {
         guard !result.predictedMaterial.isEmpty else { throw AIError.invalidResponse }
         if !["high", "medium", "low"].contains(result.confidence) { result.confidence = "low" }
         result.visualEvidence = clip(result.visualEvidence)
-        if !Constants.categories.contains(result.category) { result.category = Constants.categories[0] }
+        let info = Self.cleanBasicInfo(
+            name: result.name ?? "", category: result.category,
+            color: result.color ?? "", season: result.season ?? ""
+        )
+        result.name = info.name
+        result.category = info.category
+        result.color = info.color
+        result.season = info.season
         result.careLabelText = clip(result.careLabelText, 600)
         result.hasCareLabel = result.hasCareLabel && !result.careLabelText.isEmpty
         if garmentImage != nil && labelImage != nil {
@@ -424,21 +462,16 @@ struct GeminiService: FabricAIService {
     }
 
     func analyzeBatchPhoto(imageData: Data) async throws -> BatchGarmentResult {
-        let schema = Schema.object(properties: [
-            "name": .string(description: "簡短衣物名稱，語言跟回覆語言一致，例如「酒紅色長袖襯衫」；只有洗標、看不出款式時寫「洗標照片」之類的描述"),
-            "category": .enumeration(values: Constants.categories, description: "衣物類型，只有洗標照片、看不出款式時填「其他」"),
-            "color": .string(description: "主要顏色，語言跟回覆語言一致；看不出來就留空字串"),
-            "season": .enumeration(values: Constants.seasons),
+        let schema = Schema.object(properties: Self.basicInfoProperties.merging([
             "predictedMaterial": .string(description: "Cotton, Polyester, Wool, Linen, Silk, Nylon, Blend, Unknown 或其他材質英文名"),
             "hasCareLabel": .boolean(description: "照片中是否真的看得到可讀的洗標"),
             "careLabelText": .string(description: "洗標上實際讀到的成分與洗滌符號意義，每項一行；沒有洗標或讀不到就留空字串"),
             "isLabelOnly": .boolean(description: "照片內容只有洗標、完全看不到衣物本體時為 true；看得到衣物本體則為 false"),
-        ])
+        ]) { current, _ in current })
         let prompt = """
         這是一張要匯入衣櫃的照片，內容應該是單件衣物。請自行判斷並推測基本資料。
         如果照片只有洗標、看不到衣物本體，isLabelOnly 填 true（洗標不能單獨成為衣物）。
-        name 請用「顏色＋款式＋衣物類型」的簡短描述。
-        season 請依衣物厚薄與款式推測，四季皆可穿或無法判斷時選「其他」。
+        \(Self.basicInfoPrompt)
         有洗標時，careLabelText 只抄錄照片中真的看得到的內容，不可依常識補上；材質以洗標成分為準。
         只有衣物外觀時，材質只能依外觀推測，不確定就填 Unknown。
         如果照片既不是衣物也不是洗標，name 填「無法辨識」、材質填 Unknown。
@@ -449,10 +482,14 @@ struct GeminiService: FabricAIService {
             )
         }
         // 模型輸出視為不可信輸入：限制長度並驗證列舉值
-        result.name = clip(result.name, 40)
-        if !Constants.categories.contains(result.category) { result.category = Constants.categories[0] }
-        result.color = clip(result.color, 20)
-        if !Constants.seasons.contains(result.season) { result.season = Constants.seasons[0] }
+        let info = Self.cleanBasicInfo(
+            name: result.name, category: result.category, color: result.color, season: result.season,
+            keepPlaceholderName: true
+        )
+        result.name = info.name
+        result.category = info.category
+        result.color = info.color
+        result.season = info.season
         result.predictedMaterial = clip(result.predictedMaterial, 40)
         if result.predictedMaterial.isEmpty { result.predictedMaterial = MaterialType.unknown.rawValue }
         result.careLabelText = clip(result.careLabelText, 600)
@@ -674,7 +711,8 @@ struct GeminiService: FabricAIService {
         return nsError.code == NSURLErrorTimedOut ? .timeout : .network
     }
 
-    private func clip(_ text: String, _ limit: Int = Constants.maxAITextLength) -> String {
-        String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(limit))
-    }
+}
+
+private func clip(_ text: String, _ limit: Int = Constants.maxAITextLength) -> String {
+    String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(limit))
 }
