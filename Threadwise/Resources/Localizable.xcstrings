@@ -4983,6 +4983,890 @@
           }
         }
       }
+    },
+    "旅行打包清單" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travel Packing List"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行打包清單"
+          }
+        }
+      }
+    },
+    "依目的地天氣與衣櫃，挑出要帶的衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick what to pack from your wardrobe based on the destination's weather"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依目的地天氣與衣櫃，挑出要帶的衣物"
+          }
+        }
+      }
+    },
+    "新增打包清單" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Packing List"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增打包清單"
+          }
+        }
+      }
+    },
+    "尚無打包清單" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No packing lists yet"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚無打包清單"
+          }
+        }
+      }
+    },
+    "輸入目的地與日期，讓 AI 從衣櫃幫你挑衣服。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a destination and dates, and AI will pick clothes from your wardrobe."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入目的地與日期，讓 AI 從衣櫃幫你挑衣服。"
+          }
+        }
+      }
+    },
+    "刪除這份打包清單？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this packing list?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除這份打包清單？"
+          }
+        }
+      }
+    },
+    "已打包 %lld / %lld 件・%lld 天" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld packed · %lld days"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已打包 %lld / %lld 件・%lld 天"
+          }
+        }
+      }
+    },
+    "產生打包清單" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Packing List"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "產生打包清單"
+          }
+        }
+      }
+    },
+    "衣櫃還沒有衣物，請先新增衣物再產生打包清單。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wardrobe is empty. Add some garments before creating a packing list."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃還沒有衣物，請先新增衣物再產生打包清單。"
+          }
+        }
+      }
+    },
+    "目的地" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destination"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目的地"
+          }
+        }
+      }
+    },
+    "搜尋城市或地名" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for a city or place"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋城市或地名"
+          }
+        }
+      }
+    },
+    "搜尋" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋"
+          }
+        }
+      }
+    },
+    "出發日期" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Departure"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出發日期"
+          }
+        }
+      }
+    },
+    "回程方式" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trip length"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回程方式"
+          }
+        }
+      }
+    },
+    "回程日期" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return date"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回程日期"
+          }
+        }
+      }
+    },
+    "旅行天數" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Number of days"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行天數"
+          }
+        }
+      }
+    },
+    "共 %lld 天" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld days"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共 %lld 天"
+          }
+        }
+      }
+    },
+    "旅行性質" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type of trip"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行性質"
+          }
+        }
+      }
+    },
+    "旅行性質（選填，例如出差、休閒、戶外）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type of trip (optional, e.g. business, leisure, outdoors)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行性質（選填，例如出差、休閒、戶外）"
+          }
+        }
+      }
+    },
+    "出差" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出差"
+          }
+        }
+      }
+    },
+    "戶外" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outdoors"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戶外"
+          }
+        }
+      }
+    },
+    "海灘度假" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beach holiday"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "海灘度假"
+          }
+        }
+      }
+    },
+    "滑雪" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skiing"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滑雪"
+          }
+        }
+      }
+    },
+    "旅行天氣" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trip Weather"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行天氣"
+          }
+        }
+      }
+    },
+    "要帶的衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What to Pack"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要帶的衣物"
+          }
+        }
+      }
+    },
+    "已打包 %lld / %lld 件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld packed"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已打包 %lld / %lld 件"
+          }
+        }
+      }
+    },
+    "估計" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimate"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "估計"
+          }
+        }
+      }
+    },
+    "建議補充" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested Additions"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建議補充"
+          }
+        }
+      }
+    },
+    "洗衣與照護提示" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laundry & Care Tips"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "洗衣與照護提示"
+          }
+        }
+      }
+    },
+    "刪除這份清單" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete This List"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除這份清單"
+          }
+        }
+      }
+    },
+    "衣櫃中已找不到這件衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This garment is no longer in your wardrobe"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃中已找不到這件衣物"
+          }
+        }
+      }
+    },
+    "回程日期不能早於出發日期。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The return date can't be before the departure date."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回程日期不能早於出發日期。"
+          }
+        }
+      }
+    },
+    "旅行天數最多 %lld 天。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A trip can be at most %lld days."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行天數最多 %lld 天。"
+          }
+        }
+      }
+    },
+    "找不到這個地點，換個名稱再試試。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place not found. Try a different name."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到這個地點，換個名稱再試試。"
+          }
+        }
+      }
+    },
+    "請先搜尋並選擇目的地。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for and choose a destination first."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先搜尋並選擇目的地。"
+          }
+        }
+      }
+    },
+    "搜尋地點失敗，請檢查網路後重試。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place search failed. Check your connection and try again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋地點失敗，請檢查網路後重試。"
+          }
+        }
+      }
+    },
+    "目前取不到目的地的天氣，請稍後重試。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't get the destination's weather. Please try again later."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前取不到目的地的天氣，請稍後重試。"
+          }
+        }
+      }
+    },
+    "旅行日期超出預報範圍（約 2 週內），以下氣溫與天氣取自去年同期，僅供參考。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The trip dates are beyond the forecast range (about 2 weeks). Temperatures and weather below are from the same dates last year and are for reference only."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行日期超出預報範圍（約 2 週內），以下氣溫與天氣取自去年同期，僅供參考。"
+          }
+        }
+      }
+    },
+    "部分日期超出預報範圍，標示「估計」的日子取自去年同期的天氣，僅供參考。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some dates are beyond the forecast range. Days marked “Estimate” use last year's weather for the same dates and are for reference only."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分日期超出預報範圍，標示「估計」的日子取自去年同期的天氣，僅供參考。"
+          }
+        }
+      }
+    },
+    "部分日期取不到天氣資料。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weather data is unavailable for some dates."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分日期取不到天氣資料。"
+          }
+        }
+      }
+    },
+    "衣櫃裡沒有上衣，建議補充上衣" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wardrobe has no tops. Consider adding some."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃裡沒有上衣，建議補充上衣"
+          }
+        }
+      }
+    },
+    "上衣不足，建議再補充約 %lld 件，或安排在地洗衣" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough tops. Consider adding about %lld more, or plan to do laundry on the trip."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上衣不足，建議再補充約 %lld 件，或安排在地洗衣"
+          }
+        }
+      }
+    },
+    "衣櫃裡沒有褲子或裙子，建議補充" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wardrobe has no pants or skirts. Consider adding some."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃裡沒有褲子或裙子，建議補充"
+          }
+        }
+      }
+    },
+    "褲子或裙子不足，建議再補充約 %lld 件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough pants or skirts. Consider adding about %lld more."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "褲子或裙子不足，建議再補充約 %lld 件"
+          }
+        }
+      }
+    },
+    "天氣偏涼或早晚溫差大，建議帶一件外套（衣櫃目前沒有外套）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It will be cool or the temperature swing is large, so bring a jacket (your wardrobe has none)."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天氣偏涼或早晚溫差大，建議帶一件外套（衣櫃目前沒有外套）"
+          }
+        }
+      }
+    },
+    "預計有 %lld 天降雨或降雪，建議攜帶雨傘或輕便雨衣" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rain or snow is expected on %lld days. Bring an umbrella or a light rain jacket."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預計有 %lld 天降雨或降雪，建議攜帶雨傘或輕便雨衣"
+          }
+        }
+      }
+    },
+    "照護資料建議乾洗，旅途中不易清洗，建議少穿或排在最後穿。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care info recommends dry cleaning, which is hard on the road. Wear it sparingly or toward the end of the trip."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照護資料建議乾洗，旅途中不易清洗，建議少穿或排在最後穿。"
+          }
+        }
+      }
+    },
+    "羊毛材質，旅途中避免機洗與烘乾，建議手洗後平放晾乾，或回家再處理。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wool: avoid machine washing and drying while traveling. Hand wash and dry flat, or wait until you're home."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "羊毛材質，旅途中避免機洗與烘乾，建議手洗後平放晾乾，或回家再處理。"
+          }
+        }
+      }
+    },
+    "絲質材質較脆弱，旅途中盡量少洗，必要時溫和手洗、不要擰乾。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silk is delicate: wash as little as possible while traveling, and hand wash gently without wringing if needed."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "絲質材質較脆弱，旅途中盡量少洗，必要時溫和手洗、不要擰乾。"
+          }
+        }
+      }
+    },
+    "照護資料建議手洗，可在住處用溫和洗劑手洗並晾乾。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care info recommends hand washing. You can hand wash it with mild detergent where you stay and hang it to dry."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照護資料建議手洗，可在住處用溫和洗劑手洗並晾乾。"
+          }
+        }
+      }
+    },
+    "行程 %lld 天，下列衣物可在旅途中就地清洗：%@。晚上洗好、隔天晾乾，可以少帶幾件。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For a %lld-day trip, these can be washed on the road: %@. Wash in the evening and dry overnight so you can pack fewer."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行程 %lld 天，下列衣物可在旅途中就地清洗：%@。晚上洗好、隔天晾乾，可以少帶幾件。"
+          }
+        }
+      }
+    },
+    "需特別照護：%@。旅途中避免機洗，建議少量攜帶或安排在行程尾段穿。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs special care: %@. Avoid machine washing on the road; pack few or wear them late in the trip."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需特別照護：%@。旅途中避免機洗，建議少量攜帶或安排在行程尾段穿。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

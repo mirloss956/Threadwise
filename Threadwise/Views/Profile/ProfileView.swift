@@ -18,6 +18,12 @@ struct ProfileView: View {
                     }
                     SectionDivider()
                     NavigationLink {
+                        TravelPackingHomeView(uid: uid)
+                    } label: {
+                        menuRow("旅行打包清單")
+                    }
+                    SectionDivider()
+                    NavigationLink {
                         AboutView()
                     } label: {
                         menuRow("關於與使用限制")
