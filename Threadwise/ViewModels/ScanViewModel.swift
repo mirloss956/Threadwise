@@ -21,6 +21,10 @@ final class ScanViewModel {
     // 輸入
     var garmentImage: Data?
     var labelImage: Data?
+    /// 使用者表示這件衣物有洗標；開啟後必須衣物與洗標照片都有才能分析
+    var hasLabelPhoto = false
+    /// 洗標單獨辨識完、使用者選擇要補拍衣服後，回到輸入頁時顯示的提示
+    var showsLabelCarriedNotice = false
 
     // 分析與確認
     var isAnalyzing = false
@@ -44,10 +48,47 @@ final class ScanViewModel {
     var category: String { analysis?.category ?? Constants.categories[0] }
     private var hasCareLabel: Bool { analysis?.hasCareLabel ?? false }
 
-    /// 預覽用：優先顯示衣物照片，只有洗標照片時顯示洗標
+    /// 預覽用：優先顯示衣物照片，洗標單獨辨識時顯示洗標
     var previewImage: Data? { garmentImage ?? labelImage }
 
-    var canAnalyze: Bool { garmentImage != nil || labelImage != nil }
+    /// 只拍了洗標：一次性判斷，不能存入衣櫃，除非補上衣物照片
+    var isLabelOnlyResult: Bool { analysis?.isLabelOnly == true }
+
+    /// 兩張照片都有時一律視為有洗標，避免洗標照片被無聲忽略
+    var effectiveHasLabel: Bool { hasLabelPhoto || (garmentImage != nil && labelImage != nil) }
+
+    /// 條件：
+    /// - 開關關：只有衣物 → 可分析；只有洗標 → 可分析（一次性判斷，不儲存）；兩者都有 → 視為有洗標
+    /// - 開關開：衣物與洗標照片都要有
+    var canAnalyze: Bool {
+        if hasLabelPhoto { return garmentImage != nil && labelImage != nil }
+        return garmentImage != nil || labelImage != nil
+    }
+
+    /// 只有洗標、不會被儲存的一次性判斷
+    var isLabelOnlyInput: Bool { !hasLabelPhoto && garmentImage == nil && labelImage != nil }
+
+    var garmentSlotHint: String? {
+        if hasLabelPhoto && garmentImage == nil {
+            return String(localized: "已選「有洗標」，還需要衣物照片。")
+        }
+        return nil
+    }
+
+    var labelSlotHint: String? {
+        if hasLabelPhoto && labelImage == nil {
+            return String(localized: "已選「有洗標」，還需要洗標照片。")
+        }
+        if isLabelOnlyInput {
+            return String(localized: "只有洗標：可以分析，但只是一次性判斷，不會被儲存。要存進衣櫃請再補衣物照片。")
+        }
+        return nil
+    }
+
+    var missingPhotoHint: String? {
+        guard !isAnalyzing, !canAnalyze else { return nil }
+        return String(localized: "請至少拍或選一張照片。")
+    }
 
     var finalMaterial: String {
         guard choice == .modify else { return analysis?.predictedMaterial ?? MaterialType.unknown.rawValue }
@@ -69,8 +110,17 @@ final class ScanViewModel {
         return text
     }
 
+    func setHasLabelPhoto(_ value: Bool) {
+        hasLabelPhoto = value
+        // 關閉開關且已有衣物照片時，洗標照片不會被儲存，直接移除；只有洗標時保留作一次性判斷
+        if !value, garmentImage != nil { labelImage = nil }
+        errorMessage = nil
+        clearResults()
+    }
+
     func setGarmentImage(_ data: Data) {
         garmentImage = data
+        showsLabelCarriedNotice = false
         errorMessage = nil
         clearResults()
     }
@@ -87,6 +137,7 @@ final class ScanViewModel {
     }
 
     func removeLabelImage() {
+        showsLabelCarriedNotice = false
         labelImage = nil
         clearResults()
     }
@@ -94,7 +145,7 @@ final class ScanViewModel {
     func analyze() async {
         guard !isAnalyzing else { return }
         guard canAnalyze else {
-            errorMessage = String(localized: "請先選擇照片。")
+            errorMessage = missingPhotoHint ?? String(localized: "請先選擇照片。")
             return
         }
         isAnalyzing = true
@@ -136,20 +187,33 @@ final class ScanViewModel {
         }
     }
 
+    /// 洗標單獨辨識後，使用者選擇「要一起存進衣櫃」：洗標照片留在洗標欄位並打開開關，回到輸入頁補衣物照片
+    func continueWithGarment() {
+        guard isLabelOnlyResult, let label = labelImage ?? garmentImage else { return }
+        garmentImage = nil
+        labelImage = label
+        hasLabelPhoto = true
+        errorMessage = nil
+        showsLabelCarriedNotice = true
+        clearResults()
+        path = []
+    }
+
     /// 使用者按下儲存後才寫入 SwiftData
     func save(name: String, color: String, season: String, uid: String, context: ModelContext) throws {
-        guard let analysis, let guide else { return }
+        guard let analysis, let guide, !isLabelOnlyResult, garmentImage != nil else { return }
         let garment = Garment(
             ownerUID: uid,
             name: name,
             category: category,
-            imageData: previewImage,
+            imageData: garmentImage,
             material: finalMaterial,
             materialConfirmed: isMaterialConfirmed,
             color: color.isEmpty ? nil : color,
             season: season == Constants.seasons[0] ? nil : season,
-            hasCareLabel: hasCareLabel,
-            careLabelText: labelText
+            hasCareLabel: hasCareLabel || labelImage != nil,
+            careLabelText: labelText,
+            careLabelImageData: labelImage
         )
         context.insert(garment)
 
@@ -173,6 +237,8 @@ final class ScanViewModel {
         path = []
         garmentImage = nil
         labelImage = nil
+        hasLabelPhoto = false
+        showsLabelCarriedNotice = false
         errorMessage = nil
         clearResults()
     }

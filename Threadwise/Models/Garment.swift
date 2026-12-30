@@ -14,6 +14,8 @@ final class Garment {
     var season: String?
     var hasCareLabel: Bool
     var careLabelText: String?
+    /// 綁定在這件衣物上的洗標照片（可選，舊資料為 nil）；洗標不會單獨成為衣物
+    @Attribute(.externalStorage) var careLabelImageData: Data?
     var notes: String?
     var createdAt: Date
     var updatedAt: Date
@@ -40,6 +42,7 @@ final class Garment {
         season: String? = nil,
         hasCareLabel: Bool = false,
         careLabelText: String? = nil,
+        careLabelImageData: Data? = nil,
         notes: String? = nil
     ) {
         self.id = UUID()
@@ -53,6 +56,7 @@ final class Garment {
         self.season = season
         self.hasCareLabel = hasCareLabel
         self.careLabelText = careLabelText
+        self.careLabelImageData = careLabelImageData
         self.notes = notes
         self.createdAt = .now
         self.updatedAt = .now
@@ -72,4 +76,17 @@ struct GarmentSuggestion: Decodable, Hashable {
     var color: String
     var season: String
     var predictedMaterial: String
+}
+
+/// 批次匯入時，Gemini 由單張衣物照片推測出的資料；材質僅為推測，不代表已確認
+struct BatchGarmentResult: Decodable, Hashable {
+    var name: String
+    var category: String
+    var color: String
+    var season: String
+    var predictedMaterial: String
+    var hasCareLabel: Bool
+    var careLabelText: String
+    /// 這張照片只有洗標、沒有衣物本體；洗標不能單獨成為衣物，批次匯入會預設不匯入
+    var isLabelOnly: Bool?
 }
