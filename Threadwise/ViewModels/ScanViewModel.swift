@@ -19,11 +19,8 @@ final class ScanViewModel {
     var path: [ScanStep] = []
 
     // 輸入
-    var imageData: Data?
-    var category = Constants.categories[0]
-    var hasCareLabel = false
-    var careLabelText = ""
-    var notes = ""
+    var garmentImage: Data?
+    var labelImage: Data?
 
     // 分析與確認
     var isAnalyzing = false
@@ -44,6 +41,14 @@ final class ScanViewModel {
         self.service = service
     }
 
+    var category: String { analysis?.category ?? Constants.categories[0] }
+    private var hasCareLabel: Bool { analysis?.hasCareLabel ?? false }
+
+    /// 預覽用：優先顯示衣物照片，只有洗標照片時顯示洗標
+    var previewImage: Data? { garmentImage ?? labelImage }
+
+    var canAnalyze: Bool { garmentImage != nil || labelImage != nil }
+
     var finalMaterial: String {
         guard choice == .modify else { return analysis?.predictedMaterial ?? MaterialType.unknown.rawValue }
         if selectedMaterial == .other {
@@ -59,33 +64,36 @@ final class ScanViewModel {
     }
 
     private var labelText: String? {
-        let text = careLabelText.trimmingCharacters(in: .whitespacesAndNewlines)
-        return hasCareLabel && !text.isEmpty ? text : nil
+        guard let text = analysis?.careLabelText.trimmingCharacters(in: .whitespacesAndNewlines),
+              hasCareLabel, !text.isEmpty else { return nil }
+        return text
     }
 
-    private var noteText: String? {
-        let text = notes.trimmingCharacters(in: .whitespacesAndNewlines)
-        return text.isEmpty ? nil : text
-    }
-
-    func setImage(_ data: Data) {
-        imageData = data
+    func setGarmentImage(_ data: Data) {
+        garmentImage = data
         errorMessage = nil
         clearResults()
     }
 
-    /// 使用者確認洗標掃描結果後，帶入洗標內容；已有手動輸入的內容時接在後面，不覆蓋
-    func applyCareLabel(_ result: CareLabelResult) {
-        let scanned = result.asLabelText
-        let existing = careLabelText.trimmingCharacters(in: .whitespacesAndNewlines)
-        hasCareLabel = true
-        careLabelText = existing.isEmpty ? scanned : existing + "\n" + scanned
+    func setLabelImage(_ data: Data) {
+        labelImage = data
+        errorMessage = nil
+        clearResults()
+    }
+
+    func removeGarmentImage() {
+        garmentImage = nil
+        clearResults()
+    }
+
+    func removeLabelImage() {
+        labelImage = nil
         clearResults()
     }
 
     func analyze() async {
         guard !isAnalyzing else { return }
-        guard let imageData else {
+        guard canAnalyze else {
             errorMessage = String(localized: "請先選擇照片。")
             return
         }
@@ -93,15 +101,10 @@ final class ScanViewModel {
         errorMessage = nil
         clearResults()
         defer { isAnalyzing = false }
-        let combined = [labelText.map { "洗標內容：\($0)" }, noteText]
-            .compactMap { $0 }
-            .joined(separator: "\n")
         do {
             let result = try await service.analyzeFabric(
-                imageData: imageData,
-                garmentCategory: category,
-                hasCareLabel: hasCareLabel,
-                notes: combined.isEmpty ? nil : combined
+                garmentImage: garmentImage,
+                labelImage: labelImage
             )
             analysis = result
             selectedMaterial = MaterialType.classify(result.predictedMaterial)
@@ -125,7 +128,7 @@ final class ScanViewModel {
                 garmentCategory: category,
                 hasCareLabel: hasCareLabel,
                 careLabelText: labelText,
-                notes: noteText
+                notes: nil
             )
             path = [.analysis, .guide]
         } catch {
@@ -140,14 +143,13 @@ final class ScanViewModel {
             ownerUID: uid,
             name: name,
             category: category,
-            imageData: imageData,
+            imageData: previewImage,
             material: finalMaterial,
             materialConfirmed: isMaterialConfirmed,
             color: color.isEmpty ? nil : color,
             season: season == Constants.seasons[0] ? nil : season,
             hasCareLabel: hasCareLabel,
-            careLabelText: labelText,
-            notes: noteText
+            careLabelText: labelText
         )
         context.insert(garment)
 
@@ -169,11 +171,8 @@ final class ScanViewModel {
 
     func reset() {
         path = []
-        imageData = nil
-        category = Constants.categories[0]
-        hasCareLabel = false
-        careLabelText = ""
-        notes = ""
+        garmentImage = nil
+        labelImage = nil
         errorMessage = nil
         clearResults()
     }

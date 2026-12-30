@@ -7,7 +7,7 @@ struct AnalysisView: View {
         ScrollView {
             if let result = model.analysis {
                 VStack(alignment: .leading, spacing: 20) {
-                    GarmentImage(data: model.imageData).frame(height: 240)
+                    GarmentImage(data: model.previewImage).frame(height: 240)
                     EditorialHeader(
                         title: MaterialType.displayName(for: result.predictedMaterial),
                         kicker: "可能材質（AI 推測）"
@@ -18,11 +18,14 @@ struct AnalysisView: View {
                             .font(AppFonts.caption)
                             .foregroundStyle(AppColors.taupeText)
                     }
+                    Text("AI 判斷：\(model.category.localized)・\(result.hasCareLabel ? String(localized: "有洗標") : String(localized: "未看到洗標"))")
+                        .font(AppFonts.caption)
+                        .foregroundStyle(AppColors.taupeText)
                     if result.confidence == "low" || result.needsMoreInfo {
-                        ErrorText(message: "資訊不足，建議以保守方式照護，或補充洗標資訊後重新分析。")
+                        ErrorText(message: "資訊不足，建議以保守方式照護，或補拍洗標後重新分析。")
                     }
                     if result.conflictsWithLabel == true {
-                        ErrorText(message: "照片推測與你提供的洗標資訊不一致，請以原始洗標為準。")
+                        ErrorText(message: "照片推測與洗標上的成分不一致，請以原始洗標為準。")
                     }
                     CareInfoSection(kicker: "Evidence", title: "辨識依據", text: result.visualEvidence)
                     if !result.alternatives.isEmpty {

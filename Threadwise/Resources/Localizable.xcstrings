@@ -718,23 +718,6 @@
         }
       }
     },
-    "先拍一張布料近照" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start with a close-up of the fabric"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "先拍一張布料近照"
-          }
-        }
-      }
-    },
     "全身照" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1599,40 +1582,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手洗"
-          }
-        }
-      }
-    },
-    "把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get close enough to show the weave. A shot of the whole garment makes the AI less sure."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "把鏡頭靠近布料，拍到紋理，AI 才看得準。拍整件衣服的話，結果會比較不準喔。"
-          }
-        }
-      }
-    },
-    "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Take or choose a close-up photo where the texture is clear. The photo is uploaded to AI (Google Gemini) for analysis."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拍一張或選一張能看清楚紋理的布料近照。照片會上傳給 AI（Google Gemini）分析。"
           }
         }
       }
@@ -2589,23 +2538,6 @@
         }
       }
     },
-    "照片推測與你提供的洗標資訊不一致，請以原始洗標為準。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The photo guess doesn't match the care label you gave. Follow the original label."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "照片推測與你提供的洗標資訊不一致，請以原始洗標為準。"
-          }
-        }
-      }
-    },
     "照片無法確認的事" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3252,23 +3184,6 @@
         }
       }
     },
-    "補充資訊（品牌、已知成分等，可不填）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Extra info (brand, known content, optional)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "補充資訊（品牌、已知成分等，可不填）"
-          }
-        }
-      }
-    },
     "褲子" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3507,23 +3422,6 @@
         }
       }
     },
-    "資訊不足，建議以保守方式照護，或補充洗標資訊後重新分析。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not enough information. Care for it conservatively, or add care label details and analyze again."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "資訊不足，建議以保守方式照護，或補充洗標資訊後重新分析。"
-          }
-        }
-      }
-    },
     "輸入材質名稱" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3537,23 +3435,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "輸入材質名稱"
-          }
-        }
-      }
-    },
-    "輸入洗標上的材質或照護文字" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter the material or care text on the label"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "輸入洗標上的材質或照護文字"
           }
         }
       }
@@ -3588,23 +3469,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "返回登入"
-          }
-        }
-      }
-    },
-    "這件衣物有洗標" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This garment has a care label"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這件衣物有洗標"
           }
         }
       }
@@ -4132,6 +3996,159 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "洗標文字：%@"
+          }
+        }
+      }
+    },
+    "AI 判斷：%@・%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI detected: %@ · %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 判斷：%@・%@"
+          }
+        }
+      }
+    },
+    "只拍衣物、只拍洗標或兩者都拍都行，有洗標的話 AI 會看得更準。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Just the garment, just the label, or both all work. A label helps AI get it right."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只拍衣物、只拍洗標或兩者都拍都行，有洗標的話 AI 會看得更準。"
+          }
+        }
+      }
+    },
+    "拍一張或選一張衣物或洗標的照片，也可以兩者都給。AI 會自己判斷類型與有沒有洗標。照片會上傳給 AI（Google Gemini）分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take or choose a photo of the garment or its care label, or both. AI works out the type and whether there is a label by itself. Photos are uploaded to AI (Google Gemini) for analysis."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍一張或選一張衣物或洗標的照片，也可以兩者都給。AI 會自己判斷類型與有沒有洗標。照片會上傳給 AI（Google Gemini）分析。"
+          }
+        }
+      }
+    },
+    "拍衣物或洗標都可以" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photograph the garment or the label"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍衣物或洗標都可以"
+          }
+        }
+      }
+    },
+    "未看到洗標" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No label seen"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未看到洗標"
+          }
+        }
+      }
+    },
+    "洗標照片" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care label photo"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "洗標照片"
+          }
+        }
+      }
+    },
+    "照片推測與洗標上的成分不一致，請以原始洗標為準。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The photo guess doesn't match the composition on the care label. Follow the original label."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片推測與洗標上的成分不一致，請以原始洗標為準。"
+          }
+        }
+      }
+    },
+    "移除照片" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove photo"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除照片"
+          }
+        }
+      }
+    },
+    "資訊不足，建議以保守方式照護，或補拍洗標後重新分析。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough information. Care for it conservatively, or add a care label photo and analyze again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "資訊不足，建議以保守方式照護，或補拍洗標後重新分析。"
           }
         }
       }
