@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Observation
 import SwiftData
@@ -66,19 +67,27 @@ final class OutfitViewModel {
         entry.analysisError = nil
         try? context.save()
         let uid = entry.ownerUID
-        let wardrobe = Array(((try? context.fetch(FetchDescriptor<Garment>(
+        // 整個衣櫃都參與比對（由服務層分批送出），不再只取最新幾件
+        let wardrobe = (try? context.fetch(FetchDescriptor<Garment>(
             predicate: #Predicate { $0.ownerUID == uid },
             sortBy: [SortDescriptor(\.createdAt, order: .reverse)]
-        ))) ?? []).prefix(60))
+        ))) ?? []
+        let wardrobeFingerprint = Self.wardrobeFingerprint(wardrobe)
+        // 縮圖在背景執行緒產生（ImageIO 直接縮圖，並有記憶體快取）
+        let sources = wardrobe.map { (key: "\($0.id.uuidString)-\($0.updatedAt.timeIntervalSince1970)", data: $0.imageData) }
+        let thumbnails = await Task.detached(priority: .userInitiated) {
+            sources.map { source in source.data.flatMap { ImageService.matchingThumbnail(from: $0, key: source.key) } }
+        }.value
         do {
             let detected = try await service.matchOutfitGarments(
                 imageData: photo,
-                wardrobe: wardrobe.map {
+                wardrobe: wardrobe.enumerated().map { index, garment in
                     WardrobeEntry(
-                        name: $0.name,
-                        category: $0.category,
-                        color: $0.color ?? "未填",
-                        material: MaterialType.displayName(for: $0.material)
+                        name: garment.name,
+                        category: garment.category,
+                        color: garment.color ?? "未填",
+                        material: MaterialType.displayName(for: garment.material),
+                        thumbnail: thumbnails[index]
                     )
                 }
             )
@@ -90,7 +99,9 @@ final class OutfitViewModel {
                     name: item.name,
                     category: item.category,
                     color: item.color,
-                    candidateIDs: (item.matchIndexes ?? []).map { wardrobe[$0].id }.filter { !keptIDs.contains($0) }
+                    // 程式端再驗證一次：編號必須存在於送出的衣櫃清單，且不重複
+                    candidateIDs: Self.uniqueValid(item.matchIndexes ?? [], count: wardrobe.count)
+                        .map { wardrobe[$0].id }.filter { !keptIDs.contains($0) }
                 )
             }
             // 比對期間紀錄被刪除就不再寫入
@@ -104,6 +115,7 @@ final class OutfitViewModel {
             }
             entry.outfitItems = kept + fresh
             entry.analyzedPhotoFingerprint = fingerprint
+            entry.analyzedWardrobeFingerprint = wardrobeFingerprint
             entry.analyzedAt = .now
             entry.status = .done
         } catch {
@@ -118,6 +130,20 @@ final class OutfitViewModel {
             entry.status = .failed
         }
         try? context.save()
+    }
+
+    /// 衣櫃指紋：由衣物 id 與最後修改時間組成。新增、刪除或修改衣物（含換照片）後會改變，用來提示可重新比對
+    static func wardrobeFingerprint(_ garments: [Garment]) -> String {
+        let text = garments
+            .map { "\($0.id.uuidString):\($0.updatedAt.timeIntervalSince1970)" }
+            .sorted()
+            .joined(separator: "|")
+        return SHA256.hash(data: Data(text.utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+
+    private static func uniqueValid(_ indexes: [Int], count: Int) -> [Int] {
+        var seen = Set<Int>()
+        return indexes.filter { (0..<count).contains($0) && seen.insert($0).inserted }
     }
 
     private static func message(for error: Error) -> String {
