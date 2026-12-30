@@ -14,7 +14,7 @@ struct ScanView: View {
                     EditorialHeader(
                         title: "看懂你的布料",
                         kicker: "Scan",
-                        subtitle: "拍一張或選一張衣物或洗標的照片，也可以兩者都給。AI 會自己判斷類型與有沒有洗標。照片會上傳給 AI（Google Gemini）分析。"
+                        subtitle: "拍一張或選一張衣物照片，衣物有洗標的話打開「有洗標」並補上洗標照片。洗標會綁定在這件衣物上。照片會上傳給 AI（Google Gemini）分析。"
                     )
                     TipView(ScanPhotoTip())
 
@@ -24,12 +24,24 @@ struct ScanView: View {
                         onImageData: { model.setGarmentImage($0) },
                         onRemove: { model.removeGarmentImage() }
                     )
-                    ScanPhotoSlot(
-                        title: "洗標照片",
-                        data: model.labelImage,
-                        onImageData: { model.setLabelImage($0) },
-                        onRemove: { model.removeLabelImage() }
-                    )
+                    Toggle("有洗標", isOn: Binding(
+                        get: { model.hasLabelPhoto },
+                        set: { model.setHasLabelPhoto($0) }
+                    ))
+                    .font(AppFonts.headline)
+                    if model.hasLabelPhoto {
+                        if model.showsLabelCarriedNotice {
+                            Text("洗標照片已帶入，請再拍或選衣物照片，洗標會綁定在這件衣物上。")
+                                .font(AppFonts.caption)
+                                .foregroundStyle(AppColors.taupeText)
+                        }
+                        ScanPhotoSlot(
+                            title: "洗標照片",
+                            data: model.labelImage,
+                            onImageData: { model.setLabelImage($0) },
+                            onRemove: { model.removeLabelImage() }
+                        )
+                    }
 
                     if let message = model.errorMessage { ErrorText(message: message) }
                     if model.isAnalyzing {
@@ -43,6 +55,11 @@ struct ScanView: View {
                     }
                     .opacity(model.canAnalyze ? 1 : 0.4)
                     .disabled(!model.canAnalyze)
+                    if let hint = model.missingPhotoHint {
+                        Text(hint)
+                            .font(AppFonts.caption)
+                            .foregroundStyle(AppColors.taupeText)
+                    }
                     if model.analysis != nil {
                         Button("回到上次分析結果") { model.path = [.analysis] }
                             .buttonStyle(SecondaryButtonStyle())
@@ -56,7 +73,11 @@ struct ScanView: View {
             .navigationDestination(for: ScanStep.self) { step in
                 switch step {
                 case .analysis:
-                    AnalysisView(model: model)
+                    if model.isLabelOnlyResult {
+                        LabelOnlyResultView(model: model)
+                    } else {
+                        AnalysisView(model: model)
+                    }
                 case .guide:
                     CareGuideView(model: model, uid: uid, onSaved: onSaved)
                 }

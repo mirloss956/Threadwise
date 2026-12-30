@@ -18,7 +18,7 @@ protocol FabricAIService {
 
     func suggestGarmentInfo(imageData: Data) async throws -> GarmentSuggestion
 
-    /// 批次匯入用：一張照片（衣物本體或洗標）一次辨識出類別、顏色、季節、名稱、可能材質與洗標內容
+    /// 批次匯入用：一張衣物照片一次辨識出類別、顏色、季節、名稱、可能材質與洗標內容
     func analyzeBatchPhoto(imageData: Data) async throws -> BatchGarmentResult
 
     func scanCareLabel(imageData: Data) async throws -> CareLabelResult
@@ -112,6 +112,7 @@ struct GeminiService: FabricAIService {
             "category": .enumeration(values: Constants.categories, description: "衣物類型，只有洗標照片、看不出款式時填「其他」"),
             "hasCareLabel": .boolean(description: "照片中是否真的看得到可讀的洗標"),
             "careLabelText": .string(description: "洗標上實際讀到的成分、洗滌符號意義與文字，每項一行；沒有洗標或讀不到就留空字串"),
+            "isLabelOnly": .boolean(description: "只有一張照片、內容是洗標、完全看不到衣物本體時為 true；其他情況一律 false"),
         ])
         var parts: [any PartsRepresentable] = []
         var intro = ""
@@ -128,6 +129,7 @@ struct GeminiService: FabricAIService {
         請自行判斷：衣物類型（category）、照片中是否有可讀的洗標（hasCareLabel）、可能材質。
         有洗標時，careLabelText 只抄錄照片中真的看得到的成分與洗滌符號，不可依常識補上；材質以洗標成分為準，信心可為 high。
         只有衣物照片時，材質只能依外觀推測。
+        只有一張照片且內容是洗標、看不到衣物本體時，isLabelOnly 填 true；有提供衣物照片時一律填 false。
         如果照片既不是衣物也不是洗標或看不清楚，回傳 Unknown 與 low。
         """)
         var result: FabricAnalysisResult = try await request(schema: schema) { model in
@@ -142,6 +144,7 @@ struct GeminiService: FabricAIService {
         if !Constants.categories.contains(result.category) { result.category = Constants.categories[0] }
         result.careLabelText = clip(result.careLabelText, 600)
         result.hasCareLabel = result.hasCareLabel && !result.careLabelText.isEmpty
+        result.isLabelOnly = garmentImage == nil || labelImage != nil ? false : (result.isLabelOnly ?? false)
         result.alternatives = result.alternatives.prefix(5).map { clip($0, 60) }
         result.limitations = result.limitations.prefix(6).map { clip($0) }
         if result.limitations.isEmpty { result.limitations = [String(localized: "僅憑照片無法確認纖維成分。")] }
@@ -423,9 +426,11 @@ struct GeminiService: FabricAIService {
             "predictedMaterial": .string(description: "Cotton, Polyester, Wool, Linen, Silk, Nylon, Blend, Unknown 或其他材質英文名"),
             "hasCareLabel": .boolean(description: "照片中是否真的看得到可讀的洗標"),
             "careLabelText": .string(description: "洗標上實際讀到的成分與洗滌符號意義，每項一行；沒有洗標或讀不到就留空字串"),
+            "isLabelOnly": .boolean(description: "照片內容只有洗標、完全看不到衣物本體時為 true；看得到衣物本體則為 false"),
         ])
         let prompt = """
-        這是一張要匯入衣櫃的照片，內容可能是單件衣物，也可能是衣物的洗標。請自行判斷並推測基本資料。
+        這是一張要匯入衣櫃的照片，內容應該是單件衣物。請自行判斷並推測基本資料。
+        如果照片只有洗標、看不到衣物本體，isLabelOnly 填 true（洗標不能單獨成為衣物）。
         name 請用「顏色＋款式＋衣物類型」的簡短描述。
         season 請依衣物厚薄與款式推測，四季皆可穿或無法判斷時選「其他」。
         有洗標時，careLabelText 只抄錄照片中真的看得到的內容，不可依常識補上；材質以洗標成分為準。
@@ -446,6 +451,7 @@ struct GeminiService: FabricAIService {
         if result.predictedMaterial.isEmpty { result.predictedMaterial = MaterialType.unknown.rawValue }
         result.careLabelText = clip(result.careLabelText, 600)
         result.hasCareLabel = result.hasCareLabel && !result.careLabelText.isEmpty
+        result.isLabelOnly = result.isLabelOnly ?? false
         return result
     }
 

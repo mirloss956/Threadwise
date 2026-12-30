@@ -5,8 +5,8 @@ import TipKit
 /// 想重看的話，刪除 App 重新安裝即可。
 
 struct ScanPhotoTip: Tip {
-    var title: Text { Text("拍衣物或洗標都可以") }
-    var message: Text? { Text("只拍衣物、只拍洗標或兩者都拍都行，有洗標的話 AI 會看得更準。") }
+    var title: Text { Text("衣物有洗標就打開開關") }
+    var message: Text? { Text("沒有洗標只要衣物照片；有洗標要衣物與洗標照片都拍，洗標會綁定在這件衣物上。") }
     var image: Image? { Image(systemName: "viewfinder") }
 }
 

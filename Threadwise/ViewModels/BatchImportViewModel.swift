@@ -16,6 +16,7 @@ final class BatchImportViewModel {
         case ready              // 辨識完成，可確認
         case failed(String)     // 單張失敗，不影響其他
         case duplicate(DuplicateKind) // 重複照片，預設不匯入
+        case labelOnly          // 只有洗標的照片：洗標不能單獨成為衣物，不匯入
     }
 
     enum DuplicateKind: Equatable { case inWardrobe, inBatch }
@@ -81,7 +82,7 @@ final class BatchImportViewModel {
     var finishedCount: Int {
         items.filter {
             switch $0.status {
-            case .ready, .failed, .duplicate: true
+            case .ready, .failed, .duplicate, .labelOnly: true
             default: false
             }
         }.count
@@ -161,7 +162,7 @@ final class BatchImportViewModel {
             case .queued:
                 queue.removeAll { $0 == items[index].id }
                 items[index].status = .duplicate(.inWardrobe)
-            case .ready, .failed, .duplicate, .loading, .analyzing:
+            case .ready, .failed, .duplicate, .labelOnly, .loading, .analyzing:
                 break
             }
         }
@@ -221,6 +222,11 @@ final class BatchImportViewModel {
     }
 
     private func apply(_ result: BatchGarmentResult, to index: Int) {
+        // 洗標不能單獨成為衣物：不建立衣物資料，請使用者改用 Scan 綁定衣服
+        if result.isLabelOnly == true {
+            items[index].status = .labelOnly
+            return
+        }
         let type = MaterialType.classify(result.predictedMaterial)
         items[index].name = result.name
         items[index].category = result.category

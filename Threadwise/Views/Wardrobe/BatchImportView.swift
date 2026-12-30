@@ -61,7 +61,7 @@ struct BatchImportView: View {
         VStack(spacing: 16) {
             EmptyStateView(
                 title: "一次匯入多件衣物",
-                message: "每張照片視為一件衣物，可以是衣物本身或洗標。AI 會自動辨識，你可以逐件確認後再一起存入衣櫃。"
+                message: "每張照片只能是一件衣物。洗標請改用 Scan 單獨掃描並綁定衣服。AI 會自動辨識，你可以逐件確認後再一起存入衣櫃。"
             )
             picker(label: "從相簿選擇照片")
             Text("最多 \(BatchImportViewModel.maxPhotos) 張")
@@ -156,6 +156,12 @@ struct BatchImportView: View {
                         .font(AppFonts.caption)
                         .buttonStyle(.borderless)
                         .disabled(model.isOffline)
+                case .labelOnly:
+                    Label("這是洗標，請單獨用 Scan 掃描並綁定衣服", systemImage: "tag")
+                        .font(AppFonts.caption)
+                    Text("預設不匯入")
+                        .font(AppFonts.caption)
+                        .foregroundStyle(AppColors.taupeText)
                 case .duplicate(let kind):
                     Label(
                         LocalizedStringKey(kind == .inWardrobe ? "衣櫃裡已有這張照片" : "這張照片與清單中的另一張重複"),

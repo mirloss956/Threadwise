@@ -42,4 +42,6 @@ struct FabricAnalysisResult: Decodable, Hashable {
     var hasCareLabel: Bool
     /// AI 從洗標照片抄錄的內容，沒有洗標為空字串
     var careLabelText: String
+    /// 只給了一張照片且內容是洗標、看不到衣物本體（一次性判斷，不存入衣櫃）
+    var isLabelOnly: Bool?
 }
