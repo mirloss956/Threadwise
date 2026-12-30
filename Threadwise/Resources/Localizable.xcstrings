@@ -18,9 +18,7 @@
         }
       }
     },
-    "%@" : {
-
-    },
+    "%@" : {},
     "%@ · %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -170,23 +168,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AI 服務暫時無法使用，請稍後重試。"
-          }
-        }
-      }
-    },
-    "AI 正在辨識衣物" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI is detecting garments"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 正在辨識衣物"
           }
         }
       }
@@ -446,23 +427,6 @@
         }
       }
     },
-    "以下是從照片截出的衣物，僅供預覽，不會收進衣櫃。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "These garments were cut out of the photo for preview only. They aren't added to your wardrobe."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "以下是從照片截出的衣物，僅供預覽，不會收進衣櫃。"
-          }
-        }
-      }
-    },
     "低溫烘乾" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -697,23 +661,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "儲存失敗，輸入內容已保留，請重試。"
-          }
-        }
-      }
-    },
-    "儲存後 AI 會辨識並自動截出照片中的衣服，僅供預覽。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "After saving, AI will detect the garments and cut them out of the photo, for preview only."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存後 AI 會辨識並自動截出照片中的衣服，僅供預覽。"
           }
         }
       }
@@ -3728,40 +3675,6 @@
         }
       }
     },
-    "重新辨識" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Detect again"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重新辨識"
-          }
-        }
-      }
-    },
-    "重新辨識衣物" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Detect garments again"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重新辨識衣物"
-          }
-        }
-      }
-    },
     "重試分析" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3881,23 +3794,6 @@
         }
       }
     },
-    "點一下今天的格子，記錄第一套穿搭。AI 會自動截出照片中的衣服。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap today to log your first outfit. AI will cut out the garments from the photo."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "點一下今天的格子，記錄第一套穿搭。AI 會自動截出照片中的衣服。"
-          }
-        }
-      }
-    },
     "點一下衣服看大圖" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3962,6 +3858,244 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "點選衣物即可放大檢視"
+          }
+        }
+      }
+    },
+    "儲存後 AI 會辨識照片中的衣服，並比對你的衣櫃。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After saving, AI will detect the garments in the photo and match them against your wardrobe."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存後 AI 會辨識照片中的衣服，並比對你的衣櫃。"
+          }
+        }
+      }
+    },
+    "點一下今天的格子，記錄第一套穿搭。AI 會比對照片中的衣服與你的衣櫃。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap today to log your first outfit. AI will match the garments in the photo with your wardrobe."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下今天的格子，記錄第一套穿搭。AI 會比對照片中的衣服與你的衣櫃。"
+          }
+        }
+      }
+    },
+    "AI 正在辨識衣物並比對衣櫃" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI is detecting garments and checking your wardrobe"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 正在辨識衣物並比對衣櫃"
+          }
+        }
+      }
+    },
+    "AI 找到的對應衣物需要你確認後才會連結。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matches found by AI are only linked after you confirm them."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 找到的對應衣物需要你確認後才會連結。"
+          }
+        }
+      }
+    },
+    "比對衣櫃" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match with wardrobe"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比對衣櫃"
+          }
+        }
+      }
+    },
+    "重新比對衣櫃" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match again"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新比對衣櫃"
+          }
+        }
+      }
+    },
+    "已連結衣櫃衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linked wardrobe item"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已連結衣櫃衣物"
+          }
+        }
+      }
+    },
+    "衣櫃中可能是這件，請確認：" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This might be it in your wardrobe. Please confirm:"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃中可能是這件，請確認："
+          }
+        }
+      }
+    },
+    "就是這件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This one"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "就是這件"
+          }
+        }
+      }
+    },
+    "都不是" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of these"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "都不是"
+          }
+        }
+      }
+    },
+    "取消連結" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlink"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消連結"
+          }
+        }
+      }
+    },
+    "衣櫃中沒有對應的衣物" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No matching garment in your wardrobe"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衣櫃中沒有對應的衣物"
+          }
+        }
+      }
+    },
+    "穿過的 OOTD" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Worn in OOTD"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "穿過的 OOTD"
+          }
+        }
+      }
+    },
+    "還沒有連結的 OOTD。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No linked OOTD yet."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還沒有連結的 OOTD。"
           }
         }
       }

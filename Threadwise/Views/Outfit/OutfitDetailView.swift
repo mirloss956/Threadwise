@@ -6,10 +6,17 @@ struct OutfitDetailView: View {
     @Environment(\.dismiss) private var dismiss
     let entry: OutfitEntry
 
+    @Query private var garments: [Garment]
     @State private var model = OutfitViewModel()
     @State private var isConfirmingDelete = false
     @State private var isDeleted = false
     @State private var isEditingTemp = false
+
+    init(entry: OutfitEntry) {
+        self.entry = entry
+        let uid = entry.ownerUID
+        _garments = Query(filter: #Predicate<Garment> { $0.ownerUID == uid })
+    }
 
     var body: some View {
         ScrollView {
@@ -66,43 +73,109 @@ struct OutfitDetailView: View {
     private var garmentsSection: some View {
         switch entry.status {
         case .analyzing:
-            LoadingView(message: "AI 正在辨識衣物")
+            LoadingView(message: "AI 正在辨識衣物並比對衣櫃")
         case .failed, .notStarted:
             if entry.status == .failed {
                 ErrorText(message: "衣物辨識失敗，穿搭紀錄已保留。")
             }
-            PrimaryButton(title: "重新辨識衣物") {
+            PrimaryButton(title: "比對衣櫃") {
                 Task { await model.analyze(entry, in: context) }
             }
         case .done:
-            if entry.detectedGarments.isEmpty {
-                Text("沒有辨識出衣物。照片請盡量完整、清楚地拍到全身。")
-                    .font(AppFonts.caption)
-                    .foregroundStyle(AppColors.taupeText)
-            } else {
-                Text("以下是從照片截出的衣物，僅供預覽，不會收進衣櫃。")
-                    .font(AppFonts.caption)
-                    .foregroundStyle(AppColors.taupeText)
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 16, alignment: .top)], spacing: 24) {
-                    ForEach(entry.detectedGarments) { garment in
-                        VStack(alignment: .leading, spacing: 6) {
-                            GarmentImage(data: garment.imageData)
-                                .aspectRatio(3 / 4, contentMode: .fit)
-                            Text(garment.name)
-                                .font(AppFonts.headline)
-                                .lineLimit(2)
-                            Text(garment.color)
-                                .font(AppFonts.caption)
-                                .foregroundStyle(AppColors.taupeText)
-                                .lineLimit(2)
-                        }
-                        .multilineTextAlignment(.leading)
+            if let items = entry.outfitItems {
+                if items.isEmpty {
+                    Text("沒有辨識出衣物。照片請盡量完整、清楚地拍到全身。")
+                        .font(AppFonts.caption)
+                        .foregroundStyle(AppColors.taupeText)
+                } else {
+                    Text("AI 找到的對應衣物需要你確認後才會連結。")
+                        .font(AppFonts.caption)
+                        .foregroundStyle(AppColors.taupeText)
+                    ForEach(items) { item in
+                        OutfitItemRow(item: item, entry: entry, garments: garments, model: model)
                     }
                 }
             }
-            Button("重新辨識") { Task { await model.analyze(entry, in: context) } }
-                .buttonStyle(SecondaryButtonStyle())
+            Button(LocalizedStringKey(entry.outfitItems == nil ? "比對衣櫃" : "重新比對衣櫃")) {
+                Task { await model.analyze(entry, in: context) }
+            }
+            .buttonStyle(SecondaryButtonStyle())
         }
+    }
+}
+
+/// 一件穿搭衣物：已連結、待確認的候選，或衣櫃中沒有對應
+private struct OutfitItemRow: View {
+    @Environment(\.modelContext) private var context
+    let item: OutfitItem
+    let entry: OutfitEntry
+    let garments: [Garment]
+    let model: OutfitViewModel
+
+    private var linked: Garment? {
+        guard let id = item.linkedGarmentID else { return nil }
+        return garments.first { $0.id == id }
+    }
+
+    private var candidates: [Garment] {
+        item.candidateIDs.compactMap { id in garments.first { $0.id == id } }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.name).font(AppFonts.headline)
+                Text(verbatim: "\(item.category.localized)・\(item.color)")
+                    .font(AppFonts.caption)
+                    .foregroundStyle(AppColors.taupeText)
+            }
+            if let linked {
+                HStack(spacing: 12) {
+                    NavigationLink {
+                        GarmentDetailView(garment: linked)
+                    } label: {
+                        HStack(spacing: 12) {
+                            GarmentImage(data: linked.imageData)
+                                .frame(width: 60, height: 80)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("已連結衣櫃衣物").editorialLabel()
+                                Text(linked.name).font(AppFonts.body).lineLimit(2)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").accessibilityHidden(true)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+                Button("取消連結") { model.unlink(item, in: entry, context: context) }
+                    .font(AppFonts.caption)
+            } else if !candidates.isEmpty {
+                Text("衣櫃中可能是這件，請確認：")
+                    .font(AppFonts.caption)
+                    .foregroundStyle(AppColors.taupeText)
+                ForEach(candidates) { garment in
+                    HStack(spacing: 12) {
+                        GarmentImage(data: garment.imageData)
+                            .frame(width: 60, height: 80)
+                        Text(garment.name).font(AppFonts.body).lineLimit(2)
+                        Spacer()
+                        Button("就是這件") {
+                            model.confirm(garment, for: item, in: entry, context: context)
+                        }
+                        .buttonStyle(SecondaryButtonStyle())
+                        .fixedSize()
+                    }
+                }
+                Button("都不是") { model.rejectCandidates(for: item, in: entry, context: context) }
+                    .font(AppFonts.caption)
+            } else {
+                Text("衣櫃中沒有對應的衣物")
+                    .font(AppFonts.caption)
+                    .foregroundStyle(AppColors.taupeText)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 8)
     }
 }
 

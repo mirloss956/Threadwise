@@ -40,7 +40,7 @@ struct AddOutfitView: View {
                         Text(LocalizedStringKey(photoData == nil ? "拍照或從相簿選擇" : "更換照片"))
                     }
                     if isLoadingPhoto { LoadingView(message: "讀取照片中") }
-                    Text("儲存後 AI 會辨識並自動截出照片中的衣服，僅供預覽。")
+                    Text("儲存後 AI 會辨識照片中的衣服，並比對你的衣櫃。")
                         .font(AppFonts.caption)
                         .foregroundStyle(AppColors.taupeText)
                 }

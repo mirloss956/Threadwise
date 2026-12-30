@@ -25,6 +25,9 @@ final class Garment {
     var guides: [CareGuide] = []
     @Relationship(deleteRule: .cascade, inverse: \CareRecord.garment)
     var records: [CareRecord] = []
+    /// 穿過這件衣物的 OOTD（使用者確認後才會連結）
+    @Relationship(inverse: \OutfitEntry.linkedGarments)
+    var outfits: [OutfitEntry]? = []
 
     init(
         ownerUID: String,
@@ -58,6 +61,7 @@ final class Garment {
     var latestAnalysis: FabricAnalysis? { analyses.max { $0.analyzedAt < $1.analyzedAt } }
     var latestGuide: CareGuide? { guides.max { $0.createdAt < $1.createdAt } }
     var sortedRecords: [CareRecord] { records.sorted { $0.date > $1.date } }
+    var sortedOutfits: [OutfitEntry] { (outfits ?? []).sorted { $0.date > $1.date } }
     var latestWashRecord: CareRecord? { sortedRecords.first { $0.includesWashing } }
 }
 
